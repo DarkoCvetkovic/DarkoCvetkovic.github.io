@@ -61,8 +61,14 @@
         cov.append(node('b',new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:1}).format(job.covered/job.total)),meter,
           node('p',job.covered+' / '+job.total+' '+t[10]+(key==='frontend'?' · '+t[12]:'')))
       }else{cov.append(node('p',t[4]))}
-      cov.append(node('small',status[job.status]||t[4]))
-      if(job.report)cov.append(link(base+key+'/',message(key==='backend'?'Inspect JaCoCo coverage ↗':'Inspect Vitest coverage ↗')))
+      const actions=node('div')
+      actions.className='coverage-actions'
+      const badge=node('small',status[job.status]||t[4])
+      badge.className='coverage-status'
+      badge.dataset.status=job.status
+      actions.append(badge)
+      if(job.report) actions.append(link(base+key+'/',message(key==='backend'?'Inspect JaCoCo coverage ↗':'Inspect Vitest coverage ↗')))
+      cov.append(actions)
     }
     host.replaceChildren(runs,cov)
     document.querySelector('#reports .localnote')?.remove()
