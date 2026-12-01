@@ -1,0 +1,49 @@
+const dialog = document.querySelector('#contact-dialog')
+const form = document.querySelector('#message-form')
+const delivery = document.querySelector('#delivery')
+const send = document.querySelector('#submit-message')
+const localPreview = ['localhost','127.0.0.1'].includes(location.hostname) && location.port === '5274'
+const endpoint = localPreview ? 'http://127.0.0.1:5275/api/contact' : './api/contact'
+let mode = 'offline'
+let widget
+async function openContact() {
+  if(dialog.open) return
+  dialog.showModal()
+  delivery.textContent = 'Direct messaging is unavailable right now. You can reach me on LinkedIn below.'
+  if (mode === 'direct') { delivery.textContent = ''; return }
+  try {
+    const response = await fetch(endpoint, {signal:AbortSignal.timeout(4000)})
+    if (!response.ok) return
+    const config = await response.json()
+    if (!config.enabled) return
+    if(localPreview && config.preview){mode='preview';send.disabled=false;delivery.textContent='Local preview: messages are saved on this computer.';return}
+    if(!config.siteKey)return
+    if (!window.turnstile) {
+      await new Promise((resolve,reject) => {
+        const script=document.createElement('script')
+        script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+        script.onload=resolve; script.onerror=reject; document.head.append(script)
+      })
+    }
+    if(widget===undefined) widget=window.turnstile.render('#challenge',{sitekey:config.siteKey,action:'contact'})
+    mode='direct';send.disabled=false;send.textContent='Send message';delivery.textContent=''
+  } catch { send.disabled=true }
+}
+document.querySelector('#open-contact').onclick=openContact
+document.querySelector('nav a[href="#contact"]').onclick=e=>{e.preventDefault();document.querySelector('#contact').scrollIntoView({block:'center'});openContact()}
+document.querySelector('#close-contact').onclick=()=>dialog.close()
+form.onsubmit=async e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(form))
+  if(!data.message.trim()||!data.firstName.trim()){delivery.textContent='Enter your name and message.';return}
+  if(mode==='offline'||send.disabled)return
+  const token=mode==='preview'?'':window.turnstile.getResponse(widget)
+  if(mode==='direct'&&!token){delivery.textContent='Complete the verification first.';return}
+  send.disabled=true
+  try{
+    const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,lastName:'',website:'',token}),signal:AbortSignal.timeout(20000)})
+    if(!r.ok||!(await r.json()).ok)throw Error()
+    delivery.textContent=mode==='preview'?'Thank you. Your message was saved in the local preview inbox.':'Thank you. Your message was accepted for delivery.';form.reset()
+  }catch{delivery.textContent='Delivery could not be confirmed. Please try again or contact me on LinkedIn.'}
+  finally{send.disabled=false;if(mode==='direct')window.turnstile.reset(widget)}
+}

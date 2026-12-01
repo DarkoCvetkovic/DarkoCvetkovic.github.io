@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JwtAuthFilter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">coinpulse-backend</a> &gt; <a href="index.source.html" class="el_package">com.coinpulse.backend.security</a> &gt; <span class="el_source">JwtAuthFilter.java</span></div><h1>JwtAuthFilter.java</h1><pre class="source lang-java linenums">package com.coinpulse.backend.security;
+
+import com.coinpulse.backend.repository.UserRepository;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class JwtAuthFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+
+<span class="fc" id="L27">    public JwtAuthFilter(JwtService jwtService, UserRepository userRepository) {</span>
+<span class="fc" id="L28">        this.jwtService = jwtService;</span>
+<span class="fc" id="L29">        this.userRepository = userRepository;</span>
+<span class="fc" id="L30">    }</span>
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
+<span class="fc" id="L35">        String header = request.getHeader(HttpHeaders.AUTHORIZATION);</span>
+<span class="pc bpc" id="L36" title="1 of 4 branches missed.">        if (header != null &amp;&amp; header.startsWith(&quot;Bearer &quot;)</span>
+<span class="pc bpc" id="L37" title="1 of 2 branches missed.">                &amp;&amp; SecurityContextHolder.getContext().getAuthentication() == null) {</span>
+            try {
+<span class="fc" id="L39">                Claims claims = jwtService.parseToken(header.substring(7));</span>
+<span class="fc" id="L40">                String username = claims.getSubject();</span>
+<span class="fc" id="L41">                userRepository.findByUsername(username)</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">                        .filter(user -&gt; !user.isLocked())</span>
+<span class="fc" id="L43">                        .ifPresent(user -&gt; {</span>
+<span class="fc" id="L44">                            var authentication = new UsernamePasswordAuthenticationToken(</span>
+                                    username, null,
+<span class="fc" id="L46">                                    List.of(new SimpleGrantedAuthority(&quot;ROLE_&quot; + user.getRole())));</span>
+<span class="fc" id="L47">                            authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));</span>
+<span class="fc" id="L48">                            SecurityContextHolder.getContext().setAuthentication(authentication);</span>
+<span class="fc" id="L49">                        });</span>
+<span class="nc" id="L50">            } catch (JwtException | IllegalArgumentException ex) {</span>
+                // invalid or expired token -&gt; request proceeds unauthenticated (401 at the entry point)
+<span class="fc" id="L52">            }</span>
+        }
+<span class="fc" id="L54">        filterChain.doFilter(request, response);</span>
+<span class="fc" id="L55">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

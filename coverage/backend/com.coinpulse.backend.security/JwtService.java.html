@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JwtService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">coinpulse-backend</a> &gt; <a href="index.source.html" class="el_package">com.coinpulse.backend.security</a> &gt; <span class="el_source">JwtService.java</span></div><h1>JwtService.java</h1><pre class="source lang-java linenums">package com.coinpulse.backend.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.util.Date;
+
+@Service
+public class JwtService {
+
+    private final SecretKey key;
+    private final long expirationMs;
+
+    public JwtService(
+            @Value(&quot;${coinpulse.jwt.secret}&quot;) String secret,
+<span class="fc" id="L21">            @Value(&quot;${coinpulse.jwt.expiration-ms}&quot;) long expirationMs) {</span>
+<span class="fc" id="L22">        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));</span>
+<span class="fc" id="L23">        this.expirationMs = expirationMs;</span>
+<span class="fc" id="L24">    }</span>
+
+    public String generateToken(String username, String role) {
+<span class="fc" id="L27">        Date now = new Date();</span>
+<span class="fc" id="L28">        return Jwts.builder()</span>
+<span class="fc" id="L29">                .subject(username)</span>
+<span class="fc" id="L30">                .claim(&quot;role&quot;, role)</span>
+<span class="fc" id="L31">                .issuedAt(now)</span>
+<span class="fc" id="L32">                .expiration(new Date(now.getTime() + expirationMs))</span>
+<span class="fc" id="L33">                .signWith(key)</span>
+<span class="fc" id="L34">                .compact();</span>
+    }
+
+    /**
+     * Parses and validates the token signature and expiry.
+     * Throws {@link io.jsonwebtoken.JwtException} for invalid or expired tokens.
+     */
+    public Claims parseToken(String token) {
+<span class="fc" id="L42">        return Jwts.parser()</span>
+<span class="fc" id="L43">                .verifyWith(key)</span>
+<span class="fc" id="L44">                .build()</span>
+<span class="fc" id="L45">                .parseSignedClaims(token)</span>
+<span class="fc" id="L46">                .getPayload();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
