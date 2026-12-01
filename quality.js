@@ -48,7 +48,7 @@ const evidenceCopy = {
   ],
 }
 
-  let current
+  let current = JSON.parse(document.getElementById("quality-snapshot").textContent)
   function node(tag,text){
     const el=document.createElement(tag)
     if(text!==undefined) el.textContent=text
@@ -145,9 +145,10 @@ const evidenceCopy = {
        !['backend','frontend',...Object.keys(tools)].every(key=>data.suites?.[key]?.status))throw Error('Invalid report')
     return {data,base}
   }
+  render()
   Promise.allSettled([load(root),load(root+'preview/')]).then(results=>{
     const published=results.filter(r=>r.status==='fulfilled').map(r=>r.value)
-    current=published.sort((a,b)=>b.data.run-a.data.run||b.data.attempt-a.data.attempt)[0]
+    current=[current,...published].sort((a,b)=>b.data.run-a.data.run||b.data.attempt-a.data.attempt)[0]
     render()
   })
   document.querySelector('#language').addEventListener('change',render)
