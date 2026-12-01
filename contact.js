@@ -49,3 +49,28 @@ form.onsubmit=async e=>{
 }
 
 document.querySelector('#footer-contact').onclick = openContact
+
+const infoDialog = document.querySelector('#footer-info')
+let infoTrigger
+function selectInfo(button) {
+  const topic = button.dataset.info
+  infoDialog.querySelector('#info-heading').textContent = button.textContent.trim()
+  for (const panel of infoDialog.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== topic
+  for (const tab of infoDialog.querySelectorAll('[data-info]')) tab.setAttribute('aria-pressed', String(tab.dataset.info === topic))
+  infoDialog.scrollTop = 0
+}
+for (const button of document.querySelectorAll('[data-info]')) button.onclick = () => {
+  if (!infoDialog.open) {
+    infoTrigger = button
+    infoDialog.showModal()
+  }
+  selectInfo(button)
+  infoDialog.querySelector('#info-heading').focus({preventScroll:true})
+}
+infoDialog.querySelector('.info-head button').onclick = () => infoDialog.close()
+infoDialog.onclose = () => infoTrigger?.focus({preventScroll:true})
+infoDialog.querySelector('a').onclick = () => {
+  infoTrigger = null
+  infoDialog.close()
+  requestAnimationFrame(() => document.querySelector('#reports').scrollIntoView())
+}
