@@ -1242,3 +1242,5 @@ const translations = {
     "World Time Help 界面"
   ]
 }
+
+translations['Site information'] = ['O sajtu','Sobre o site','Información del sitio','Website-Informationen','サイト情報','Informations sur le site','网站信息']
