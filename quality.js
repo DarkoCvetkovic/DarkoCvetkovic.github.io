@@ -54,7 +54,13 @@
     for(const [key,name] of [['backend','Spring Boot backend'],['frontend','Vue frontend']]){
       const job=data.suites[key]
       if(key==='frontend')cov.append(node('hr'))
-      cov.append(node('strong',name))
+      const badge=node('small',status[job.status]||t[4])
+      badge.className='coverage-status'
+      badge.dataset.status=job.status
+      const heading=node('div')
+      heading.className='coverage-heading'
+      heading.append(node('strong',name),document.createTextNode(' '),badge)
+      cov.append(heading)
       if(job.total>0){
         const meter=node('meter')
         meter.max=job.total;meter.value=job.covered;meter.setAttribute('aria-label',name)
@@ -63,12 +69,8 @@
       }else{cov.append(node('p',t[4]))}
       const actions=node('div')
       actions.className='coverage-actions'
-      const badge=node('small',status[job.status]||t[4])
-      badge.className='coverage-status'
-      badge.dataset.status=job.status
-      actions.append(badge)
       if(job.report) actions.append(link(base+key+'/',message(key==='backend'?'Inspect JaCoCo coverage ↗':'Inspect Vitest coverage ↗')))
-      cov.append(actions)
+      if(actions.childElementCount) cov.append(document.createTextNode("\n"),actions)
     }
     host.replaceChildren(runs,cov)
     document.querySelector('#reports .localnote')?.remove()
