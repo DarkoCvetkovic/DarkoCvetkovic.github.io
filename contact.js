@@ -29,8 +29,7 @@ async function openContact() {
     mode='direct';send.disabled=false;send.textContent=message('Send message');delivery.textContent=''
   } catch { send.disabled=true }
 }
-document.querySelector('#open-contact').onclick=openContact
-document.querySelector('nav a[href="#contact"]').onclick=e=>{e.preventDefault();document.querySelector('#contact').scrollIntoView({block:'center'});openContact()}
+document.querySelector('nav a[href="#contact"]').onclick=e=>{e.preventDefault();openContact()}
 document.querySelector('#close-contact').onclick=()=>dialog.close()
 form.onsubmit=async e=>{
   e.preventDefault()
