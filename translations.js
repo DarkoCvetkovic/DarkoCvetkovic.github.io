@@ -1244,3 +1244,34 @@ const translations = {
 }
 
 translations['Site information'] = ['O sajtu','Sobre o site','Información del sitio','Website-Informationen','サイト情報','Informations sur le site','网站信息']
+Object.assign(translations, {
+  'and established the web E2E process at LoginEKO. I own the architecture, test data strategy, CI integration, reporting and standards that QA engineers and developers use across the whole project.': [
+    'i uspostavio web E2E proces u LoginEKO-u. Odgovoran sam za arhitekturu, strategiju test podataka, CI integraciju, izveštavanje i standarde koje QA inženjeri i programeri koriste na celom projektu.',
+    'e estabeleci o processo E2E web na LoginEKO. Sou responsável pela arquitetura, estratégia de dados de teste, integração CI, relatórios e padrões usados por QA e desenvolvedores em todo o projeto.',
+    'y establecí el proceso E2E web en LoginEKO. Soy responsable de la arquitectura, estrategia de datos de prueba, integración CI, informes y estándares utilizados por QA y desarrolladores en todo el proyecto.',
+    'und den Web-E2E-Prozess bei LoginEKO etabliert. Ich verantworte Architektur, Testdatenstrategie, CI-Integration, Reporting und Standards für QA und Entwickler im gesamten Projekt.',
+    'を構築し、LoginEKOのWeb E2Eプロセスを確立しました。プロジェクト全体でQAと開発者が使用するアーキテクチャ、テストデータ戦略、CI統合、レポート、標準を担当しています。',
+    'et mis en place le processus E2E web chez LoginEKO. Je suis responsable de l’architecture, des données de test, de l’intégration CI, des rapports et des standards utilisés par QA et les développeurs sur l’ensemble du projet.',
+    '，并在 LoginEKO 建立了 Web E2E 流程。我负责整个项目中 QA 和开发人员使用的架构、测试数据策略、CI 集成、报告和标准。'
+  ],
+  'Automation architecture and processes.': ['Arhitektura i procesi automatizacije.','Arquitetura e processos de automação.','Arquitectura y procesos de automatización.','Automatisierungsarchitektur und Prozesse.','自動化のアーキテクチャとプロセス。','Architecture et processus d’automatisation.','自动化架构与流程。'],
+  'I build and maintain complete test automation frameworks, CI pipelines, reporting tools and QA processes. When project needs change, I independently migrate the automation to a new technology stack—from test scripts to CI integration and reporting.': [
+    'Gradim i održavam kompletne frameworke za automatizaciju testiranja, CI pipelineove, alate za izveštavanje i QA procese. Kada se potrebe projekta promene, samostalno migriram automatizaciju na novi tehnološki stek — od test skripti do CI integracije i izveštavanja.',
+    'Crio e mantenho frameworks completos de automação de testes, pipelines CI, ferramentas de relatórios e processos QA. Quando as necessidades mudam, migro de forma independente a automação para uma nova stack tecnológica, dos scripts à integração CI e aos relatórios.',
+    'Creo y mantengo frameworks completos de automatización de pruebas, pipelines CI, herramientas de informes y procesos QA. Cuando cambian las necesidades, migro de forma autónoma la automatización a una nueva tecnología, desde los scripts hasta la integración CI y los informes.',
+    'Ich entwickle und pflege vollständige Testautomatisierungsframeworks, CI-Pipelines, Reporting-Tools und QA-Prozesse. Bei veränderten Anforderungen migriere ich die Automatisierung eigenständig auf einen neuen Technologie-Stack – von Testskripten bis zur CI-Integration und zum Reporting.',
+    'テスト自動化フレームワーク、CIパイプライン、レポートツール、QAプロセスを構築・保守しています。要件が変われば、テストスクリプトからCI統合、レポートまで、自動化全体を新しい技術スタックへ自ら移行します。',
+    'Je conçois et maintiens des frameworks complets d’automatisation des tests, des pipelines CI, des outils de reporting et des processus QA. Si les besoins évoluent, je migre de manière autonome l’automatisation vers une nouvelle stack, des scripts à l’intégration CI et au reporting.',
+    '我构建并维护完整的测试自动化框架、CI 流水线、报告工具和 QA 流程。当需求变化时，我独立将自动化迁移到新的技术栈，涵盖测试脚本、CI 集成和报告。'
+  ],
+  'Project-specific QA tooling.': ['QA alati prilagođeni projektu.','Ferramentas QA específicas do projeto.','Herramientas QA específicas del proyecto.','Projektspezifische QA-Tools.','プロジェクト固有のQAツール。','Outils QA spécifiques au projet.','项目专用 QA 工具。'],
+  'I build tools tailored to the project’s domain and workflows to simplify and speed up QA work. One example is Unflake, which tracks environments and test runs, reduces email noise and makes it clear when my action is needed.': [
+    'Pravim alate prilagođene domenu i radnim procesima projekta kako bih pojednostavio i ubrzao QA rad. Jedan primer je Unflake, koji prati okruženja i izvršavanja testova, smanjuje šum od mejlova i jasno pokazuje kada je potrebna moja akcija.',
+    'Crio ferramentas adaptadas ao domínio e aos fluxos do projeto para simplificar e acelerar o trabalho QA. Um exemplo é Unflake, que acompanha ambientes e execuções de testes, reduz o ruído dos emails e indica quando preciso agir.',
+    'Creo herramientas adaptadas al dominio y los flujos del proyecto para simplificar y agilizar el trabajo QA. Un ejemplo es Unflake, que sigue entornos y ejecuciones de pruebas, reduce el ruido del correo e indica cuándo debo actuar.',
+    'Ich entwickle Tools für die Domäne und Abläufe des Projekts, um QA-Arbeit zu vereinfachen und zu beschleunigen. Unflake verfolgt beispielsweise Umgebungen und Testläufe, reduziert die E-Mail-Flut und zeigt klar, wann ich handeln muss.',
+    'QA業務を効率化するため、プロジェクトのドメインやワークフローに合わせたツールを開発しています。例えばUnflakeは環境とテスト実行を追跡し、メールのノイズを減らし、自分の対応が必要な場面を明確にします。',
+    'Je développe des outils adaptés au domaine et aux workflows du projet pour simplifier et accélérer le travail QA. Unflake suit notamment les environnements et les exécutions de tests, réduit le bruit des emails et indique quand mon intervention est nécessaire.',
+    '我开发适合项目领域和流程的工具，以简化并加快 QA 工作。例如，Unflake 跟踪环境和测试运行，减少邮件干扰，并明确指出何时需要我采取行动。'
+  ]
+})
