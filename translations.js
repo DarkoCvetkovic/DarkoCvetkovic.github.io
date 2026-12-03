@@ -719,14 +719,14 @@ const translations = {
     ". Une intégration GitHub est envisageable.",
     "。未来可能集成 GitHub。"
   ],
-  "CoinPulse test results": [
-    "CoinPulse rezultati testiranja",
-    "Resultados de testes do CoinPulse",
-    "Resultados de pruebas de CoinPulse",
-    "CoinPulse-Testergebnisse",
-    "CoinPulseのテスト結果",
-    "Résultats des tests CoinPulse",
-    "CoinPulse 测试结果"
+  "Crypto Price Trail test results": [
+    "Crypto Price Trail rezultati testiranja",
+    "Resultados de testes do Crypto Price Trail",
+    "Resultados de pruebas de Crypto Price Trail",
+    "Crypto Price Trail-Testergebnisse",
+    "Crypto Price Trailのテスト結果",
+    "Résultats des tests Crypto Price Trail",
+    "Crypto Price Trail 测试结果"
   ],
   "Published executions": [
     "Objavljena izvršavanja",
@@ -1223,14 +1223,14 @@ const translations = {
     "HMH · 04–10/2016",
     "HMH · 04–10/2016"
   ],
-  "CoinPulse market dashboard": [
-    "CoinPulse pregled tržišta",
-    "Painel de mercado CoinPulse",
-    "Panel de mercado CoinPulse",
-    "CoinPulse-Marktübersicht",
-    "CoinPulse市場ダッシュボード",
-    "Tableau de marché CoinPulse",
-    "CoinPulse 市场面板"
+  "Crypto Price Trail market dashboard": [
+    "Crypto Price Trail pregled tržišta",
+    "Painel de mercado Crypto Price Trail",
+    "Panel de mercado Crypto Price Trail",
+    "Crypto Price Trail-Marktübersicht",
+    "Crypto Price Trail市場ダッシュボード",
+    "Tableau de marché Crypto Price Trail",
+    "Crypto Price Trail 市场面板"
   ],
   "World Time Help interface": [
     "World Time Help interfejs",
