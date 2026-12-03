@@ -1,6 +1,6 @@
 /* Render the most recent published Crypto Price Trail regression, including failed jobs. */
 (() => {
-  const root = 'https://darkocvetkovic.github.io/coinpulse/reports/'
+  const root = 'https://darkocvetkovic.github.io/crypto-price-trail/reports/'
   const host = document.querySelector('#reports .evidence')
   const tools = {cypress:'Cypress', playwright:'Playwright', selenium:'Selenium', jmeter:'JMeter'}
   const labels = {
@@ -66,7 +66,7 @@ const evidenceCopy = {
     const t=labels[locale]||labels.en
     const status={success:t[0],failure:t[1],cancelled:t[2],skipped:t[3]}
     const stamp=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(new Date(data.date))
-    const url='https://github.com/DarkoCvetkovic/coinpulse/actions/runs/'+data.run+'/attempts/'+data.attempt
+    const url='https://github.com/DarkoCvetkovic/crypto-price-trail/actions/runs/'+data.run+'/attempts/'+data.attempt
     const [intro,suitesLabel,browserLabel,medianLabel,...scope] = evidenceCopy[locale] || evidenceCopy.en
     const overview=node('div')
     overview.className='qa-overview'
@@ -108,7 +108,7 @@ const evidenceCopy = {
       runs.append(row)
     }
     const sources=node('div');sources.className='qa-sources'
-    sources.append(link(url,t[11]+' #'+data.run+' ↗'),link('https://github.com/DarkoCvetkovic/coinpulse/actions/workflows/daily-tests.yml',message('Browse execution history ↗')))
+    sources.append(link(url,t[11]+' #'+data.run+' ↗'),link('https://github.com/DarkoCvetkovic/crypto-price-trail/actions/workflows/daily-tests.yml',message('Browse execution history ↗')))
     runs.append(sources,node('small',data.branch+' · '+data.commit.slice(0,7)))
     const cov=node('div');cov.className='covpanel'
     cov.append(node('h3',message('Line coverage')))
