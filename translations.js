@@ -1275,3 +1275,6 @@ Object.assign(translations, {
     '我开发适合项目领域和流程的工具，以简化并加快 QA 工作。例如，Unflake 跟踪环境和测试运行，减少邮件干扰，并明确指出何时需要我采取行动。'
   ]
 })
+
+translations['Unflake and project-specific QA tooling.'] = ['Unflake i QA alati prilagođeni projektu.','Unflake e ferramentas QA específicas do projeto.','Unflake y herramientas QA específicas del proyecto.','Unflake und projektspezifische QA-Tools.','Unflakeとプロジェクト固有のQAツール。','Unflake et outils QA spécifiques au projet.','Unflake 与项目专用 QA 工具。']
+translations['Performance testing and release support.'] = ['Testiranje performansi i podrška izdanjima.','Testes de desempenho e suporte a versões.','Pruebas de rendimiento y soporte de versiones.','Performancetests und Release-Unterstützung.','パフォーマンステストとリリース支援。','Tests de performance et accompagnement des versions.','性能测试与发布支持。']
