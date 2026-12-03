@@ -1,4 +1,4 @@
-/* Render the most recent published CoinPulse regression, including failed jobs. */
+/* Render the most recent published Crypto Price Trail regression, including failed jobs. */
 (() => {
   const root = 'https://darkocvetkovic.github.io/coinpulse/reports/'
   const host = document.querySelector('#reports .evidence')
@@ -15,35 +15,35 @@
   }
 const evidenceCopy = {
   en: [
-    'I built the automated checks for CoinPulse, a cryptocurrency tracker. They follow a user from sign-in to a recorded trade, verify that only the owner can edit a transaction, and check that price updates resume after a data outage.',
+    'I built the automated checks for Crypto Price Trail, a cryptocurrency tracker. They follow a user from sign-in to a recorded trade, verify that only the owner can edit a transaction, and check that price updates resume after a data outage.',
     'CI suites passed', 'Browser checks with expected outcomes', 'Median API response', 'Browser workflows and API data', 'Chromium, Firefox and WebKit', 'Java browser regression', 'API load baseline',
   ],
   'sr-Latn': [
-    'Za CoinPulse, aplikaciju za praćenje kriptovaluta, napravio sam automatizovane provere. Prate korisnika od prijave do evidentirane trgovine, proveravaju da samo vlasnik može da izmeni transakciju i da se cene osveže nakon prekida izvora podataka.',
+    'Za Crypto Price Trail, aplikaciju za praćenje kriptovaluta, napravio sam automatizovane provere. Prate korisnika od prijave do evidentirane trgovine, proveravaju da samo vlasnik može da izmeni transakciju i da se cene osveže nakon prekida izvora podataka.',
     'Uspešni CI paketi', 'Provere u pregledačima sa očekivanim ishodom', 'Medijana odziva API-ja', 'Tokovi u pregledaču i API podaci', 'Chromium, Firefox i WebKit', 'Regresija u pregledaču kroz Javu', 'Osnovni test opterećenja API-ja',
   ],
   pt: [
-    'Criei os testes automatizados do CoinPulse, um rastreador de criptomoedas. Eles acompanham o usuário do login ao registro de uma operação, verificam que apenas o titular pode alterá-la e confirmam a recuperação dos preços após uma interrupção dos dados.',
+    'Criei os testes automatizados do Crypto Price Trail, um rastreador de criptomoedas. Eles acompanham o usuário do login ao registro de uma operação, verificam que apenas o titular pode alterá-la e confirmam a recuperação dos preços após uma interrupção dos dados.',
     'Suítes de CI aprovadas', 'Verificações de navegador com resultado esperado', 'Resposta mediana da API', 'Fluxos no navegador e dados da API', 'Chromium, Firefox e WebKit', 'Regressão no navegador com Java', 'Carga de referência da API',
   ],
   es: [
-    'Creé las pruebas automatizadas de CoinPulse, un rastreador de criptomonedas. Siguen al usuario desde el acceso hasta el registro de una operación, verifican que solo el titular pueda editarla y comprueban la recuperación de precios tras un corte de datos.',
+    'Creé las pruebas automatizadas de Crypto Price Trail, un rastreador de criptomonedas. Siguen al usuario desde el acceso hasta el registro de una operación, verifican que solo el titular pueda editarla y comprueban la recuperación de precios tras un corte de datos.',
     'Conjuntos de CI aprobados', 'Pruebas de navegador con resultado esperado', 'Mediana de respuesta de la API', 'Flujos de navegador y datos de la API', 'Chromium, Firefox y WebKit', 'Regresión en navegador con Java', 'Prueba de carga de referencia',
   ],
   de: [
-    'Für den Kryptotracker CoinPulse habe ich automatisierte Tests entwickelt. Sie prüfen den Weg von der Anmeldung bis zum gebuchten Handel, die Eigentümerrechte beim Ändern von Transaktionen und die Kurserholung nach einem Ausfall der Datenquelle.',
+    'Für den Kryptotracker Crypto Price Trail habe ich automatisierte Tests entwickelt. Sie prüfen den Weg von der Anmeldung bis zum gebuchten Handel, die Eigentümerrechte beim Ändern von Transaktionen und die Kurserholung nach einem Ausfall der Datenquelle.',
     'Erfolgreiche CI-Testsuiten', 'Browserprüfungen mit erwartetem Ergebnis', 'Mediane API-Antwortzeit', 'Browserabläufe und API-Daten', 'Chromium, Firefox und WebKit', 'Browser-Regression mit Java', 'API-Lastmessung',
   ],
   ja: [
-    '暗号資産トラッカーCoinPulseの自動テストを構築しました。ログインから取引記録までの操作、所有者だけが取引を編集できること、データ配信の中断後に価格更新が再開することを検証しています。',
+    '暗号資産トラッカーCrypto Price Trailの自動テストを構築しました。ログインから取引記録までの操作、所有者だけが取引を編集できること、データ配信の中断後に価格更新が再開することを検証しています。',
     '成功したCIスイート', '期待どおりの結果となったブラウザ検証', 'API応答時間の中央値', 'ブラウザ操作とAPIデータ', 'Chromium、Firefox、WebKit', 'Javaによるブラウザ回帰テスト', 'API基準負荷テスト',
   ],
   fr: [
-    'J’ai conçu les tests automatisés de CoinPulse, un outil de suivi des cryptomonnaies. Ils couvrent le parcours de la connexion à l’enregistrement d’une transaction, vérifient que seul son propriétaire peut la modifier et contrôlent la reprise des cours après une interruption des données.',
+    'J’ai conçu les tests automatisés de Crypto Price Trail, un outil de suivi des cryptomonnaies. Ils couvrent le parcours de la connexion à l’enregistrement d’une transaction, vérifient que seul son propriétaire peut la modifier et contrôlent la reprise des cours après une interruption des données.',
     'Suites CI réussies', 'Vérifications navigateur au résultat attendu', 'Réponse médiane de l’API', 'Parcours navigateur et données API', 'Chromium, Firefox et WebKit', 'Régression navigateur en Java', 'Charge de référence de l’API',
   ],
   'zh-Hans': [
-    '我为加密货币跟踪工具 CoinPulse 构建了自动化测试，覆盖从登录到交易记录的流程，验证只有所有者才能修改交易，并检查数据源中断后价格能否恢复更新。',
+    '我为加密货币跟踪工具 Crypto Price Trail 构建了自动化测试，覆盖从登录到交易记录的流程，验证只有所有者才能修改交易，并检查数据源中断后价格能否恢复更新。',
     '通过的 CI 套件', '结果符合预期的浏览器检查', 'API 响应时间中位数', '浏览器流程与 API 数据', 'Chromium、Firefox 和 WebKit', 'Java 浏览器回归测试', 'API 基准负载测试',
   ],
 }
