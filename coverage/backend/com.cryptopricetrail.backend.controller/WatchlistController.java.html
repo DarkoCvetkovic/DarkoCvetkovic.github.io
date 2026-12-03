@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WatchlistController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">crypto-price-trail-backend</a> &gt; <a href="index.source.html" class="el_package">com.cryptopricetrail.backend.controller</a> &gt; <span class="el_source">WatchlistController.java</span></div><h1>WatchlistController.java</h1><pre class="source lang-java linenums">package com.cryptopricetrail.backend.controller;
+
+import com.cryptopricetrail.backend.dto.WatchlistRequest;
+import com.cryptopricetrail.backend.exception.ConflictException;
+import com.cryptopricetrail.backend.exception.NotFoundException;
+import com.cryptopricetrail.backend.model.Coin;
+import com.cryptopricetrail.backend.model.User;
+import com.cryptopricetrail.backend.model.WatchlistItem;
+import com.cryptopricetrail.backend.repository.CoinRepository;
+import com.cryptopricetrail.backend.repository.UserRepository;
+import com.cryptopricetrail.backend.repository.WatchlistRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/watchlist&quot;)
+@Tag(name = &quot;Watchlist&quot;, description = &quot;Watchlist of the authenticated user&quot;)
+public class WatchlistController {
+
+    private final WatchlistRepository watchlistRepository;
+    private final CoinRepository coinRepository;
+    private final UserRepository userRepository;
+
+    public WatchlistController(WatchlistRepository watchlistRepository,
+                               CoinRepository coinRepository,
+<span class="fc" id="L40">                               UserRepository userRepository) {</span>
+<span class="fc" id="L41">        this.watchlistRepository = watchlistRepository;</span>
+<span class="fc" id="L42">        this.coinRepository = coinRepository;</span>
+<span class="fc" id="L43">        this.userRepository = userRepository;</span>
+<span class="fc" id="L44">    }</span>
+
+    @Operation(summary = &quot;List watchlist items of the authenticated user&quot;)
+    @GetMapping
+    public List&lt;WatchlistItem&gt; list(Authentication authentication) {
+<span class="fc" id="L49">        return watchlistRepository.findByUserUsernameOrderByIdAsc(authentication.getName());</span>
+    }
+
+    @Operation(summary = &quot;Add a coin to the watchlist (409 if already present)&quot;)
+    @PostMapping
+    public ResponseEntity&lt;WatchlistItem&gt; add(@Valid @RequestBody WatchlistRequest request,
+                                             Authentication authentication) {
+<span class="fc" id="L56">        Coin coin = coinRepository.findById(request.coinId())</span>
+<span class="fc" id="L57">                .orElseThrow(() -&gt; new NotFoundException(&quot;Coin with id &quot; + request.coinId() + &quot; not found&quot;));</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (watchlistRepository.existsByUserUsernameAndCoinId(authentication.getName(), coin.getId())) {</span>
+<span class="fc" id="L59">            throw new ConflictException(&quot;Coin &quot; + coin.getSymbol() + &quot; is already on the watchlist&quot;);</span>
+        }
+<span class="fc" id="L61">        User user = userRepository.findByUsername(authentication.getName())</span>
+<span class="pc" id="L62">                .orElseThrow(() -&gt; new NotFoundException(&quot;User &quot; + authentication.getName() + &quot; not found&quot;));</span>
+
+<span class="fc" id="L64">        WatchlistItem item = new WatchlistItem();</span>
+<span class="fc" id="L65">        item.setUser(user);</span>
+<span class="fc" id="L66">        item.setCoin(coin);</span>
+<span class="fc" id="L67">        return ResponseEntity.status(HttpStatus.CREATED).body(watchlistRepository.save(item));</span>
+    }
+
+    @Operation(summary = &quot;Remove a coin from the watchlist&quot;)
+    @DeleteMapping(&quot;/{coinId}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void remove(@PathVariable Long coinId, Authentication authentication) {
+<span class="fc" id="L74">        WatchlistItem item = watchlistRepository</span>
+<span class="fc" id="L75">                .findByUserUsernameAndCoinId(authentication.getName(), coinId)</span>
+<span class="fc" id="L76">                .orElseThrow(() -&gt; new NotFoundException(&quot;Coin with id &quot; + coinId + &quot; is not on the watchlist&quot;));</span>
+<span class="fc" id="L77">        watchlistRepository.delete(item);</span>
+<span class="fc" id="L78">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

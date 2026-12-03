@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">crypto-price-trail-backend</a> &gt; <a href="index.source.html" class="el_package">com.cryptopricetrail.backend.security</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package com.cryptopricetrail.backend.security;
+
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.io.IOException;
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final JwtAuthFilter jwtAuthFilter;
+    private final List&lt;String&gt; allowedOrigins;
+
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter,
+<span class="fc" id="L32">                          @Value(&quot;${crypto.price.trail.cors.allowed-origins}&quot;) List&lt;String&gt; allowedOrigins) {</span>
+<span class="fc" id="L33">        this.jwtAuthFilter = jwtAuthFilter;</span>
+<span class="fc" id="L34">        this.allowedOrigins = allowedOrigins;</span>
+<span class="fc" id="L35">    }</span>
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+<span class="fc" id="L39">        http</span>
+<span class="fc" id="L40">                .csrf(csrf -&gt; csrf.disable())</span>
+<span class="fc" id="L41">                .cors(Customizer.withDefaults())</span>
+                // allow the H2 console to render inside its frame
+<span class="fc" id="L43">                .headers(headers -&gt; headers.frameOptions(frame -&gt; frame.sameOrigin()))</span>
+<span class="fc" id="L44">                .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
+<span class="fc" id="L45">                .authorizeHttpRequests(auth -&gt; auth</span>
+<span class="fc" id="L46">                        .requestMatchers(</span>
+                                &quot;/api/auth/**&quot;,
+                                &quot;/api/public/market&quot;,
+                                &quot;/api/test/**&quot;,
+                                &quot;/h2-console/**&quot;,
+                                &quot;/swagger-ui/**&quot;,
+                                &quot;/swagger-ui.html&quot;,
+                                &quot;/v3/api-docs/**&quot;,
+<span class="fc" id="L54">                                &quot;/error&quot;).permitAll()</span>
+<span class="fc" id="L55">                        .requestMatchers(&quot;/api/users/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L56">                        .requestMatchers(HttpMethod.POST, &quot;/api/coins/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L57">                        .requestMatchers(HttpMethod.PUT, &quot;/api/coins/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L58">                        .requestMatchers(HttpMethod.DELETE, &quot;/api/coins/**&quot;).hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L59">                        .anyRequest().authenticated())</span>
+<span class="fc" id="L60">                .exceptionHandling(ex -&gt; ex</span>
+<span class="fc" id="L61">                        .authenticationEntryPoint((request, response, authException) -&gt;</span>
+<span class="fc" id="L62">                                writeJsonError(response, HttpServletResponse.SC_UNAUTHORIZED, &quot;Unauthorized&quot;))</span>
+<span class="fc" id="L63">                        .accessDeniedHandler((request, response, accessDeniedException) -&gt;</span>
+<span class="fc" id="L64">                                writeJsonError(response, HttpServletResponse.SC_FORBIDDEN, &quot;Forbidden&quot;)))</span>
+<span class="fc" id="L65">                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);</span>
+<span class="fc" id="L66">        return http.build();</span>
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+<span class="fc" id="L71">        return new BCryptPasswordEncoder();</span>
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+<span class="fc" id="L76">        CorsConfiguration configuration = new CorsConfiguration();</span>
+<span class="fc" id="L77">        configuration.setAllowedOrigins(allowedOrigins);</span>
+<span class="fc" id="L78">        configuration.setAllowedMethods(List.of(&quot;GET&quot;, &quot;POST&quot;, &quot;PUT&quot;, &quot;DELETE&quot;, &quot;OPTIONS&quot;));</span>
+<span class="fc" id="L79">        configuration.setAllowedHeaders(List.of(&quot;*&quot;));</span>
+<span class="fc" id="L80">        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();</span>
+<span class="fc" id="L81">        source.registerCorsConfiguration(&quot;/**&quot;, configuration);</span>
+<span class="fc" id="L82">        return source;</span>
+    }
+
+    private static void writeJsonError(HttpServletResponse response, int status, String message) throws IOException {
+<span class="fc" id="L86">        response.setStatus(status);</span>
+<span class="fc" id="L87">        response.setContentType(MediaType.APPLICATION_JSON_VALUE);</span>
+<span class="fc" id="L88">        response.getWriter().write(&quot;{\&quot;status\&quot;:&quot; + status + &quot;,\&quot;message\&quot;:\&quot;&quot; + message + &quot;\&quot;}&quot;);</span>
+<span class="fc" id="L89">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
