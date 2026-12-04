@@ -1,0 +1,252 @@
+@scope (#reports) {
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #f4f2e9;
+        color: #203b2e;
+        font: 15px/1.5 system-ui, sans-serif
+    }
+
+    main {
+        max-width: 1060px;
+        margin: auto;
+        padding: 32px
+    }
+
+    header,
+    .head,
+    .foot,
+    .summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px
+    }
+
+    header {
+        border-bottom: 1px solid #afbdac;
+        padding-bottom: 12px;
+        font-size: 13px
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+        margin: 0
+    }
+
+    h1 {
+        font: 48px Georgia, serif;
+        letter-spacing: -2px;
+        margin: 24px 0
+    }
+
+    article {
+        background: #fffef8;
+        border: 1px solid #bdc7b9;
+        border-radius: 14px;
+        padding: 22px 26px;
+        margin: 14px 0
+    }
+
+    h2 {
+        font: bold 29px Georgia, serif
+    }
+
+    .head time,
+    footer,
+    small {
+        color: #546557;
+        font-size: 12px
+    }
+
+    .summary {
+        justify-content: flex-start;
+        align-items: stretch;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 18px 0
+    }
+
+    .metric {
+        min-width: 135px;
+        border-left: 3px solid #acc1a2;
+        padding: 0 14px 0 10px
+    }
+
+    .metric b {
+        display: block;
+        font-size: 22px;
+        line-height: 1.25
+    }
+
+    .metric span {
+        font-size: 13px
+    }
+
+    .foot {
+        justify-content: flex-start
+    }
+
+    .levels {
+        color: #48604d;
+        margin: 6px 0
+    }
+
+    .coverage {
+        background: #eaf0e4;
+        border-radius: 8px;
+        padding: 16px;
+        align-self: start
+    }
+
+    h3 {
+        font: bold 20px Georgia, serif;
+        margin-bottom: 13px
+    }
+
+    .cov {
+        margin: 12px 0
+    }
+
+    .cov div {
+        display: flex;
+        justify-content: space-between;
+        gap: 9px;
+        font-size: 13px
+    }
+
+    meter {
+        width: 100%;
+        accent-color: #426d4c
+    }
+
+    .report {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 2px solid #42674d;
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+        gap: 18px
+    }
+
+    .scroll {
+        overflow: auto
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px
+    }
+
+    td,
+    th {
+        text-align: right;
+        padding: 9px 5px;
+        border-bottom: 1px solid #d9dfd4
+    }
+
+    th:first-child,
+    td:first-child {
+        text-align: left
+    }
+
+    thead {
+        background: #eaf0e4
+    }
+
+    td:last-child {
+        font-weight: 750;
+        color: #285437
+    }
+
+    section p {
+        font-size: 13px;
+        margin: 10px 0 0
+    }
+
+    footer {
+        grid-column: 1/-1
+    }
+
+    summary {
+        cursor: pointer;
+        width: fit-content;
+        border: 1px solid #829a83;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 700
+    }
+
+    summary .less,
+    details[open] .more {
+        display: none
+    }
+
+    details[open] .less {
+        display: inline
+    }
+
+    @media(max-width:740px) {
+        article {
+            padding: 16px
+        }
+
+        .report {
+            grid-template-columns: minmax(0, 1fr)
+        }
+
+        .head {
+            align-items: flex-start;
+            flex-wrap: wrap
+        }
+
+        .metric {
+            min-width: 40%
+        }
+
+        h1 {
+            font-size: 38px
+        }
+    }
+
+}
+
+#reports .report-cards {
+    max-width: 1060px;
+    margin: auto
+}
+
+#reports .report-cards h2 {
+    margin: 0
+}
+
+#reports .report-cards article {
+    display: block
+}
+
+#reports .report section {
+    padding: 0;
+    margin: 0
+}
+
+#reports .report .coverage {
+    padding: 16px
+}
+
+#reports .report table {
+    display: table
+}
+
+#reports h2.report-title {
+    font: bold 36px Georgia, serif;
+    margin-bottom: 18px
+}

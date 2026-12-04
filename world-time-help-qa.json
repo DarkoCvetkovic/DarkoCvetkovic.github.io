@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "outcome": "",
+  "suites": {
+    "unit": {
+      "total": 207,
+      "passed": 207,
+      "skipped": 0,
+      "failed": 0,
+      "coverage": {
+        "lines": 98.4,
+        "statements": 97.09,
+        "branches": 94.07,
+        "functions": 97.15
+      }
+    },
+    "web": {
+      "total": 100,
+      "passed": 97,
+      "skipped": 3,
+      "failed": 0
+    },
+    "jvm": {
+      "total": 3,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0
+    },
+    "appium": {
+      "total": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0
+    }
+  }
+}

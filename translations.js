@@ -1282,3 +1282,249 @@ translations['Performance testing and release support.'] = ['Testiranje performa
 translations['Unflake - project-specific QA tooling.'] = ['Unflake - QA alati prilagođeni projektu.','Unflake - ferramentas QA específicas do projeto.','Unflake - herramientas QA específicas del proyecto.','Unflake - projektspezifische QA-Tools.','Unflake - プロジェクト固有のQAツール。','Unflake - outils QA spécifiques au projet.','Unflake - 项目专用 QA 工具。']
 translations['Performance testing with JMeter.'] = ['Testiranje performansi pomoću JMetera.','Testes de desempenho com JMeter.','Pruebas de rendimiento con JMeter.','Performancetests mit JMeter.','JMeterによるパフォーマンステスト。','Tests de performance avec JMeter.','使用 JMeter 进行性能测试。']
 translations['I use JMeter to test API performance and measure response times under load.'] = ['Koristim JMeter za testiranje performansi API-ja i merenje vremena odziva pod opterećenjem.','Uso JMeter para testar o desempenho das APIs e medir os tempos de resposta sob carga.','Uso JMeter para probar el rendimiento de las API y medir los tiempos de respuesta bajo carga.','Ich nutze JMeter, um die API-Performance zu testen und Antwortzeiten unter Last zu messen.','JMeterでAPIのパフォーマンスをテストし、負荷時の応答時間を測定しています。','J’utilise JMeter pour tester les performances des API et mesurer les temps de réponse sous charge.','我使用 JMeter 测试 API 性能并测量负载下的响应时间。']
+
+Object.assign(translations, {
+  "Project test reports": [
+    "Izveštaji o testovima",
+    "Relatórios de testes",
+    "Informes de pruebas",
+    "Testberichte",
+    "テストレポート",
+    "Rapports de test",
+    "项目测试报告"
+  ],
+  "See more details": [
+    "Prikaži detalje",
+    "Ver detalhes",
+    "Ver detalles",
+    "Details anzeigen",
+    "詳細を見る",
+    "Voir les détails",
+    "查看详情"
+  ],
+  "Hide details": [
+    "Sakrij detalje",
+    "Ocultar detalhes",
+    "Ocultar detalles",
+    "Details ausblenden",
+    "詳細を閉じる",
+    "Masquer les détails",
+    "收起详情"
+  ],
+  "Results by test suite": [
+    "Rezultati po test paketu",
+    "Resultados por suíte",
+    "Resultados por suite",
+    "Ergebnisse je Testsuite",
+    "スイート別の結果",
+    "Résultats par suite",
+    "各测试套件结果"
+  ],
+  "Suite": [
+    "Paket",
+    "Suíte",
+    "Suite",
+    "Testsuite",
+    "スイート",
+    "Suite",
+    "套件"
+  ],
+  "Total": [
+    "Ukupno",
+    "Total",
+    "Total",
+    "Gesamt",
+    "合計",
+    "Total",
+    "总数"
+  ],
+  "Passed": [
+    "Prošlo",
+    "Aprovado",
+    "Aprobado",
+    "Bestanden",
+    "成功",
+    "Réussi",
+    "通过"
+  ],
+  "Skipped": [
+    "Preskočeno",
+    "Ignorado",
+    "Omitido",
+    "Übersprungen",
+    "スキップ",
+    "Ignoré",
+    "跳过"
+  ],
+  "Pass rate": [
+    "Prolaznost",
+    "Taxa de aprovação",
+    "Tasa de éxito",
+    "Erfolgsquote",
+    "合格率",
+    "Taux de réussite",
+    "通过率"
+  ],
+  "Code coverage": [
+    "Pokrivenost koda",
+    "Cobertura de código",
+    "Cobertura de código",
+    "Codeabdeckung",
+    "コードカバレッジ",
+    "Couverture du code",
+    "代码覆盖率"
+  ],
+  "suites passed": [
+    "uspešnih paketa",
+    "suítes aprovadas",
+    "suites aprobadas",
+    "Testsuiten bestanden",
+    "成功したスイート",
+    "suites réussies",
+    "套件通过"
+  ],
+  "reported browser-suite checks": [
+    "provera u paketima za pregledače",
+    "verificações de navegador",
+    "comprobaciones de navegador",
+    "Browserprüfungen",
+    "ブラウザー検証",
+    "vérifications navigateur",
+    "浏览器检查"
+  ],
+  "load-test requests": [
+    "zahteva pri testu opterećenja",
+    "requisições de carga",
+    "solicitudes de carga",
+    "Lasttestanfragen",
+    "負荷テスト要求",
+    "requêtes de charge",
+    "负载测试请求"
+  ],
+  "Expected outcomes": [
+    "Očekivani ishodi",
+    "Resultados esperados",
+    "Resultados esperados",
+    "Erwartete Ergebnisse",
+    "期待どおりの結果",
+    "Résultats attendus",
+    "预期结果"
+  ],
+  "Backend lines": [
+    "Backend linije",
+    "Linhas do backend",
+    "Líneas del backend",
+    "Backend-Zeilen",
+    "バックエンドの行",
+    "Lignes backend",
+    "后端行"
+  ],
+  "Selected frontend lines": [
+    "Linije izabranih frontend modula",
+    "Linhas de frontend selecionadas",
+    "Líneas de frontend seleccionadas",
+    "Ausgewählte Frontend-Zeilen",
+    "対象フロントエンド行",
+    "Lignes frontend sélectionnées",
+    "选定前端代码行"
+  ],
+  "Unit suite · lines": [
+    "Unit paket · linije",
+    "Testes unitários · linhas",
+    "Pruebas unitarias · líneas",
+    "Unit-Tests · Zeilen",
+    "単体テスト・行",
+    "Tests unitaires · lignes",
+    "单元测试 · 行"
+  ],
+  "Statements": [
+    "Naredbe",
+    "Instruções",
+    "Sentencias",
+    "Anweisungen",
+    "命令",
+    "Instructions",
+    "语句"
+  ],
+  "Branches": [
+    "Grane",
+    "Ramificações",
+    "Ramas",
+    "Verzweigungen",
+    "分岐",
+    "Branches",
+    "分支"
+  ],
+  "Functions": [
+    "Funkcije",
+    "Funções",
+    "Funciones",
+    "Funktionen",
+    "関数",
+    "Fonctions",
+    "函数"
+  ],
+  "Backend & frontend unit tests · Browser & API automation · API load testing": [
+    "Backend i frontend unit testovi · Automatizacija pregledača i API-ja · Test opterećenja API-ja",
+    "Testes unitários de backend e frontend · Automação de navegador e API · Carga de API",
+    "Pruebas unitarias de backend y frontend · Automatización de navegador y API · Carga de API",
+    "Backend- und Frontend-Unit-Tests · Browser- und API-Automatisierung · API-Lasttests",
+    "バックエンド・フロントエンド単体テスト · ブラウザー・API自動化 · API負荷テスト",
+    "Tests unitaires backend et frontend · Automatisation navigateur et API · Charge API",
+    "前后端单元测试 · 浏览器和 API 自动化 · API 负载测试"
+  ],
+  "Unit, component & server tests · Web E2E · Android unit & emulator E2E": [
+    "Unit, komponentni i serverski testovi · Web E2E · Android unit i E2E na emulatoru",
+    "Testes unitários, de componentes e servidor · E2E web · Testes Android unitários e E2E em emulador",
+    "Pruebas unitarias, de componentes y servidor · E2E web · Pruebas Android unitarias y E2E en emulador",
+    "Unit-, Komponenten- und Servertests · Web-E2E · Android-Unit- und Emulator-E2E-Tests",
+    "単体・コンポーネント・サーバーテスト · Web E2E · Android単体・エミュレーターE2E",
+    "Tests unitaires, composants et serveur · E2E web · Tests Android unitaires et E2E sur émulateur",
+    "单元、组件及服务器测试 · Web E2E · Android 单元及模拟器 E2E"
+  ],
+  "unit, component & server": [
+    "unit, komponentni i serverski",
+    "unitários, componentes e servidor",
+    "unitarias, componentes y servidor",
+    "Unit, Komponenten und Server",
+    "単体・コンポーネント・サーバー",
+    "unitaires, composants et serveur",
+    "单元、组件及服务器"
+  ],
+  "web E2E tests": [
+    "web E2E testova",
+    "testes web E2E",
+    "pruebas web E2E",
+    "Web-E2E-Tests",
+    "Web E2Eテスト",
+    "tests E2E web",
+    "Web E2E 测试"
+  ],
+  "Android JVM tests": [
+    "Android JVM testa",
+    "testes Android JVM",
+    "pruebas JVM de Android",
+    "Android-JVM-Tests",
+    "Android JVMテスト",
+    "tests JVM Android",
+    "Android JVM 测试"
+  ],
+  "Android Appium scenarios": [
+    "Android Appium scenarija",
+    "cenários Appium Android",
+    "escenarios Appium Android",
+    "Android-Appium-Szenarien",
+    "Android Appiumシナリオ",
+    "scénarios Appium Android",
+    "Android Appium 场景"
+  ],
+  "Pass rate = passed ÷ total listed tests, including skipped tests.": [
+    "Prolaznost = prošli testovi ÷ svi navedeni testovi, uključujući preskočene.",
+    "Taxa = aprovados ÷ total, incluindo ignorados.",
+    "Tasa = aprobadas ÷ total, incluidas las omitidas.",
+    "Quote = bestanden ÷ Gesamtzahl einschließlich übersprungener Tests.",
+    "合格率 = 成功数 ÷ スキップを含む全テスト数。",
+    "Taux = tests réussis ÷ total, tests ignorés inclus.",
+    "通过率 = 通过数 ÷ 列出的测试总数（含跳过）。"
+  ]
+})
