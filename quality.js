@@ -2,6 +2,7 @@
 (() => {
     const root = 'https://darkocvetkovic.github.io/crypto-price-trail/reports/'
     let crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
+    const snapshot = crypto.data
     let world
     const dash = '—'
     const count = value => Number.isInteger(value) && value >= 0 ? value : dash
@@ -46,25 +47,28 @@
         metrics[2].textContent = count(s.jmeter.requests)
         const rows = card.querySelectorAll('tbody tr')
         browser.forEach((job, i) => {
-            cells(rows[i], [count(job.total), count(job.passed), count(job.skipped ?? (job.total > 0 && job.total === job.passed ? 0 : null)), rate(job.passed, job.total)])
+            const saved = data.run === snapshot.run && data.attempt === snapshot.attempt ? snapshot.suites.playwright.passed : null
+            const passed = job.passed ?? (i === 1 ? saved : null)
+            const expectedOnly = i === 1 && !Number.isInteger(passed) && Number.isInteger(job.expected)
+            cells(rows[i], [count(job.total), expectedOnly ? job.expected + " (" + message("Expected outcomes") + ")" : count(passed), count(job.skipped ?? (job.total > 0 && job.total === job.passed ? 0 : null)), expectedOnly ? rate(job.expected, job.total) + " (" + message("Expected outcomes") + ")" : rate(passed, job.total)])
             if (job.report) {
                 const key = ['cypress', 'playwright', 'selenium'][i]
                 const link = document.createElement('a')
                 link.href = base + key + '/'
                 link.textContent = ['Cypress', 'Playwright', 'Selenium'][i]
                 rows[i].cells[0].replaceChildren(link)
+            } else {
+                rows[i].cells[0].textContent = ['Cypress', 'Playwright', 'Selenium'][i]
             }
         })
-        const notes = card.querySelectorAll('.report section:first-child > p')
-        const outcome = value => message(({
-            success: 'Pass',
-            failure: 'Fail',
-            skipped: 'Skipped',
-            cancelled: 'Cancelled'
-        })[value] || 'Unavailable')
-        notes[0].textContent = 'Playwright · ' + message('Expected outcomes') + ': ' + count(s.playwright.expected) + ' / ' + count(s.playwright.total)
-        notes[1].textContent = 'Backend · ' + outcome(s.backend.status) + '　Frontend · ' + outcome(s.frontend.status)
-        notes[2].textContent = 'JMeter · ' + count(s.jmeter.requests) + ' ' + message('requests') + ' · ' + count(s.jmeter.errors) + ' ' + message('errors') + ' · p50 ' + (s.jmeter.medianMs ?? dash) + ' ms'
+        const load = card.querySelector('.load-report')
+        const values = load.querySelectorAll('dd')
+        values[0].textContent = count(s.jmeter.requests)
+        values[1].textContent = count(s.jmeter.errors)
+        values[2].textContent = Number.isFinite(s.jmeter.medianMs) ? s.jmeter.medianMs + ' ms' : dash
+        const link = load.querySelector('a')
+        if (s.jmeter.report) link.href = base + 'jmeter/'
+        else link.removeAttribute('href')
         const bars = card.querySelectorAll('.cov')
         for (const [i, key, label] of [
                 [0, 'backend', 'Backend lines'],
@@ -72,6 +76,15 @@
             ]) {
             const job = s[key]
             cover(bars[i], message(label) + ' · ' + count(job.covered) + ' / ' + count(job.total), job.total > 0 ? Number((100 * job.covered / job.total).toFixed(1)) : null)
+            let report = bars[i].querySelector('a')
+            if (!report) {
+                report = document.createElement('a')
+                bars[i].append(report)
+            }
+            report.textContent = message(key === 'backend' ? 'Inspect JaCoCo coverage ↗' : 'Inspect Vitest coverage ↗')
+            if (job.report) report.href = base + key + '/'
+            else report.removeAttribute('href')
+
         }
     }
 

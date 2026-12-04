@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Time Help · Test report</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2e9;color:#213c30;font:16px/1.55 system-ui;margin:0}main{max-width:900px;margin:auto;padding:30px 20px}a{color:#26563a}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:36px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0}nav a{padding:6px 10px;border:1px solid #aabbab;border-radius:7px}nav [aria-current]{background:#254a35;color:white}article{background:#fffef8;border:1px solid #bac7ba;border-radius:10px;padding:8px 20px 22px}.stats{display:flex;flex-wrap:wrap;gap:12px 28px}.stats div{border-left:3px solid #acc1a2;padding-left:10px}dd{font-size:21px;font-weight:700;margin:0}dt,time{font-size:14px}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #d8dfd3;padding:6px;overflow-wrap:anywhere}td:last-child{font-weight:650}
+</style>
+<main><a href="./#world-qa">← Portfolio</a><h1>World Time Help test report</h1>
+<nav aria-label="Test suites"><a href="?suite=unit">Unit &amp; component</a><a href="?suite=web">Web · Playwright</a><a href="?suite=jvm">Android · JVM</a><a href="?suite=appium">Android · Appium</a></nav>
+<article><h2 id="suite">Test suite</h2><time></time><dl class="stats"></dl><div id="breakdown"></div><p id="notice" role="status">Loading report…</p><noscript>Enable JavaScript to view the published test data.</noscript></article></main>
+<script>
+async function showReport() {
+  const links = [...document.querySelectorAll('nav a')]
+  const active = links.find(a => a.search === location.search) || links[0]
+  const key = new URL(active.href).searchParams.get('suite')
+  active.setAttribute('aria-current', 'page')
+  document.querySelector('#suite').textContent = active.textContent
+  const response = await fetch('world-time-help-qa.json', {cache:'no-cache'})
+  if (!response.ok) throw Error('Report unavailable')
+  const report = await response.json()
+  const time = document.querySelector('time')
+  time.dateTime = report.date
+  time.textContent = new Intl.DateTimeFormat('en', {dateStyle:'long'}).format(new Date(report.date))
+  const suite = report.suites[key]
+  const notice = document.querySelector('#notice')
+  if (!Number.isInteger(suite?.total)) { notice.textContent = 'No results recorded for this suite in this run.'; return }
+  function node(tag, text) { const el = document.createElement(tag); el.textContent = text; return el }
+  for (const [field,label] of [['total','Total'],['passed','Passed'],['failed','Failed'],['skipped','Skipped']]) {
+    const group = document.createElement('div')
+    group.append(node('dt',label),node('dd',suite[field]))
+    document.querySelector('.stats').append(group)
+  }
+  const entries = suite.cases || suite.groups
+  if (!entries?.length) { notice.textContent = 'This run includes suite totals only.'; return }
+  const table = document.createElement('table')
+  const header = table.createTHead().insertRow()
+  header.append(node('th',suite.groups ? 'Test group' : 'Test case'),node('th','Outcome'))
+  const body = table.createTBody()
+  for (const test of entries) {
+    const row = body.insertRow()
+    row.append(node('td',test.name),node('td',test.status))
+  }
+  document.querySelector('#breakdown').append(table)
+  notice.hidden = true
+}
+showReport().catch(() => { document.querySelector('#notice').textContent = 'The published report could not be loaded.' })
+</script></html>
