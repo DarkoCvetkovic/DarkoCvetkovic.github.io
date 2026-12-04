@@ -3,6 +3,7 @@
     const root = 'https://darkocvetkovic.github.io/crypto-price-trail/reports/'
     let crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
     const snapshot = crypto.data
+    const verifiedPasses = new Map([[snapshot.run + ':' + snapshot.attempt, snapshot.suites.playwright.passed]])
     let world
     const dash = '—'
     const count = value => Number.isInteger(value) && value >= 0 ? value : dash
@@ -43,14 +44,16 @@
         const metrics = card.querySelectorAll('.metric b')
         metrics[0].textContent = Object.values(s).filter(job => job.status === 'success').length + ' / 6'
         const browser = [s.cypress, s.playwright, s.selenium]
-        metrics[1].textContent = browser.every(job => Number.isInteger(job.total)) ? browser.reduce((sum, job) => sum + job.total, 0) : dash
+        const pwPassed = s.playwright.passed ?? verifiedPasses.get(data.run + ':' + data.attempt)
+        metrics[1].textContent = Number.isInteger(pwPassed) ? pwPassed + ' / ' + s.playwright.total : message('Awaiting report')
         metrics[2].textContent = count(s.jmeter.requests)
         const rows = card.querySelectorAll('tbody tr')
         browser.forEach((job, i) => {
-            const saved = data.run === snapshot.run && data.attempt === snapshot.attempt ? snapshot.suites.playwright.passed : null
-            const passed = job.passed ?? (i === 1 ? saved : null)
-            const expectedOnly = i === 1 && !Number.isInteger(passed) && Number.isInteger(job.expected)
-            cells(rows[i], [count(job.total), expectedOnly ? job.expected + " (" + message("Expected outcomes") + ")" : count(passed), count(job.skipped ?? (job.total > 0 && job.total === job.passed ? 0 : null)), expectedOnly ? rate(job.expected, job.total) + " (" + message("Expected outcomes") + ")" : rate(passed, job.total)])
+            const passed = i === 1 ? pwPassed : job.passed
+            const pending = message('Awaiting report')
+            cells(rows[i], [count(job.total), Number.isInteger(passed) ? passed : pending,
+                count(job.skipped ?? (job.total > 0 && job.total === passed ? 0 : null)),
+                Number.isInteger(passed) ? rate(passed, job.total) : pending])
             if (job.report) {
                 const key = ['cypress', 'playwright', 'selenium'][i]
                 const link = document.createElement('a')
@@ -61,13 +64,13 @@
                 rows[i].cells[0].textContent = ['Cypress', 'Playwright', 'Selenium'][i]
             }
         })
-        const load = card.querySelector('.load-report')
-        const values = load.querySelectorAll('dd')
-        values[0].textContent = count(s.jmeter.requests)
-        values[1].textContent = count(s.jmeter.errors)
-        values[2].textContent = Number.isFinite(s.jmeter.medianMs) ? s.jmeter.medianMs + ' ms' : dash
+        const load = card.querySelector('.load-row')
+        const { requests, errors, medianMs, report } = s.jmeter
+        const passedRequests = Number.isInteger(requests) && Number.isInteger(errors) ? requests - errors : null
+        cells(load, [count(requests) + ' ' + message('requests'), count(passedRequests), message('N/A'), rate(passedRequests, requests)])
+        load.querySelector('.median').textContent = Number.isFinite(medianMs) ? medianMs + ' ms · ' + message('Median response') : ''
         const link = load.querySelector('a')
-        if (s.jmeter.report) link.href = base + 'jmeter/'
+        if (report) link.href = base + 'jmeter/'
         else link.removeAttribute('href')
         const bars = card.querySelectorAll('.cov')
         for (const [i, key, label] of [
@@ -98,6 +101,9 @@
         const bars = card.querySelectorAll('.cov')
         for (const [i, key] of ['unit', 'web', 'jvm', 'appium'].entries()) {
             const job = world.suites[key] || {}
+            const anchor = rows[i].querySelector('a')
+            if (job.report === false) anchor.removeAttribute('href')
+            else anchor.href = 'reports/world-time-help/' + key + '/'
             metrics[i].textContent = count(job.total)
             cells(rows[i], [count(job.total), count(job.passed), count(job.skipped), rate(job.passed, job.total)])
         }
@@ -114,6 +120,24 @@
         return response.json()
     }
 
+    async function countPlaywrightPasses(base, data) {
+        const response = await fetch(base + 'playwright/index.html', {cache:'no-cache', signal:AbortSignal.timeout(15000)})
+        if (!response.ok) throw Error('Playwright report unavailable')
+        const html = await response.text()
+        const match = html.match(/<template id="playwrightReportBase64">data:application\/zip;base64,([^<]+)<\/template>/)
+        if (!match) throw Error('Playwright archive missing')
+        const archive = fflate.unzipSync(Uint8Array.from(atob(match[1]), ch => ch.charCodeAt(0)), {
+            filter: entry => /^(report|[a-f0-9]+)\.json$/.test(entry.name)
+        })
+        const readJson = name => JSON.parse(fflate.strFromU8(archive[name]))
+        const summary = readJson('report.json')
+        const tests = summary.files.flatMap(file => readJson(file.fileId + '.json').tests)
+        if (tests.length !== data.suites.playwright.total || summary.stats.expected !== data.suites.playwright.expected)
+            throw Error('Report metrics have changed')
+        const current = await read(base + 'quality.json')
+        if (current.run !== data.run || current.attempt !== data.attempt) throw Error('Report revision has changed')
+        return tests.filter(test => test.results.at(-1)?.status === 'passed').length
+    }
     function render() {
         renderCrypto();
         renderWorld()
@@ -130,6 +154,21 @@
     })).then(results => {
         crypto = [crypto, ...results.filter(r => r.status === 'fulfilled').map(r => r.value)].sort((a, b) => b.data.run - a.data.run || b.data.attempt - a.data.attempt)[0]
         renderCrypto()
+        const {base,data} = crypto
+        const key = data.run + ':' + data.attempt
+        if (data.suites.playwright.report && !Number.isInteger(data.suites.playwright.passed) && !verifiedPasses.has(key)) {
+            countPlaywrightPasses(base,data).then(passed => {
+                verifiedPasses.set(key,passed)
+                renderCrypto()
+            }).catch(() => {
+                const rows = document.querySelectorAll('#crypto-qa tbody tr')
+                rows[1].cells[2].textContent = message('Open report')
+                const link = rows[1].cells[0].querySelector('a')
+                if (link) rows[1].cells[2].replaceChildren(Object.assign(link.cloneNode(false),{textContent:message('Open report')}))
+                rows[1].cells[4].textContent = message('Unavailable')
+                document.querySelectorAll('#crypto-qa .metric b')[1].textContent = message('Unavailable')
+            })
+        }
     })
     read('world-time-help-qa.json').then(data => {
         if (data.suites && Number.isFinite(Date.parse(data.date))) {

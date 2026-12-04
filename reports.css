@@ -249,9 +249,7 @@
 #reports h2.report-title {
     font: bold 36px Georgia, serif;
     margin-bottom: 18px
-}#reports .load-report { margin-top: 1.25rem; }
-#reports .load-report h3 { font-size: 1rem; }
-#reports .load-report dl { display: flex; gap: 1.4rem; flex-wrap: wrap; margin: .5rem 0; }
-#reports .load-report dt, #reports .cov a { font-size: .8rem; }
-#reports .load-report dd { margin: .15rem 0 0; font-weight: 700; }
+}
+#reports .load-row .median { display:block; font:inherit; font-size:.85em; font-weight:400; }
+#reports .cov a { font-size: .8rem; }
 #reports .cov a { display: block; }

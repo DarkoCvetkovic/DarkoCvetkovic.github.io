@@ -1528,3 +1528,11 @@ Object.assign(translations, {
     "通过率 = 通过数 ÷ 列出的测试总数（含跳过）。"
   ]
 })
+
+Object.assign(translations, {
+  "Playwright tests passed": ["Prošli Playwright testovi", "Testes Playwright aprovados", "Pruebas de Playwright aprobadas", "Bestandene Playwright-Tests", "成功したPlaywrightテスト", "Tests Playwright réussis", "通过的 Playwright 测试"],
+  "Load test": ["Test opterećenja", "Teste de carga", "Prueba de carga", "Lasttest", "負荷テスト", "Test de charge", "负载测试"],
+  "Median response": ["Medijana odziva", "Resposta mediana", "Mediana de respuesta", "Median der Antwortzeit", "応答時間の中央値", "Réponse médiane", "响应时间中位数"],
+  "Awaiting report": ["Učitavanje izveštaja", "Carregando relatório", "Cargando informe", "Bericht wird geladen", "レポートを読み込み中", "Chargement du rapport", "正在加载报告"],
+  "Open report": ["Otvori izveštaj", "Abrir relatório", "Abrir informe", "Bericht öffnen", "レポートを開く", "Ouvrir le rapport", "打开报告"]
+})
