@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04T08:22:37Z",
+  "date": "2026-12-04T08:43:24.833854+00:00",
   "outcome": "Passed",
   "suites": {
     "unit": {
@@ -7,110 +7,843 @@
       "passed": 207,
       "skipped": 0,
       "failed": 0,
+      "cases": [
+        {
+          "name": "keeps the reserved preview visible when the native configuration bridge is unavailable",
+          "status": "passed"
+        },
+        {
+          "name": "uses the configured off mode in a bundled UI preview",
+          "status": "passed"
+        },
+        {
+          "name": "uses the configured preview mode in a bundled UI preview",
+          "status": "passed"
+        },
+        {
+          "name": "uses the configured test mode in a bundled UI preview",
+          "status": "passed"
+        },
+        {
+          "name": "uses the configured live mode in a bundled UI preview",
+          "status": "passed"
+        },
+        {
+          "name": "does not activate ads when the native bridge fails in off builds",
+          "status": "passed"
+        },
+        {
+          "name": "does not activate ads when the native bridge fails in test builds",
+          "status": "passed"
+        },
+        {
+          "name": "does not activate ads when the native bridge fails in live builds",
+          "status": "passed"
+        },
+        {
+          "name": "uses the real native build mode and fails closed for malformed configuration",
+          "status": "passed"
+        },
+        {
+          "name": "shows a labeled reserved slot without contacting an ad bridge in preview mode",
+          "status": "passed"
+        },
+        {
+          "name": "keeps the app usable when advertising is disabled or native configuration is unavailable",
+          "status": "passed"
+        },
+        {
+          "name": "positions native ads only in a visible slot, hides behind dialogs, and removes listeners",
+          "status": "passed"
+        },
+        {
+          "name": "offers privacy changes, handles declined requests and hides a failed ad surface",
+          "status": "passed"
+        },
+        {
+          "name": "recovers from initialization and positioning failures without affecting the rest of the app",
+          "status": "passed"
+        },
+        {
+          "name": "does not create a late banner after the component has been disposed",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > imports only a valid meeting fragment from owned HTTPS or the app scheme",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: not a url",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: javascript:alert(1)",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: http://www.worldtimehelp.com/",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: https://evil.test/",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: https://www.worldtimehelp.com.evil.test/",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: https://user@www.worldtimehelp.com/",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: https://www.worldtimehelp.com:9999/",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: https://www.worldtimehelp.com/other",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: worldtimehelp://other",
+          "status": "passed"
+        },
+        {
+          "name": "Android incoming meeting links > rejects untrusted or malformed input: https://www.worldtimehelp.com/#m=bad",
+          "status": "passed"
+        },
+        {
+          "name": "closes an open dialog before a meeting, then navigates or minimizes without discarding settings",
+          "status": "passed"
+        },
+        {
+          "name": "returns to clocks from a local planner after dialogs and app settings have priority",
+          "status": "passed"
+        },
+        {
+          "name": "notifies native after the UI tick and propagates an unavailable bridge for the bounded native fallback",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > exposes contact, feedback, legal information and optional support in a persistent Help tab",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > welcomes the user and enters compact clocks without erasing saved cities",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > remembers skip across launches and can restore welcome through app settings",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > keeps clock state when changing tabs and handles Android Back from settings",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > opens incoming meeting #m=example without welcome and returns to clocks",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > opens incoming meeting #plan=example without welcome and returns to clocks",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > handles a meeting received while welcome is open, then detaches listeners on unmount",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > resets app preferences without clearing unrelated local storage",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > explains a persistence failure while still allowing use of the app",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > updates the time-of-day greeting while the session stays open",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in Srpski (latinica)",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in Portugu\u00eas",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in English",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in Espa\u00f1ol",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in Deutsch",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in \u65e5\u672c\u8a9e",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in Fran\u00e7ais",
+          "status": "passed"
+        },
+        {
+          "name": "Android launch and retained preferences > localizes welcome and settings in \u7b80\u4f53\u4e2d\u6587",
+          "status": "passed"
+        },
+        {
+          "name": "keeps contact and legal entries available when support is not configured",
+          "status": "passed"
+        },
+        {
+          "name": "chooses launch and greeting states at session boundaries",
+          "status": "passed"
+        },
+        {
+          "name": "boots the real app and synchronizes document language and metadata",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > returns only public configuration and fails closed when unconfigured",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects cross-origin, non-JSON, empty and oversized bodies before delivery",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 0",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 1",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 2",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 3",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 4",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 5",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 6",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 7",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 8",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 9",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 10",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 11",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 12",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 13",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 14",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects invalid form data 15",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > rejects broken JSON without contacting a provider",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > supports both production hostnames without allowing another serving origin",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > requires a valid single-use contact challenge 0",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > requires a valid single-use contact challenge 1",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > requires a valid single-use contact challenge 2",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > accepts only a delivered response for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > accepts only a queued response for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > labels the support category for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > labels the privacy category for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > labels the other category for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > labels the feedback category for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > labels the idea category for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > labels the error category for the fixed inbox",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > gives independent submissions from the same sender different conversation subjects",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > never reports a bounce, suppression or missing delivery as success 0",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > never reports a bounce, suppression or missing delivery as success 1",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > never reports a bounce, suppression or missing delivery as success 2",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > never reports a bounce, suppression or missing delivery as success 3",
+          "status": "passed"
+        },
+        {
+          "name": "contact delivery boundary > contains provider failures without exposing secrets or losing the error",
+          "status": "passed"
+        },
+        {
+          "name": "initial homepage content > describes the real tools and provides contact without requiring JavaScript",
+          "status": "passed"
+        },
+        {
+          "name": "initial homepage content > keeps translated text as text rather than executable markup",
+          "status": "passed"
+        },
+        {
+          "name": "global city clocks > starts with New York, Tokyo and London while retaining existing saved selections",
+          "status": "passed"
+        },
+        {
+          "name": "global city clocks > orders exact aliases first and ignores accents",
+          "status": "passed"
+        },
+        {
+          "name": "global city clocks > restores valid choices, empty lists and damaged preferences",
+          "status": "passed"
+        },
+        {
+          "name": "global city clocks > handles midnight, fractional offsets and independent DST transitions",
+          "status": "passed"
+        },
+        {
+          "name": "global city clocks > advances all clocks at the next minute",
+          "status": "passed"
+        },
+        {
+          "name": "global city clocks > searches, pages, adds, persists, removes and retries failed loads",
+          "status": "passed"
+        },
+        {
+          "name": "clears saved cities and their linked order even if the query is still active",
+          "status": "passed"
+        },
+        {
+          "name": "formats multiword zone labels while preserving region separators",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > retains the draft through privacy navigation and supports each footer topic",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > keeps support and feedback categories and drafts separate, including an in-flight send",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > sends only form fields to our endpoint and shows success only after acceptance",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > preserves the message when network prevents acceptance",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > preserves the message when html prevents acceptance",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > preserves the message when rejected prevents acceptance",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > preserves the message when provider prevents acceptance",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > does not send invalid required fields",
+          "status": "passed"
+        },
+        {
+          "name": "contact interface > loads protection only when configured and resets single-use tokens",
+          "status": "passed"
+        },
+        {
+          "name": "resolves skipped dates and half-hour transitions",
+          "status": "passed"
+        },
+        {
+          "name": "updates conversions for gaps, repeated times and changed or removed source cities",
+          "status": "passed"
+        },
+        {
+          "name": "groups city times by local date without technical labels and preserves named overnight meetings",
+          "status": "passed"
+        },
+        {
+          "name": "exports the same absolute interval across DST and local dates to calendars and an invitation",
+          "status": "passed"
+        },
+        {
+          "name": "escapes calendar text and folds Unicode without corrupting UTF-8 or injecting properties",
+          "status": "passed"
+        },
+        {
+          "name": "copies without sending, exposes fallback text when clipboard is denied and refreshes changed plans",
+          "status": "passed"
+        },
+        {
+          "name": "enters precise wall times, resolves DST ambiguity, and recovers from invalid input",
+          "status": "passed"
+        },
+        {
+          "name": "keeps one instant through fractional offsets and civil days with DST",
+          "status": "passed"
+        },
+        {
+          "name": "calculates actual city sunlight, civil-date events and polar missing events",
+          "status": "passed"
+        },
+        {
+          "name": "validates coordinates, caches shards, rejects invalid data and preserves cancellation",
+          "status": "passed"
+        },
+        {
+          "name": "moves every city together, changes reference without changing the instant, and returns to now",
+          "status": "passed"
+        },
+        {
+          "name": "follows the current minute until exploration and Now restores live time",
+          "status": "passed"
+        },
+        {
+          "name": "retries unavailable data, tolerates missing locations and unmounts pending requests",
+          "status": "passed"
+        },
+        {
+          "name": "switches from clocks to linked cities, removes cities and returns to compact clocks",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"es-MX\"] to es",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"de-DE\"] to de",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"ja-JP\"] to ja",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"fr-CA\"] to fr",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"zh-CN\"] to zh-Hans",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"zh-Hans\"] to zh-Hans",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"zh-TW\",\"fr\"] to fr",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"bad_locale\",\"de\"] to de",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"sr-RS\"] to sr-Latn",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"pt-BR\"] to pt",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [\"it-IT\"] to en",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > resolves browser languages [] to en",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > prefers a valid saved language and rejects an invalid one",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > uses a regional fallback when browser preferences have no supported language",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > ignores unsupported selections without writing storage",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > announces persistence results (success=true)",
+          "status": "passed"
+        },
+        {
+          "name": "localization rules > announces persistence results (success=false)",
+          "status": "passed"
+        },
+        {
+          "name": "restores only validated local plans, including corrupt storage and invalid Unicode recovery",
+          "status": "passed"
+        },
+        {
+          "name": "opens direct planning, saves changes and resumes after a new application session without changing clocks",
+          "status": "passed"
+        },
+        {
+          "name": "retains the last valid draft during empty selection and a skipped DST time, and asks about repeated hours",
+          "status": "passed"
+        },
+        {
+          "name": "resumes a draft whose city is absent from current clocks and updates reference selection safely",
+          "status": "passed"
+        },
+        {
+          "name": "keeps planning usable when storage is blocked and removes the Back listener on unmount",
+          "status": "passed"
+        },
+        {
+          "name": "validates persisted schedules and recovers from corrupt or partial settings",
+          "status": "passed"
+        },
+        {
+          "name": "checks the full half-open interval and the local weekday, including midnight shifts",
+          "status": "passed"
+        },
+        {
+          "name": "checks elapsed meeting minutes across DST gaps and repeats",
+          "status": "passed"
+        },
+        {
+          "name": "ranks common slots before compromises and respects full duration and spacing",
+          "status": "passed"
+        },
+        {
+          "name": "edits schedules, changes duration, chooses repeated instants and suggests alternatives",
+          "status": "passed"
+        },
+        {
+          "name": "handles invalid input, reset and blocked preference storage",
+          "status": "passed"
+        },
+        {
+          "name": "keeps both local dates and DST offsets clear in compact meeting intervals",
+          "status": "passed"
+        },
+        {
+          "name": "creates public share links and calls the native clipboard port rather than sharing localhost",
+          "status": "passed"
+        },
+        {
+          "name": "exports an actual UTC calendar through the native file port and retains manual text on a failed handoff",
+          "status": "passed"
+        },
+        {
+          "name": "keeps mobile contact on the secure website without calling a nonexistent native-origin API",
+          "status": "passed"
+        },
+        {
+          "name": "removes the format control and resets legacy application preferences",
+          "status": "passed"
+        },
+        {
+          "name": "supports pointer drops, cancellation, group boundaries and keyboard ordering",
+          "status": "passed"
+        },
+        {
+          "name": "places card 2 on horizontal target 3 at x=50",
+          "status": "passed"
+        },
+        {
+          "name": "places card 1 on horizontal target 3 at x=85",
+          "status": "passed"
+        },
+        {
+          "name": "places card 1 on horizontal target 3 at x=15",
+          "status": "passed"
+        },
+        {
+          "name": "places card 3 on horizontal target 1 at x=50",
+          "status": "passed"
+        },
+        {
+          "name": "keeps independent orders, retains detached cities, restores order and tolerates damaged preferences",
+          "status": "passed"
+        },
+        {
+          "name": "keeps the grabbed timeline viewport and cancels the floating row with Escape",
+          "status": "passed"
+        },
+        {
+          "name": "reserves swipes and button taps for the browser until a stationary touch is held",
+          "status": "passed"
+        },
+        {
+          "name": "preserves optional meeting names and rejects invalid names in shared links",
+          "status": "passed"
+        },
+        {
+          "name": "roundtrips Unicode and preserves the original instant independently of later edits",
+          "status": "passed"
+        },
+        {
+          "name": "preserves custom schedules and punctuation and still reads legacy links",
+          "status": "passed"
+        },
+        {
+          "name": "decodes permanent city shortcuts and rejects incomplete compact meeting links",
+          "status": "passed"
+        },
+        {
+          "name": "rejects damaged, huge, unsupported and malicious URL payloads",
+          "status": "passed"
+        },
+        {
+          "name": "creates, copies, falls back to manual copy, and invalidates a link when the selection changes",
+          "status": "passed"
+        },
+        {
+          "name": "renders recipient-local time and untrusted city labels as text, with a recovery path",
+          "status": "passed"
+        },
+        {
+          "name": "opens URL proposals through hash navigation without overwriting saved cities and closes to clocks",
+          "status": "passed"
+        },
+        {
+          "name": "browser preferences > reads, writes and removes only namespaced preferences",
+          "status": "passed"
+        },
+        {
+          "name": "browser preferences > survives unavailable storage and per-operation failures",
+          "status": "passed"
+        },
+        {
+          "name": "browser preferences > uses real browser storage by default",
+          "status": "passed"
+        },
+        {
+          "name": "project support > has no dead support entry or payment disclosure before a destination is configured",
+          "status": "passed"
+        },
+        {
+          "name": "project support > opens optional support and uses the same destination for the link and local QR without contact requests",
+          "status": "passed"
+        },
+        {
+          "name": "project support > keeps the direct link available if QR generation fails",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > supports missing configuration and a profile without tracking parameters",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: garbage",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: javascript:alert(1)",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: http://ko-fi.com/user",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com.evil.test/user",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://evil.test/user",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com@evil.test/user",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://user@ko-fi.com/user",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com:8443/user",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com/",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com/user/shop",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com/user?meeting=private",
+          "status": "passed"
+        },
+        {
+          "name": "public payment destination > rejects an unsafe or non-profile destination: https://ko-fi.com/user#secret",
+          "status": "passed"
+        },
+        {
+          "name": "uses browser sharing and treats user cancellation separately from a failure",
+          "status": "passed"
+        },
+        {
+          "name": "copies the public URL when sharing is unavailable or the payload is unsupported",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a generated proposal intact after native share, cancellation and failure",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > shows each guide scene on demand and restarts after dismissal",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > directs an empty clock list back to the city search",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > opens information in a dialog and switches one topic at a time",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in Srpski (latinica)",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in Portugu\u00eas",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in English",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in Espa\u00f1ol",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in Deutsch",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in \u65e5\u672c\u8a9e",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in Fran\u00e7ais",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > renders the complete shell in \u7b80\u4f53\u4e2d\u6587",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > switches layout without altering times or losing illustrations",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > changes/resets language with visible storage feedback (success=true)",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > changes/resets language with visible storage feedback (success=false)",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > rejects a change event from a non-select target",
+          "status": "passed"
+        },
+        {
+          "name": "whole frontend component UI > fails clearly when localization was not provided",
+          "status": "passed"
+        }
+      ],
       "coverage": {
         "lines": 97.63,
         "statements": 96.56,
         "functions": 96.94,
         "branches": 93.84
       },
-      "groups": [
-        {
-          "name": "welcome",
-          "status": "20 passed"
-        },
-        {
-          "name": "linked",
-          "status": "8 passed"
-        },
-        {
-          "name": "contact-server",
-          "status": "37 passed"
-        },
-        {
-          "name": "reorder",
-          "status": "8 passed"
-        },
-        {
-          "name": "contact-ui",
-          "status": "9 passed"
-        },
-        {
-          "name": "sharing",
-          "status": "8 passed"
-        },
-        {
-          "name": "planning",
-          "status": "7 passed"
-        },
-        {
-          "name": "ui",
-          "status": "16 passed"
-        },
-        {
-          "name": "advertising",
-          "status": "6 passed"
-        },
-        {
-          "name": "meeting-workspace",
-          "status": "5 passed"
-        },
-        {
-          "name": "invitation",
-          "status": "4 passed"
-        },
-        {
-          "name": "cities",
-          "status": "8 passed"
-        },
-        {
-          "name": "support",
-          "status": "16 passed"
-        },
-        {
-          "name": "system-sharing",
-          "status": "3 passed"
-        },
-        {
-          "name": "platform",
-          "status": "3 passed"
-        },
-        {
-          "name": "policy",
-          "status": "13 passed"
-        },
-        {
-          "name": "localization",
-          "status": "17 passed"
-        },
-        {
-          "name": "advertising-mode",
-          "status": "9 passed"
-        },
-        {
-          "name": "storage",
-          "status": "3 passed"
-        },
-        {
-          "name": "conversion",
-          "status": "2 passed"
-        },
-        {
-          "name": "seo",
-          "status": "2 passed"
-        },
-        {
-          "name": "bootstrap",
-          "status": "1 passed"
-        },
-        {
-          "name": "preferences",
-          "status": "1 passed"
-        },
-        {
-          "name": "startup",
-          "status": "1 passed"
-        }
-      ]
+      "report": true
     },
     "web": {
       "total": 102,
@@ -119,414 +852,415 @@
       "failed": 0,
       "cases": [
         {
-          "name": "contact sends in place, retains failed drafts and supports privacy review (chrome-desktop)",
+          "name": "contact sends in place, retains failed drafts and supports privacy review",
           "status": "passed"
         },
         {
-          "name": "feedback and support are neighboring buttons and feedback has its own form (chrome-desktop)",
+          "name": "all information topics fit narrow screens in all eight languages",
           "status": "passed"
         },
         {
-          "name": "complete page: identity, sample cities, features, footer and usable assets (chrome-desktop)",
+          "name": "feedback and support are neighboring buttons and feedback has its own form",
           "status": "passed"
         },
         {
-          "name": "language en: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "complete page: identity, sample cities, features, footer and usable assets",
           "status": "passed"
         },
         {
-          "name": "all information topics fit narrow screens in all eight languages (chrome-desktop)",
+          "name": "language en: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language pt: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language pt: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language sr-Latn: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language sr-Latn: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language de: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language es: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language es: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language de: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language fr: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language ja: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language ja: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language fr: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language zh-Hans: full page, persistence, narrow layout and reset (chrome-desktop)",
+          "name": "language zh-Hans: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "layout buttons preserve values, artwork and Compact-sized time text (chrome-desktop)",
+          "name": "layout buttons preserve values, artwork and Compact-sized time text",
           "status": "passed"
         },
         {
-          "name": "unavailable storage still permits language selection and reset with honest feedback (chrome-desktop)",
+          "name": "keyboard skip link and layout controls have visible focus",
           "status": "passed"
         },
         {
-          "name": "keyboard skip link and layout controls have visible focus (chrome-desktop)",
+          "name": "unavailable storage still permits language selection and reset with honest feedback",
           "status": "passed"
         },
         {
-          "name": "reduced motion and enlarged text preserve usable controls (chrome-desktop)",
+          "name": "invalid saved language falls back, reset preserves unrelated storage",
           "status": "passed"
         },
         {
-          "name": "invalid saved language falls back, reset preserves unrelated storage (chrome-desktop)",
+          "name": "reduced motion and enlarged text preserve usable controls",
           "status": "passed"
         },
         {
-          "name": "quota failure reports unsaved language without blocking the UI (chrome-desktop)",
+          "name": "quota failure reports unsaved language without blocking the UI",
           "status": "passed"
         },
         {
-          "name": "find a city outside the starter clocks, keep it after reload and remove it (chrome-desktop)",
+          "name": "find a city outside the starter clocks, keep it after reload and remove it",
           "status": "passed"
         },
         {
-          "name": "city search follows the introduction on every screen (chrome-desktop)",
+          "name": "city search follows the introduction on every screen",
           "status": "passed"
         },
         {
-          "name": "mobile handoff opens the requested secure website form (chrome-desktop)",
+          "name": "invites the user to choose a first city and restores its country artwork",
           "status": "passed"
         },
         {
-          "name": "invites the user to choose a first city and restores its country artwork (chrome-desktop)",
+          "name": "mobile handoff opens the requested secure website form",
           "status": "passed"
         },
         {
-          "name": "exact entry rejects skipped hours and asks which repeated hour to use (chrome-desktop)",
+          "name": "exact minute flows to invitation, calendars, download and recipient",
           "status": "passed"
         },
         {
-          "name": "exact minute flows to invitation, calendars, download and recipient (chrome-desktop)",
+          "name": "exact entry rejects skipped hours and asks which repeated hour to use",
           "status": "passed"
         },
         {
-          "name": "weekend labels do not resize the timeline when stepping through days (chrome-desktop)",
+          "name": "weekend labels do not resize the timeline when stepping through days",
           "status": "passed"
         },
         {
-          "name": "hour clicks tolerate mouse movement without starting a row drag (chrome-desktop)",
+          "name": "every part of a colored cell selects the same column in all cities",
           "status": "passed"
         },
         {
-          "name": "every part of a colored cell selects the same column in all cities (chrome-desktop)",
+          "name": "hour clicks tolerate mouse movement without starting a row drag",
           "status": "passed"
         },
         {
-          "name": "a failed coordinate request leaves time comparison usable and supports retry (chrome-desktop)",
+          "name": "links Kragujevac and Istanbul, moves together across dates, and retains meeting planning",
           "status": "passed"
         },
         {
-          "name": "linked controls remain localized and usable at 320px in all launch languages (chrome-desktop)",
+          "name": "a failed coordinate request leaves time comparison usable and supports retry",
           "status": "passed"
         },
         {
-          "name": "Now resumes live minute updates after exploring another time (chrome-desktop)",
+          "name": "linked controls remain localized and usable at 320px in all launch languages",
           "status": "passed"
         },
         {
-          "name": "links Kragujevac and Istanbul, moves together across dates, and retains meeting planning (chrome-desktop)",
+          "name": "Now resumes live minute updates after exploring another time",
           "status": "passed"
         },
         {
-          "name": "clear all also removes standalone cards (chrome-desktop)",
+          "name": "search appends Karachi to the linked timeline and clear all persists across reloads",
           "status": "passed"
         },
         {
-          "name": "search appends Karachi to the linked timeline and clear all persists across reloads (chrome-desktop)",
+          "name": "clear all also removes standalone cards",
           "status": "passed"
         },
         {
-          "name": "Android privacy is available as static readable HTML without JavaScript (chrome-desktop)",
+          "name": "direct planning restores a private draft after reload and shares without modifying the clocks",
           "status": "passed"
         },
         {
-          "name": "direct planning restores a private draft after reload and shares without modifying the clocks (chrome-desktop)",
+          "name": "Android privacy is available as static readable HTML without JavaScript",
           "status": "passed"
         },
         {
-          "name": "removed format controls stay absent and reset preserves unrelated data (chrome-desktop)",
+          "name": "plans full meeting intervals, changes per-city schedules and uses compromise suggestions",
           "status": "passed"
         },
         {
-          "name": "plans full meeting intervals, changes per-city schedules and uses compromise suggestions (chrome-desktop)",
+          "name": "removed format controls stay absent and reset preserves unrelated data",
           "status": "passed"
         },
         {
-          "name": "imports only linked cities and the selected minute into the planner (chrome-desktop)",
+          "name": "search announces results, supports keyboard selection and passes accessibility checks",
           "status": "passed"
         },
         {
-          "name": "search announces results, supports keyboard selection and passes accessibility checks (chrome-desktop)",
+          "name": "imports only linked cities and the selected minute into the planner",
           "status": "passed"
         },
         {
-          "name": "moves either leading spacious card to the third slot on desktop (chrome-desktop)",
+          "name": "reorders cards and linked rows independently with mouse or touch, retaining saved cities",
           "status": "passed"
         },
         {
-          "name": "cancels an outside drop and respects reduced motion on the globe (chrome-desktop)",
+          "name": "moves either leading spacious card to the third slot on desktop",
           "status": "passed"
         },
         {
-          "name": "reorders cards and linked rows independently with mouse or touch, retaining saved cities (chrome-desktop)",
+          "name": "cancels an outside drop and respects reduced motion on the globe",
           "status": "passed"
         },
         {
-          "name": "phone swipes scroll the page across city cards and linked rows (chrome-desktop)",
+          "name": "phone swipes scroll the page across city cards and linked rows",
           "status": "skipped"
         },
         {
-          "name": "reorders immediately in both mobile card layouts and exits arrangement mode (chrome-desktop)",
+          "name": "reorders immediately in both mobile card layouts and exits arrangement mode",
           "status": "skipped"
         },
         {
-          "name": "initial HTML describes the tools without JavaScript (chrome-desktop)",
+          "name": "initial HTML describes the tools without JavaScript",
           "status": "passed"
         },
         {
-          "name": "interactive startup replaces the static shell and restores the selected language (chrome-desktop)",
+          "name": "interactive startup replaces the static shell and restores the selected language",
           "status": "passed"
         },
         {
-          "name": "shares an immutable proposal to a recipient in another zone without changing their settings (chrome-desktop)",
+          "name": "shares an immutable proposal to a recipient in another zone without changing their settings",
           "status": "passed"
         },
         {
-          "name": "project support follows configured availability and preserves the contact draft (chrome-desktop)",
+          "name": "project support follows configured availability and preserves the contact draft",
           "status": "passed"
         },
         {
-          "name": "places the guide below the brand and keeps the language selector on the right (chrome-desktop)",
+          "name": "walk through all features, revisit a step and dismiss the guide",
           "status": "passed"
         },
         {
-          "name": "walk through all features, revisit a step and dismiss the guide (chrome-desktop)",
+          "name": "places the guide below the brand and keeps the language selector on the right",
           "status": "passed"
         },
         {
-          "name": "welcome is shown in each new tab and dismissed across reloads in the current tab (chrome-desktop)",
+          "name": "welcome is shown in each new tab and dismissed across reloads in the current tab",
           "status": "passed"
         },
         {
-          "name": "contact sends in place, retains failed drafts and supports privacy review (chrome-phone)",
+          "name": "contact sends in place, retains failed drafts and supports privacy review",
           "status": "passed"
         },
         {
-          "name": "feedback and support are neighboring buttons and feedback has its own form (chrome-phone)",
+          "name": "all information topics fit narrow screens in all eight languages",
           "status": "passed"
         },
         {
-          "name": "complete page: identity, sample cities, features, footer and usable assets (chrome-phone)",
+          "name": "feedback and support are neighboring buttons and feedback has its own form",
           "status": "passed"
         },
         {
-          "name": "language en: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "complete page: identity, sample cities, features, footer and usable assets",
           "status": "passed"
         },
         {
-          "name": "language pt: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language en: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "all information topics fit narrow screens in all eight languages (chrome-phone)",
+          "name": "language pt: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language sr-Latn: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language sr-Latn: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language es: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language es: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language de: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language de: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language ja: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language ja: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language fr: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language fr: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "language zh-Hans: full page, persistence, narrow layout and reset (chrome-phone)",
+          "name": "language zh-Hans: full page, persistence, narrow layout and reset",
           "status": "passed"
         },
         {
-          "name": "layout buttons preserve values, artwork and Compact-sized time text (chrome-phone)",
+          "name": "layout buttons preserve values, artwork and Compact-sized time text",
           "status": "passed"
         },
         {
-          "name": "unavailable storage still permits language selection and reset with honest feedback (chrome-phone)",
+          "name": "keyboard skip link and layout controls have visible focus",
           "status": "passed"
         },
         {
-          "name": "keyboard skip link and layout controls have visible focus (chrome-phone)",
+          "name": "unavailable storage still permits language selection and reset with honest feedback",
           "status": "passed"
         },
         {
-          "name": "reduced motion and enlarged text preserve usable controls (chrome-phone)",
+          "name": "invalid saved language falls back, reset preserves unrelated storage",
           "status": "passed"
         },
         {
-          "name": "invalid saved language falls back, reset preserves unrelated storage (chrome-phone)",
+          "name": "reduced motion and enlarged text preserve usable controls",
           "status": "passed"
         },
         {
-          "name": "quota failure reports unsaved language without blocking the UI (chrome-phone)",
+          "name": "quota failure reports unsaved language without blocking the UI",
           "status": "passed"
         },
         {
-          "name": "find a city outside the starter clocks, keep it after reload and remove it (chrome-phone)",
+          "name": "find a city outside the starter clocks, keep it after reload and remove it",
           "status": "passed"
         },
         {
-          "name": "city search follows the introduction on every screen (chrome-phone)",
+          "name": "city search follows the introduction on every screen",
           "status": "passed"
         },
         {
-          "name": "invites the user to choose a first city and restores its country artwork (chrome-phone)",
+          "name": "invites the user to choose a first city and restores its country artwork",
           "status": "passed"
         },
         {
-          "name": "mobile handoff opens the requested secure website form (chrome-phone)",
+          "name": "mobile handoff opens the requested secure website form",
           "status": "passed"
         },
         {
-          "name": "exact entry rejects skipped hours and asks which repeated hour to use (chrome-phone)",
+          "name": "exact minute flows to invitation, calendars, download and recipient",
           "status": "passed"
         },
         {
-          "name": "exact minute flows to invitation, calendars, download and recipient (chrome-phone)",
+          "name": "exact entry rejects skipped hours and asks which repeated hour to use",
           "status": "passed"
         },
         {
-          "name": "weekend labels do not resize the timeline when stepping through days (chrome-phone)",
+          "name": "weekend labels do not resize the timeline when stepping through days",
           "status": "passed"
         },
         {
-          "name": "every part of a colored cell selects the same column in all cities (chrome-phone)",
+          "name": "every part of a colored cell selects the same column in all cities",
           "status": "passed"
         },
         {
-          "name": "hour clicks tolerate mouse movement without starting a row drag (chrome-phone)",
+          "name": "hour clicks tolerate mouse movement without starting a row drag",
           "status": "passed"
         },
         {
-          "name": "a failed coordinate request leaves time comparison usable and supports retry (chrome-phone)",
+          "name": "links Kragujevac and Istanbul, moves together across dates, and retains meeting planning",
           "status": "passed"
         },
         {
-          "name": "linked controls remain localized and usable at 320px in all launch languages (chrome-phone)",
+          "name": "a failed coordinate request leaves time comparison usable and supports retry",
           "status": "passed"
         },
         {
-          "name": "Now resumes live minute updates after exploring another time (chrome-phone)",
+          "name": "linked controls remain localized and usable at 320px in all launch languages",
           "status": "passed"
         },
         {
-          "name": "links Kragujevac and Istanbul, moves together across dates, and retains meeting planning (chrome-phone)",
+          "name": "Now resumes live minute updates after exploring another time",
           "status": "passed"
         },
         {
-          "name": "clear all also removes standalone cards (chrome-phone)",
+          "name": "search appends Karachi to the linked timeline and clear all persists across reloads",
           "status": "passed"
         },
         {
-          "name": "search appends Karachi to the linked timeline and clear all persists across reloads (chrome-phone)",
+          "name": "clear all also removes standalone cards",
           "status": "passed"
         },
         {
-          "name": "Android privacy is available as static readable HTML without JavaScript (chrome-phone)",
+          "name": "direct planning restores a private draft after reload and shares without modifying the clocks",
           "status": "passed"
         },
         {
-          "name": "direct planning restores a private draft after reload and shares without modifying the clocks (chrome-phone)",
+          "name": "Android privacy is available as static readable HTML without JavaScript",
           "status": "passed"
         },
         {
-          "name": "removed format controls stay absent and reset preserves unrelated data (chrome-phone)",
+          "name": "plans full meeting intervals, changes per-city schedules and uses compromise suggestions",
           "status": "passed"
         },
         {
-          "name": "plans full meeting intervals, changes per-city schedules and uses compromise suggestions (chrome-phone)",
+          "name": "removed format controls stay absent and reset preserves unrelated data",
           "status": "passed"
         },
         {
-          "name": "search announces results, supports keyboard selection and passes accessibility checks (chrome-phone)",
+          "name": "search announces results, supports keyboard selection and passes accessibility checks",
           "status": "passed"
         },
         {
-          "name": "imports only linked cities and the selected minute into the planner (chrome-phone)",
+          "name": "imports only linked cities and the selected minute into the planner",
           "status": "passed"
         },
         {
-          "name": "moves either leading spacious card to the third slot on desktop (chrome-phone)",
+          "name": "reorders cards and linked rows independently with mouse or touch, retaining saved cities",
+          "status": "passed"
+        },
+        {
+          "name": "moves either leading spacious card to the third slot on desktop",
           "status": "skipped"
         },
         {
-          "name": "cancels an outside drop and respects reduced motion on the globe (chrome-phone)",
+          "name": "cancels an outside drop and respects reduced motion on the globe",
           "status": "passed"
         },
         {
-          "name": "phone swipes scroll the page across city cards and linked rows (chrome-phone)",
+          "name": "phone swipes scroll the page across city cards and linked rows",
           "status": "passed"
         },
         {
-          "name": "reorders cards and linked rows independently with mouse or touch, retaining saved cities (chrome-phone)",
+          "name": "reorders immediately in both mobile card layouts and exits arrangement mode",
           "status": "passed"
         },
         {
-          "name": "initial HTML describes the tools without JavaScript (chrome-phone)",
+          "name": "initial HTML describes the tools without JavaScript",
           "status": "passed"
         },
         {
-          "name": "reorders immediately in both mobile card layouts and exits arrangement mode (chrome-phone)",
+          "name": "interactive startup replaces the static shell and restores the selected language",
           "status": "passed"
         },
         {
-          "name": "interactive startup replaces the static shell and restores the selected language (chrome-phone)",
+          "name": "shares an immutable proposal to a recipient in another zone without changing their settings",
           "status": "passed"
         },
         {
-          "name": "project support follows configured availability and preserves the contact draft (chrome-phone)",
+          "name": "project support follows configured availability and preserves the contact draft",
           "status": "passed"
         },
         {
-          "name": "shares an immutable proposal to a recipient in another zone without changing their settings (chrome-phone)",
+          "name": "walk through all features, revisit a step and dismiss the guide",
           "status": "passed"
         },
         {
-          "name": "places the guide below the brand and keeps the language selector on the right (chrome-phone)",
+          "name": "places the guide below the brand and keeps the language selector on the right",
           "status": "passed"
         },
         {
-          "name": "walk through all features, revisit a step and dismiss the guide (chrome-phone)",
-          "status": "passed"
-        },
-        {
-          "name": "welcome is shown in each new tab and dismissed across reloads in the current tab (chrome-phone)",
+          "name": "welcome is shown in each new tab and dismissed across reloads in the current tab",
           "status": "passed"
         }
-      ]
+      ],
+      "report": true
     },
     "jvm": {
       "total": 3,
@@ -535,18 +1269,19 @@
       "failed": 0,
       "cases": [
         {
-          "name": "readyContentStillKeepsTheLogoForOneAndAHalfSeconds",
-          "status": "passed"
-        },
-        {
           "name": "slowContentWaitsForReadinessThenRevealsWithoutAnotherDelay",
           "status": "passed"
         },
         {
           "name": "brokenReadinessBridgeCannotTrapTheOwnerOnTheLogo",
           "status": "passed"
+        },
+        {
+          "name": "readyContentStillKeepsTheLogoForOneAndAHalfSeconds",
+          "status": "passed"
         }
-      ]
+      ],
+      "report": true
     },
     "appium": {
       "total": 2,
@@ -555,14 +1290,15 @@
       "failed": 0,
       "cases": [
         {
-          "name": "test_android_back_from_help_and_planner",
+          "name": "test_add_cities_and_keep_drag_order_after_cold_start",
           "status": "passed"
         },
         {
-          "name": "test_add_cities_and_keep_drag_order_after_cold_start",
+          "name": "test_android_back_from_help_and_planner",
           "status": "passed"
         }
-      ]
+      ],
+      "report": true
     }
   }
 }
