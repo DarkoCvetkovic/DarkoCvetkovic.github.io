@@ -1474,7 +1474,7 @@ Object.assign(translations, {
     "前后端单元测试 · 浏览器和 API 自动化 · API 负载测试"
   ],
   "Unit, component & server tests · Web E2E · Android unit & emulator E2E": [
-    "Unit, komponentni i serverski testovi · Web E2E · Android unit i E2E na emulatoru",
+    "Jedinični, komponentni i serverski testovi · Web E2E · Android jedinični i E2E testovi na emulatoru",
     "Testes unitários, de componentes e servidor · E2E web · Testes Android unitários e E2E em emulador",
     "Pruebas unitarias, de componentes y servidor · E2E web · Pruebas Android unitarias y E2E en emulador",
     "Unit-, Komponenten- und Servertests · Web-E2E · Android-Unit- und Emulator-E2E-Tests",
@@ -1483,7 +1483,7 @@ Object.assign(translations, {
     "单元、组件及服务器测试 · Web E2E · Android 单元及模拟器 E2E"
   ],
   "unit, component & server": [
-    "unit, komponentni i serverski",
+    "jedinični, komponentni i serverski",
     "unitários, componentes e servidor",
     "unitarias, componentes y servidor",
     "Unit, Komponenten und Server",

@@ -55,7 +55,7 @@
         const rows = card.querySelectorAll('tbody tr')
         browser.forEach((job, i) => {
             const passed = i === 1 ? pwPassed : job.passed
-            const pending = message('Awaiting report')
+            const pending = i === 1 && job.report && !verifiedPasses.has(data.run + ':' + data.attempt) ? message('Awaiting report') : dash
             cells(rows[i], [count(job.total), Number.isInteger(passed) ? passed : pending,
                 count(job.failed ?? (job.total > 0 && job.total === passed ? 0 : null)),
                 count(job.skipped ?? (job.total > 0 && job.total === passed ? 0 : null)),
@@ -153,7 +153,7 @@
     document.getElementById('language').addEventListener('change', render)
     Promise.allSettled([root, root + 'preview/'].map(async base => {
         const data = await read(base + 'quality.json')
-        if (!Number.isSafeInteger(data.run) || !Number.isFinite(Date.parse(data.date)) || !['backend', 'frontend', 'cypress', 'playwright', 'selenium', 'jmeter'].every(key => data.suites?.[key]?.status)) throw Error('Invalid report')
+        if ((data.schemaVersion ?? 1) !== 1 || !Number.isSafeInteger(data.run) || !Number.isFinite(Date.parse(data.date)) || !['backend', 'frontend', 'cypress', 'playwright', 'selenium', 'jmeter'].every(key => data.suites?.[key]?.status)) throw Error('Invalid report')
         return {
             data,
             base
@@ -171,6 +171,7 @@
                 verifiedPasses.set(key,passed)
                 renderCrypto()
             }).catch(() => {
+                verifiedPasses.set(key, null)
                 const rows = document.querySelectorAll('#crypto-qa tbody tr')
                 rows[1].cells[2].textContent = message('Open report')
                 const link = rows[1].cells[0].querySelector('a')
@@ -181,7 +182,7 @@
         }
     })
     read('world-time-help-qa.json').then(data => {
-        if (!['unit','web','jvm','appium'].every(key => data.suites?.[key]) || !Number.isFinite(Date.parse(data.date))) throw Error('Invalid report')
+        if ((data.schemaVersion ?? 1) !== 1 || !['unit','web','jvm','appium'].every(key => data.suites?.[key]) || !Number.isFinite(Date.parse(data.date))) throw Error('Invalid report')
         if (Date.parse(data.date) >= Date.parse(world.date)) {
             worldStatus = refreshed
             world = data;
