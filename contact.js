@@ -4,19 +4,39 @@ const delivery = document.querySelector('#delivery')
 const send = document.querySelector('#submit-message')
 const localPreview = ['localhost','127.0.0.1'].includes(location.hostname) && location.port === '5274'
 const endpoint = localPreview ? 'http://127.0.0.1:5275/api/contact' : './api/contact'
+const validationOnly = new URLSearchParams(location.search).get('contact') === 'test'
+const configuredEndpoint = form.dataset.formspreeEndpoint
+const formspree = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(configuredEndpoint) &&
+  configuredEndpoint === configuredEndpoint.trim() ? configuredEndpoint : null
 let mode = 'offline'
 let widget
 async function openContact() {
   if(dialog.open) return
   dialog.showModal()
+  if (validationOnly) {
+    form.hidden = false
+    send.disabled = false
+    send.textContent = message('Check form')
+    delivery.textContent = message('Form preview · validation only. Nothing is sent or stored.')
+    return
+  }
   delivery.textContent = message('Direct messaging is unavailable right now. You can reach me on LinkedIn below.')
+  if (formspree) {
+    mode = 'formspree'
+    form.hidden = false
+    document.querySelector('#contact-processor').hidden = false
+    if (!form.dataset.pending) send.disabled = false
+    delivery.textContent = ''
+    return
+  }
+  if (!localPreview && form.dataset.sameOrigin !== 'true') return
   if (mode === 'direct') { delivery.textContent = ''; return }
   try {
     const response = await fetch(endpoint, {signal:AbortSignal.timeout(4000)})
     if (!response.ok) return
     const config = await response.json()
     if (!config.enabled) return
-    if(localPreview && config.preview){mode='preview';send.disabled=false;delivery.textContent=message('Local preview: messages are saved on this computer.');return}
+    if(localPreview && config.preview){mode='preview';form.hidden=false;send.disabled=false;delivery.textContent=message('Local preview: messages are saved on this computer.');return}
     if(!config.siteKey)return
     if (!window.turnstile) {
       await new Promise((resolve,reject) => {
@@ -26,7 +46,7 @@ async function openContact() {
       })
     }
     if(widget===undefined) widget=window.turnstile.render('#challenge',{sitekey:config.siteKey,action:'contact'})
-    mode='direct';send.disabled=false;send.textContent=message('Send message');delivery.textContent=''
+    mode='direct';form.hidden=false;send.disabled=false;send.textContent=message('Send message');delivery.textContent=''
   } catch { send.disabled=true }
 }
 document.querySelector('nav a[href="#contact"]').onclick=e=>{e.preventDefault();openContact()}
@@ -35,7 +55,41 @@ form.onsubmit=async e=>{
   e.preventDefault()
   const data=Object.fromEntries(new FormData(form))
   if(!data.message.trim()||!data.firstName.trim()){delivery.textContent=message('Enter your name and message.');return}
+  if (validationOnly) {
+    delivery.textContent = message('Form is valid. Nothing was sent or stored.')
+    return
+  }
   if(mode==='offline'||send.disabled)return
+  if (mode === 'formspree') {
+    if (data._gotcha) {
+      delivery.textContent = message('Submission blocked.')
+      return
+    }
+    send.disabled = true
+    form.dataset.pending = 'true'
+    delivery.textContent = message('Submitting…')
+    try {
+      const response = await fetch(formspree, {
+        method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'},
+        credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(20000)
+      })
+      if (response.status === 429) {
+        delivery.textContent = message('Too many submissions. Please wait and try again.')
+        return
+      }
+      if (!response.ok) throw Error()
+      const result = await response.json()
+      if (result.ok !== true) throw Error()
+      form.reset()
+      delivery.textContent = message('Formspree accepted your submission.')
+    } catch {
+      delivery.textContent = message('Delivery could not be confirmed. Please try again or contact me on LinkedIn.')
+    } finally {
+      delete form.dataset.pending
+      send.disabled = false
+    }
+    return
+  }
   const token=mode==='preview'?'':window.turnstile.getResponse(widget)
   if(mode==='direct'&&!token){delivery.textContent=message('Complete the verification first.');return}
   send.disabled=true
@@ -73,3 +127,5 @@ infoDialog.querySelector('a').onclick = () => {
   infoDialog.close()
   requestAnimationFrame(() => document.querySelector('#reports').scrollIntoView())
 }
+
+if (validationOnly) openContact()
