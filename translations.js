@@ -1578,3 +1578,11 @@ Object.assign(translations, {
     "Obrazac je ispravan. Podaci nisu poslati niti sačuvani."
   ]
 })
+
+Object.assign(translations, {
+  'When you send this form, Formspree processes your name, reply email, topic and message to forward your inquiry.': ['Kada pošaljete obrazac, Formspree obrađuje vaše ime, adresu za odgovor, temu i poruku kako bi prosledio vaš upit.'],
+  'Submitting…': ['Slanje…'],
+  'Submission blocked.': ['Slanje je blokirano.'],
+  'Too many submissions. Please wait and try again.': ['Previše pokušaja slanja. Sačekajte i pokušajte ponovo.'],
+  'Formspree accepted your submission.': ['Formspree je prihvatio vašu poruku.']
+})
