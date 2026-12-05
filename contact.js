@@ -9,6 +9,14 @@ const configuredEndpoint = form.dataset.formspreeEndpoint
 const formspree = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(configuredEndpoint) &&
   configuredEndpoint === configuredEndpoint.trim() ? configuredEndpoint : null
 let mode = 'offline'
+let submission = 'idle'
+function lockDraft(locked) {
+  form.elements.firstName.readOnly = locked
+  form.elements.email.readOnly = locked
+  form.elements.message.readOnly = locked
+  form.elements.topic.disabled = locked
+  send.disabled = locked
+}
 let widget
 async function openContact() {
   if(dialog.open) return
@@ -20,15 +28,19 @@ async function openContact() {
     delivery.textContent = message('Form preview · validation only. Nothing is sent or stored.')
     return
   }
-  delivery.textContent = message('Direct messaging is unavailable right now. You can reach me on LinkedIn below.')
   if (formspree) {
     mode = 'formspree'
     form.hidden = false
     document.querySelector('#contact-processor').hidden = false
-    if (!form.dataset.pending) send.disabled = false
-    delivery.textContent = ''
+    if (submission === 'accepted') {
+      form.reset()
+      submission = 'idle'
+    }
+    lockDraft(submission === 'pending')
+    if (submission === 'idle') delivery.textContent = ''
     return
   }
+  delivery.textContent = message('Direct messaging is unavailable right now. You can reach me on LinkedIn below.')
   if (!localPreview && form.dataset.sameOrigin !== 'true') return
   if (mode === 'direct') { delivery.textContent = ''; return }
   try {
@@ -65,12 +77,13 @@ form.onsubmit=async e=>{
       delivery.textContent = message('Submission blocked.')
       return
     }
-    send.disabled = true
-    form.dataset.pending = 'true'
+    const payload = new FormData(form)
+    submission = 'pending'
+    lockDraft(true)
     delivery.textContent = message('Submitting…')
     try {
       const response = await fetch(formspree, {
-        method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'},
+        method: 'POST', body: payload, headers: {Accept: 'application/json'},
         credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(20000)
       })
       if (response.status === 429) {
@@ -80,13 +93,16 @@ form.onsubmit=async e=>{
       if (!response.ok) throw Error()
       const result = await response.json()
       if (result.ok !== true) throw Error()
-      form.reset()
+      submission = 'accepted'
       delivery.textContent = message('Formspree accepted your submission.')
     } catch {
       delivery.textContent = message('Delivery could not be confirmed. Please try again or contact me on LinkedIn.')
     } finally {
-      delete form.dataset.pending
-      send.disabled = false
+      if (submission === 'pending') submission = 'idle'
+      lockDraft(submission === 'accepted')
+      if (dialog.open && (document.activeElement === document.body || document.activeElement === send)) {
+        delivery.focus({preventScroll: true})
+      }
     }
     return
   }
