@@ -110,7 +110,7 @@
             const job = world.suites[key] || {}
             const anchor = rows[i].querySelector('a')
             if (job.report === false) anchor.removeAttribute('href')
-            else anchor.href = 'reports/world-time-help/' + key + '/'
+            else anchor.href = 'https://darkocvetkovic.github.io/reports/world-time-help/' + key + '/'
             metrics[i].textContent = count(job.total)
             cells(rows[i], [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
         }
