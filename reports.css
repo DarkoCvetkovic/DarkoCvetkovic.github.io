@@ -1,4 +1,4 @@
-@scope (#reports) {
+@scope (#reports .report-cards) {
 
     * {
         box-sizing: border-box
@@ -246,10 +246,6 @@
     display: table
 }
 
-#reports h2.report-title {
-    font: bold 36px Georgia, serif;
-    margin-bottom: 18px
-}
 #reports .load-row .median { display:block; font:inherit; font-size:.85em; font-weight:400; }
 #reports .cov a { font-size: .8rem; }
 #reports .cov a { display: block; }
