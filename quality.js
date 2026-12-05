@@ -4,7 +4,11 @@
     let crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
     const snapshot = crypto.data
     const verifiedPasses = new Map([[snapshot.run + ':' + snapshot.attempt, snapshot.suites.playwright.passed]])
-    let world
+    let world = JSON.parse(document.getElementById('world-snapshot').textContent)
+    let cryptoStatus = 'Checking for a newer report'
+    let worldStatus = cryptoStatus
+    const fallback = 'Refresh failed · showing bundled report'
+    const refreshed = 'Refresh complete'
     const dash = '—'
     const count = value => Number.isInteger(value) && value >= 0 ? value : dash
 
@@ -40,6 +44,7 @@
             base
         } = crypto
         const s = data.suites
+        card.querySelector('.refresh').textContent = message(cryptoStatus)
         stamp(card, data.date)
         const metrics = card.querySelectorAll('.metric b')
         metrics[0].textContent = Object.values(s).filter(job => job.status === 'success').length + ' / 6'
@@ -52,6 +57,7 @@
             const passed = i === 1 ? pwPassed : job.passed
             const pending = message('Awaiting report')
             cells(rows[i], [count(job.total), Number.isInteger(passed) ? passed : pending,
+                count(job.failed ?? (job.total > 0 && job.total === passed ? 0 : null)),
                 count(job.skipped ?? (job.total > 0 && job.total === passed ? 0 : null)),
                 Number.isInteger(passed) ? rate(passed, job.total) : pending])
             if (job.report) {
@@ -66,8 +72,8 @@
         })
         const load = card.querySelector('.load-row')
         const { requests, errors, medianMs, report } = s.jmeter
-        const passedRequests = Number.isInteger(requests) && Number.isInteger(errors) ? requests - errors : null
-        cells(load, [count(requests) + ' ' + message('requests'), count(passedRequests), message('N/A'), rate(passedRequests, requests)])
+        const passedRequests = Number.isInteger(requests) && Number.isInteger(errors) && errors >= 0 && errors <= requests ? requests - errors : null
+        cells(load, [count(requests) + ' ' + message('requests'), count(passedRequests), count(passedRequests === null ? null : errors), message('N/A'), rate(passedRequests, requests)])
         load.querySelector('.median').textContent = Number.isFinite(medianMs) ? medianMs + ' ms · ' + message('Median response') : ''
         const link = load.querySelector('a')
         if (report) link.href = base + 'jmeter/'
@@ -94,6 +100,7 @@
     function renderWorld() {
         if (!world) return
         const card = document.getElementById('world-qa')
+        card.querySelector('.refresh').textContent = message(worldStatus)
         stamp(card, world.date)
         if (world.outcome) card.querySelector('time').append(' · ' + message(world.outcome))
         const metrics = card.querySelectorAll('.metric b')
@@ -105,7 +112,7 @@
             if (job.report === false) anchor.removeAttribute('href')
             else anchor.href = 'reports/world-time-help/' + key + '/'
             metrics[i].textContent = count(job.total)
-            cells(rows[i], [count(job.total), count(job.passed), count(job.skipped), rate(job.passed, job.total)])
+            cells(rows[i], [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
         }
         for (const [i, key] of ['lines', 'statements', 'branches', 'functions'].entries()) {
             cover(bars[i], null, world.suites.unit?.coverage?.[key])
@@ -152,7 +159,10 @@
             base
         }
     })).then(results => {
-        crypto = [crypto, ...results.filter(r => r.status === 'fulfilled').map(r => r.value)].sort((a, b) => b.data.run - a.data.run || b.data.attempt - a.data.attempt)[0]
+        const received = results.filter(r => r.status === 'fulfilled').map(r => r.value)
+        crypto = [...received, crypto].sort((a, b) => b.data.run - a.data.run || b.data.attempt - a.data.attempt)[0]
+        cryptoStatus = !received.length ? fallback : crypto.data === snapshot ? 'Bundled report is newer' :
+            received.length < results.length ? 'Updated · one report source unavailable' : refreshed
         renderCrypto()
         const {base,data} = crypto
         const key = data.run + ':' + data.attempt
@@ -165,15 +175,17 @@
                 rows[1].cells[2].textContent = message('Open report')
                 const link = rows[1].cells[0].querySelector('a')
                 if (link) rows[1].cells[2].replaceChildren(Object.assign(link.cloneNode(false),{textContent:message('Open report')}))
-                rows[1].cells[4].textContent = message('Unavailable')
+                rows[1].cells[5].textContent = message('Unavailable')
                 document.querySelectorAll('#crypto-qa .metric b')[1].textContent = message('Unavailable')
             })
         }
     })
     read('world-time-help-qa.json').then(data => {
-        if (data.suites && Number.isFinite(Date.parse(data.date))) {
+        if (!['unit','web','jvm','appium'].every(key => data.suites?.[key]) || !Number.isFinite(Date.parse(data.date))) throw Error('Invalid report')
+        if (Date.parse(data.date) >= Date.parse(world.date)) {
+            worldStatus = refreshed
             world = data;
-            renderWorld()
-        }
-    }).catch(() => {})
+        } else worldStatus = 'Bundled report is newer'
+        renderWorld()
+    }).catch(() => { worldStatus = fallback; renderWorld() })
 })()

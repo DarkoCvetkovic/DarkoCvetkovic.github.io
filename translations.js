@@ -1536,3 +1536,45 @@ Object.assign(translations, {
   "Awaiting report": ["Učitavanje izveštaja", "Carregando relatório", "Cargando informe", "Bericht wird geladen", "レポートを読み込み中", "Chargement du rapport", "正在加载报告"],
   "Open report": ["Otvori izveštaj", "Abrir relatório", "Abrir informe", "Bericht öffnen", "レポートを開く", "Ouvrir le rapport", "打开报告"]
 })
+
+Object.assign(translations, {
+  "Unit / component / server": [
+    "Jedinični / komponentni / serverski testovi"
+  ],
+  "requests": [
+    "zahteva"
+  ],
+  "Failed": [
+    "Neuspešno"
+  ],
+  "Report package": [
+    "Datum paketa"
+  ],
+  "Showing bundled report": [
+    "Prikazan je priloženi izveštaj"
+  ],
+  "Checking for a newer report": [
+    "Provera novijeg izveštaja"
+  ],
+  "Refresh failed · showing bundled report": [
+    "Osvežavanje nije uspelo · prikazan je priloženi izveštaj"
+  ],
+  "Refresh complete": [
+    "Osvežavanje završeno"
+  ],
+  "Bundled report is newer": [
+    "Priloženi izveštaj je noviji"
+  ],
+  "Updated · one report source unavailable": [
+    "Osveženo · jedan izvor izveštaja je nedostupan"
+  ],
+  "Check form": [
+    "Proveri obrazac"
+  ],
+  "Form preview · validation only. Nothing is sent or stored.": [
+    "Proba obrasca · samo provera unosa. Podaci se ne šalju niti čuvaju."
+  ],
+  "Form is valid. Nothing was sent or stored.": [
+    "Obrazac je ispravan. Podaci nisu poslati niti sačuvani."
+  ]
+})
