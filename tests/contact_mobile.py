@@ -1,4 +1,5 @@
 """Run with Python Playwright and Chromium: python tests/contact_mobile.py."""
+import re
 import shutil
 import threading
 import unittest
@@ -36,7 +37,8 @@ class ContactTests(unittest.TestCase):
         def intercept(route):
             request = route.request
             if request.resource_type == "document":
-                html = (ROOT / "index.html").read_text().replace('data-formspree-endpoint=""', f'data-formspree-endpoint="{self.config}"')
+                html, count = re.subn(r'data-formspree-endpoint="[^"]*"', f'data-formspree-endpoint="{self.config}"', (ROOT / "index.html").read_text())
+                self.assertEqual(count, 1)
                 route.fulfill(body=html, content_type="text/html")
             elif request.url == ENDPOINT:
                 self.requests.append(request)
