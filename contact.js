@@ -78,6 +78,10 @@ form.onsubmit=async e=>{
       return
     }
     const payload = new FormData(form)
+    const topics = ['QA opportunity', 'Collaboration', 'Project question', 'Other']
+    const topic = topics.includes(data.topic) ? data.topic : 'Other'
+    const reference = crypto.randomUUID().slice(-12)
+    payload.set('subject', `Portfolio contact · ${topic} · ${reference}`)
     submission = 'pending'
     lockDraft(true)
     delivery.textContent = message('Submitting…')
