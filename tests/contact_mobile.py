@@ -32,6 +32,7 @@ class ContactTests(unittest.TestCase):
         self.addCleanup(self.page.close)
         self.requests = []
         self.status = 200
+        self.delay = False
         self.config = ENDPOINT
 
         def intercept(route):
@@ -42,7 +43,10 @@ class ContactTests(unittest.TestCase):
                 route.fulfill(body=html, content_type="text/html")
             elif request.url == ENDPOINT:
                 self.requests.append(request)
-                route.fulfill(status=self.status, json={"ok": self.status == 200})
+                if self.delay:
+                    self.held = route
+                else:
+                    route.fulfill(status=self.status, json={"ok": self.status == 200})
             elif request.url.endswith("/api/contact") or request.url.startswith("https://formspree.io/"):
                 self.requests.append(request)
                 route.abort()
@@ -77,7 +81,7 @@ class ContactTests(unittest.TestCase):
         self.assertEqual(self.requests[0].method, "POST")
         self.assertEqual(self.requests[0].headers["accept"], "application/json")
         self.assertIn("Sample message", self.requests[0].post_data)
-        self.assertEqual(self.page.locator('[name="message"]').input_value(), "")
+        self.assertEqual(self.page.locator('[name="message"]').input_value(), "Sample message")
 
     def test_reject_then_retry(self):
         self.open()
@@ -106,6 +110,54 @@ class ContactTests(unittest.TestCase):
         self.fill()
         self.submit("Nothing was sent")
         self.assertEqual(self.requests, [])
+
+    def check_layout(self, width, height):
+        self.page.set_viewport_size({"width": width, "height": height})
+        self.open()
+        self.fill()
+        dialog = self.page.locator("#contact-dialog")
+        button = self.page.locator("#submit-message")
+        field = self.page.locator('[name="message"]')
+        button.scroll_into_view_if_needed()
+
+        def boxes():
+            return [self.page.locator(selector).bounding_box() for selector in
+                    ("#contact-dialog", "#message-form", '[name="message"]', "#submit-message", "#delivery")]
+
+        initial = boxes()
+        self.assertLessEqual(initial[0]["height"], height)
+        self.assertLessEqual(initial[0]["width"], width)
+        self.delay = True
+        for code in (422, 200):
+            button.click()
+            self.page.locator("#delivery").get_by_text("Submitting…").wait_for()
+            self.assertEqual(boxes(), initial)
+            self.assertEqual(field.input_value(), "Sample message")
+            self.assertFalse(field.is_editable())
+            self.assertTrue(button.is_disabled())
+            self.held.fulfill(status=code, json={"ok": code == 200})
+            self.page.locator("#delivery").get_by_text("Formspree accepted" if code == 200 else "could not be confirmed", exact=False).wait_for()
+            self.assertEqual(field.input_value(), "Sample message")
+            self.assertEqual(field.is_editable(), code != 200)
+            self.assertEqual(button.is_enabled(), code != 200)
+            self.assertEqual(boxes(), initial)
+        self.page.locator("#message-form").evaluate("form => form.requestSubmit()")
+        self.assertEqual(len(self.requests), 2)
+        self.page.click("#close-contact")
+        self.page.click("#footer-contact")
+        self.assertEqual(field.input_value(), "")
+        self.assertTrue(field.is_editable())
+        self.assertTrue(button.is_enabled())
+        self.assertTrue(dialog.is_visible())
+
+    def test_phone_geometry(self):
+        self.check_layout(390, 844)
+
+    def test_desktop_geometry(self):
+        self.check_layout(1280, 900)
+
+    def test_small_phone_geometry(self):
+        self.check_layout(320, 568)
 
     def test_invalid_and_honeypot(self):
         self.open()
