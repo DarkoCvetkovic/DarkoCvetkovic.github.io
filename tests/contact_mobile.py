@@ -43,7 +43,7 @@ class ContactTests(unittest.TestCase):
             elif request.url == ENDPOINT:
                 self.requests.append(request)
                 route.fulfill(status=self.status, json={"ok": self.status == 200})
-            elif request.url.endswith("/api/contact") or "formspree" in request.url:
+            elif request.url.endswith("/api/contact") or request.url.startswith("https://formspree.io/"):
                 self.requests.append(request)
                 route.abort()
             elif request.url.startswith(self.origin):
