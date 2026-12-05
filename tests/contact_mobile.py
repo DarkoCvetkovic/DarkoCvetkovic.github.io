@@ -76,7 +76,7 @@ class ContactTests(unittest.TestCase):
         self.open()
         self.assertTrue(self.page.locator("#contact-processor").is_visible())
         self.fill()
-        self.submit("Formspree accepted")
+        self.submit("Message sent")
         self.assertEqual(len(self.requests), 1)
         self.assertEqual(self.requests[0].method, "POST")
         self.assertEqual(self.requests[0].headers["accept"], "application/json")
@@ -91,14 +91,14 @@ class ContactTests(unittest.TestCase):
             self.page.select_option('[name="topic"]', 'Collaboration')
             if attempt == 2:
                 self.page.locator('[name="topic"]').evaluate("el => el.selectedOptions[0].value = 'private user text'")
-            self.submit("Formspree accepted")
+            self.submit("Message sent")
             body = self.requests[-1].post_data
             subject = re.search(r'name="subject"\r\n\r\n([^\r\n]+)', body)[1]
             topic = "Collaboration" if attempt < 2 else "Other"
             self.assertRegex(subject, rf"^Portfolio contact · {topic} · [a-f0-9]{{12}}$")
             self.assertIn('name="email"\r\n\r\ntest@example.org', body)
             subjects.append(subject)
-            self.page.click("#close-contact")
+            self.page.click("#finish-contact")
             self.page.click("#footer-contact")
         self.assertEqual(len(set(subjects)), 3)
 
@@ -110,7 +110,7 @@ class ContactTests(unittest.TestCase):
             self.submit(text)
             self.assertEqual(self.page.locator('[name="message"]').input_value(), "Sample message")
         self.status = 200
-        self.submit("Formspree accepted")
+        self.submit("Message sent")
         self.assertEqual(len(self.requests), 3)
 
     def test_unconfigured(self):
@@ -155,14 +155,25 @@ class ContactTests(unittest.TestCase):
             self.assertFalse(field.is_editable())
             self.assertTrue(button.is_disabled())
             self.held.fulfill(status=code, json={"ok": code == 200})
-            self.page.locator("#delivery").get_by_text("Formspree accepted" if code == 200 else "could not be confirmed", exact=False).wait_for()
+            self.page.locator("#delivery").get_by_text("Message sent" if code == 200 else "could not be confirmed", exact=False).wait_for()
             self.assertEqual(field.input_value(), "Sample message")
             self.assertEqual(field.is_editable(), code != 200)
             self.assertEqual(button.is_enabled(), code != 200)
-            self.assertEqual(boxes(), initial)
+            if code != 200:
+                self.assertEqual(boxes(), initial)
+            else:
+                self.assertEqual(dialog.bounding_box(), initial[0])
+                self.assertFalse(button.is_visible())
+                self.assertFalse(self.page.locator("#message-form").is_visible())
+                close = self.page.locator("#finish-contact")
+                self.assertTrue(close.evaluate("el => el === document.activeElement"))
+                bounds = close.bounding_box()
+                self.assertGreaterEqual(bounds["y"], 0)
+                self.assertLessEqual(bounds["y"] + bounds["height"], height)
         self.page.locator("#message-form").evaluate("form => form.requestSubmit()")
         self.assertEqual(len(self.requests), 2)
-        self.page.click("#close-contact")
+        self.page.keyboard.press("Escape")
+        self.assertTrue(self.page.locator("#footer-contact").evaluate("el => document.activeElement === el"))
         self.page.click("#footer-contact")
         self.assertEqual(field.input_value(), "")
         self.assertTrue(field.is_editable())
@@ -177,6 +188,21 @@ class ContactTests(unittest.TestCase):
 
     def test_small_phone_geometry(self):
         self.check_layout(320, 568)
+
+    def test_landscape_geometry(self):
+        self.check_layout(640, 320)
+
+    def test_serbian_confirmation_keyboard(self):
+        self.open()
+        self.page.keyboard.press("Escape")
+        self.page.select_option("#language", "sr-Latn")
+        self.page.click("#footer-contact")
+        self.fill()
+        self.submit("Poruka je poslata")
+        self.assertEqual(self.page.locator("#finish-contact").inner_text().strip(), "Zatvori")
+        self.page.keyboard.press("Enter")
+        self.assertFalse(self.page.locator("#contact-dialog").is_visible())
+        self.assertTrue(self.page.locator("#footer-contact").evaluate("el => document.activeElement === el"))
 
     def test_invalid_and_honeypot(self):
         self.open()
