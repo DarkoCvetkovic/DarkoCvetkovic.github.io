@@ -1586,3 +1586,5 @@ Object.assign(translations, {
   'Too many submissions. Please wait and try again.': ['Previše pokušaja slanja. Sačekajte i pokušajte ponovo.'],
   'Formspree accepted your submission.': ['Formspree je prihvatio vašu poruku.']
 })
+
+translations['Message sent'] = ['Poruka je poslata', 'Mensagem enviada', 'Mensaje enviado', 'Nachricht gesendet', 'メッセージを送信しました', 'Message envoyé', '消息已发送']

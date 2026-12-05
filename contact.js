@@ -17,9 +17,19 @@ function lockDraft(locked) {
   form.elements.topic.disabled = locked
   send.disabled = locked
 }
+const finish = document.querySelector('#finish-contact')
+finish.onclick = () => dialog.close()
 let widget
 async function openContact() {
   if(dialog.open) return
+  if (submission === 'accepted') {
+    form.reset()
+    submission = 'idle'
+    dialog.classList.remove('confirmed')
+    dialog.style.removeProperty('height')
+    dialog.setAttribute('aria-labelledby', 'contact-title')
+    finish.hidden = true
+  }
   dialog.showModal()
   if (validationOnly) {
     form.hidden = false
@@ -32,10 +42,6 @@ async function openContact() {
     mode = 'formspree'
     form.hidden = false
     document.querySelector('#contact-processor').hidden = false
-    if (submission === 'accepted') {
-      form.reset()
-      submission = 'idle'
-    }
     lockDraft(submission === 'pending')
     if (submission === 'idle') delivery.textContent = ''
     return
@@ -84,7 +90,7 @@ form.onsubmit=async e=>{
     payload.set('subject', `Portfolio contact · ${topic} · ${reference}`)
     submission = 'pending'
     lockDraft(true)
-    delivery.textContent = message('Submitting…')
+    send.textContent = delivery.textContent = message('Submitting…')
     try {
       const response = await fetch(formspree, {
         method: 'POST', body: payload, headers: {Accept: 'application/json'},
@@ -98,11 +104,20 @@ form.onsubmit=async e=>{
       const result = await response.json()
       if (result.ok !== true) throw Error()
       submission = 'accepted'
-      delivery.textContent = message('Formspree accepted your submission.')
+      if (dialog.open) {
+        dialog.style.height = dialog.getBoundingClientRect().height + 'px'
+        dialog.classList.add('confirmed')
+        dialog.setAttribute('aria-labelledby', 'delivery')
+        delivery.textContent = message('Message sent')
+        finish.hidden = false
+        dialog.scrollTop = 0
+        finish.focus()
+      }
     } catch {
       delivery.textContent = message('Delivery could not be confirmed. Please try again or contact me on LinkedIn.')
     } finally {
       if (submission === 'pending') submission = 'idle'
+      send.textContent = message('Send message')
       lockDraft(submission === 'accepted')
       if (dialog.open && (document.activeElement === document.body || document.activeElement === send)) {
         delivery.focus({preventScroll: true})
