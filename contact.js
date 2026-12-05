@@ -4,11 +4,19 @@ const delivery = document.querySelector('#delivery')
 const send = document.querySelector('#submit-message')
 const localPreview = ['localhost','127.0.0.1'].includes(location.hostname) && location.port === '5274'
 const endpoint = localPreview ? 'http://127.0.0.1:5275/api/contact' : './api/contact'
+const validationOnly = new URLSearchParams(location.search).get('contact') === 'test'
 let mode = 'offline'
 let widget
 async function openContact() {
   if(dialog.open) return
   dialog.showModal()
+  if (validationOnly) {
+    form.hidden = false
+    send.disabled = false
+    send.textContent = message('Check form')
+    delivery.textContent = message('Form preview · validation only. Nothing is sent or stored.')
+    return
+  }
   delivery.textContent = message('Direct messaging is unavailable right now. You can reach me on LinkedIn below.')
   if (mode === 'direct') { delivery.textContent = ''; return }
   try {
@@ -16,7 +24,7 @@ async function openContact() {
     if (!response.ok) return
     const config = await response.json()
     if (!config.enabled) return
-    if(localPreview && config.preview){mode='preview';send.disabled=false;delivery.textContent=message('Local preview: messages are saved on this computer.');return}
+    if(localPreview && config.preview){mode='preview';form.hidden=false;send.disabled=false;delivery.textContent=message('Local preview: messages are saved on this computer.');return}
     if(!config.siteKey)return
     if (!window.turnstile) {
       await new Promise((resolve,reject) => {
@@ -26,7 +34,7 @@ async function openContact() {
       })
     }
     if(widget===undefined) widget=window.turnstile.render('#challenge',{sitekey:config.siteKey,action:'contact'})
-    mode='direct';send.disabled=false;send.textContent=message('Send message');delivery.textContent=''
+    mode='direct';form.hidden=false;send.disabled=false;send.textContent=message('Send message');delivery.textContent=''
   } catch { send.disabled=true }
 }
 document.querySelector('nav a[href="#contact"]').onclick=e=>{e.preventDefault();openContact()}
@@ -35,6 +43,10 @@ form.onsubmit=async e=>{
   e.preventDefault()
   const data=Object.fromEntries(new FormData(form))
   if(!data.message.trim()||!data.firstName.trim()){delivery.textContent=message('Enter your name and message.');return}
+  if (validationOnly) {
+    delivery.textContent = message('Form is valid. Nothing was sent or stored.')
+    return
+  }
   if(mode==='offline'||send.disabled)return
   const token=mode==='preview'?'':window.turnstile.getResponse(widget)
   if(mode==='direct'&&!token){delivery.textContent=message('Complete the verification first.');return}
@@ -73,3 +85,5 @@ infoDialog.querySelector('a').onclick = () => {
   infoDialog.close()
   requestAnimationFrame(() => document.querySelector('#reports').scrollIntoView())
 }
+
+if (validationOnly) openContact()
