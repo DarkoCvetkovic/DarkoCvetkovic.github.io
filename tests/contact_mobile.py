@@ -83,6 +83,25 @@ class ContactTests(unittest.TestCase):
         self.assertIn("Sample message", self.requests[0].post_data)
         self.assertEqual(self.page.locator('[name="message"]').input_value(), "Sample message")
 
+    def test_distinct_subjects(self):
+        self.open()
+        subjects = []
+        for attempt in range(3):
+            self.fill()
+            self.page.select_option('[name="topic"]', 'Collaboration')
+            if attempt == 2:
+                self.page.locator('[name="topic"]').evaluate("el => el.selectedOptions[0].value = 'private user text'")
+            self.submit("Formspree accepted")
+            body = self.requests[-1].post_data
+            subject = re.search(r'name="subject"\r\n\r\n([^\r\n]+)', body)[1]
+            topic = "Collaboration" if attempt < 2 else "Other"
+            self.assertRegex(subject, rf"^Portfolio contact · {topic} · [a-f0-9]{{12}}$")
+            self.assertIn('name="email"\r\n\r\ntest@example.org', body)
+            subjects.append(subject)
+            self.page.click("#close-contact")
+            self.page.click("#footer-contact")
+        self.assertEqual(len(set(subjects)), 3)
+
     def test_reject_then_retry(self):
         self.open()
         self.fill()
