@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Time Help · Selenium test report</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.55 system-ui,sans-serif;color:#1c382e;background:#fbfaf6;margin:0 auto;padding:clamp(1rem,5vw,4rem);max-width:58rem}
+h1{line-height:1.12;font-size:clamp(2rem,5vw,3.4rem);margin:.25em 0}p{max-width:65ch}
+.summary{font-weight:bold;padding:1em 0;border-block:1px solid #8b9d91}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;vertical-align:top;padding:.8em .35em;border-bottom:1px solid #b8c5ba}th:first-child{width:52%}small{display:block;font-weight:normal}
+</style><main><p>World Time Help · 2026-12-06 UTC</p><h1>Selenium web test report</h1><p>Isolated review run, not a production run.</p>
+<p class="summary">8 passed · 0 failed · 0 errors · 0 skipped</p>
+<p>Java 21, Selenium WebDriver and JUnit Jupiter. Results were read from Allure after four scenarios ran in two headless Chromium viewports against an isolated local build. Each case started with a fresh browser profile.</p>
+<table><thead><tr><th scope="col">Scenario</th><th scope="col">Desktop · 1366 × 900</th><th scope="col">Phone · 390 × 844</th></tr></thead><tbody><tr><th scope='row'>Welcome and tab persistence<small>Enter clocks, reload the current tab and open a fresh tab.</small></th><td>Passed</td><td>Passed</td></tr><tr><th scope='row'>City and country search<small>Check the first Niš result and the Serbia group returned for Srbija.</small></th><td>Passed</td><td>Passed</td></tr><tr><th scope='row'>Linked timeline<small>Select day-first dates and advance all three city clocks with the slider.</small></th><td>Passed</td><td>Passed</td></tr><tr><th scope='row'>Meeting and recipient preview<small>View local times, create a share link and open its recipient view locally.</small></th><td>Passed</td><td>Passed</td></tr></tbody></table>
+<p>The phone column uses mobile viewport emulation. The timeline case sets the date input value and checks the rendered date and keyboard slider. The recipient preview opens on the local fixture.</p></main></html>
