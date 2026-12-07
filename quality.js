@@ -96,7 +96,6 @@
                 summary.hidden = job.report === false || !countsValid || total === 0 || total !== passed + failed + skipped || !Number.isFinite(+reportDate)
                 if (!summary.hidden) {
                     summary.querySelector('b').textContent = passed + ' / ' + total
-                    summary.querySelector('a').href = anchor.href
                     const time = summary.querySelector('time')
                     time.dateTime = reportDate.toISOString()
                     time.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'medium', timeZone:'UTC'}).format(reportDate)
