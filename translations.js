@@ -1577,3 +1577,24 @@ Object.assign(translations, {
     "暂无负载测试报告"
   ]
 })
+
+Object.assign(translations, {
+  "Android Appium tests passed": [
+    "Prošli Android Appium testovi",
+    "Testes Android Appium aprovados",
+    "Pruebas Android con Appium superadas",
+    "Bestandene Android-Appium-Tests",
+    "成功した Android Appium テスト",
+    "Tests Android Appium réussis",
+    "通过的 Android Appium 测试"
+  ],
+  "Emulator": [
+    "Emulator",
+    "Emulador",
+    "Emulador",
+    "Emulator",
+    "エミュレーター",
+    "Émulateur",
+    "模拟器"
+  ]
+})
