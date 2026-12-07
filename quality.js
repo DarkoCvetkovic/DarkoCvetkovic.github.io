@@ -88,6 +88,20 @@
             if (job.report === false) anchor.removeAttribute('href')
             else anchor.href = 'https://darkocvetkovic.github.io/reports/world-time-help/' + key + '/'
             cells(row, [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
+            if (key === 'appium') {
+                const summary = card.querySelector('[data-appium-summary]')
+                const {total, passed, failed, skipped} = job
+                const countsValid = [total, passed, failed, skipped].every(value => Number.isInteger(value) && value >= 0)
+                const reportDate = new Date(job.date ?? world.date)
+                summary.hidden = job.report === false || !countsValid || total === 0 || total !== passed + failed + skipped || !Number.isFinite(+reportDate)
+                if (!summary.hidden) {
+                    summary.querySelector('b').textContent = passed + ' / ' + total
+                    summary.querySelector('a').href = anchor.href
+                    const time = summary.querySelector('time')
+                    time.dateTime = reportDate.toISOString()
+                    time.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'medium', timeZone:'UTC'}).format(reportDate)
+                }
+            }
         }
         for (const [i, key] of ['lines', 'statements', 'branches', 'functions'].entries()) {
             cover(bars[i], null, world.suites.unit?.coverage?.[key])
