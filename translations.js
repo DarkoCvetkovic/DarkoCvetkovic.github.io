@@ -1474,7 +1474,7 @@ Object.assign(translations, {
     "前后端单元测试 · 浏览器和 API 自动化 · API 负载测试"
   ],
   "Unit, component & server tests · Web E2E · Android unit & emulator E2E": [
-    "Jedinični, komponentni i serverski testovi · Web E2E · Android jedinični i E2E testovi na emulatoru",
+    "Unit, komponentni i serverski testovi · Web E2E · Android unit i E2E na emulatoru",
     "Testes unitários, de componentes e servidor · E2E web · Testes Android unitários e E2E em emulador",
     "Pruebas unitarias, de componentes y servidor · E2E web · Pruebas Android unitarias y E2E en emulador",
     "Unit-, Komponenten- und Servertests · Web-E2E · Android-Unit- und Emulator-E2E-Tests",
@@ -1483,7 +1483,7 @@ Object.assign(translations, {
     "单元、组件及服务器测试 · Web E2E · Android 单元及模拟器 E2E"
   ],
   "unit, component & server": [
-    "jedinični, komponentni i serverski",
+    "unit, komponentni i serverski",
     "unitários, componentes e servidor",
     "unitarias, componentes y servidor",
     "Unit, Komponenten und Server",
@@ -1537,54 +1537,4 @@ Object.assign(translations, {
   "Open report": ["Otvori izveštaj", "Abrir relatório", "Abrir informe", "Bericht öffnen", "レポートを開く", "Ouvrir le rapport", "打开报告"]
 })
 
-Object.assign(translations, {
-  "Unit / component / server": [
-    "Jedinični / komponentni / serverski testovi"
-  ],
-  "requests": [
-    "zahteva"
-  ],
-  "Failed": [
-    "Neuspešno"
-  ],
-  "Report package": [
-    "Datum paketa"
-  ],
-  "Showing bundled report": [
-    "Prikazan je priloženi izveštaj"
-  ],
-  "Checking for a newer report": [
-    "Provera novijeg izveštaja"
-  ],
-  "Refresh failed · showing bundled report": [
-    "Osvežavanje nije uspelo · prikazan je priloženi izveštaj"
-  ],
-  "Refresh complete": [
-    "Osvežavanje završeno"
-  ],
-  "Bundled report is newer": [
-    "Priloženi izveštaj je noviji"
-  ],
-  "Updated · one report source unavailable": [
-    "Osveženo · jedan izvor izveštaja je nedostupan"
-  ],
-  "Check form": [
-    "Proveri obrazac"
-  ],
-  "Form preview · validation only. Nothing is sent or stored.": [
-    "Proba obrasca · samo provera unosa. Podaci se ne šalju niti čuvaju."
-  ],
-  "Form is valid. Nothing was sent or stored.": [
-    "Obrazac je ispravan. Podaci nisu poslati niti sačuvani."
-  ]
-})
-
-Object.assign(translations, {
-  'When you send this form, Formspree processes your name, reply email, topic and message to forward your inquiry.': ['Kada pošaljete obrazac, Formspree obrađuje vaše ime, adresu za odgovor, temu i poruku kako bi prosledio vaš upit.'],
-  'Submitting…': ['Slanje…'],
-  'Submission blocked.': ['Slanje je blokirano.'],
-  'Too many submissions. Please wait and try again.': ['Previše pokušaja slanja. Sačekajte i pokušajte ponovo.'],
-  'Formspree accepted your submission.': ['Formspree je prihvatio vašu poruku.']
-})
-
-translations['Message sent'] = ['Poruka je poslata', 'Mensagem enviada', 'Mensaje enviado', 'Nachricht gesendet', 'メッセージを送信しました', 'Message envoyé', '消息已发送']
+translations["Latest run ·"] = ["Najnovije izvršavanje ·", "Execução mais recente ·", "Última ejecución ·", "Letzter Testlauf ·", "最新のテスト実行 ·", "Dernière exécution ·", "最近一次运行 ·"]
