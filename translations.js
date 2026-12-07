@@ -1538,3 +1538,42 @@ Object.assign(translations, {
 })
 
 translations["Latest run ·"] = ["Najnovije izvršavanje ·", "Execução mais recente ·", "Última ejecución ·", "Letzter Testlauf ·", "最新のテスト実行 ·", "Dernière exécution ·", "最近一次运行 ·"]
+
+Object.assign(translations, {
+  "Web suites passed": [
+    "Prošli web suite-ovi",
+    "Suítes web aprovadas",
+    "Suites web superadas",
+    "Bestandene Web-Testsuiten",
+    "成功したウェブテストスイート",
+    "Suites web réussies",
+    "通过的 Web 测试套件"
+  ],
+  "Web tests passed": [
+    "Prošli web testovi",
+    "Testes web aprovados",
+    "Pruebas web superadas",
+    "Bestandene Webtests",
+    "成功したウェブテスト",
+    "Tests web réussis",
+    "通过的 Web 测试"
+  ],
+  "Load-test requests passed": [
+    "Uspešni zahtevi na load testu",
+    "Solicitações bem-sucedidas no teste de carga",
+    "Solicitudes correctas en la prueba de carga",
+    "Erfolgreiche Anfragen im Lasttest",
+    "負荷テストの成功リクエスト数",
+    "Requêtes réussies au test de charge",
+    "负载测试成功请求数"
+  ],
+  "No load-test report": [
+    "Nema izveštaja o load testu",
+    "Sem relatório do teste de carga",
+    "Sin informe de prueba de carga",
+    "Kein Lasttestbericht",
+    "負荷テストレポートなし",
+    "Aucun rapport de test de charge",
+    "暂无负载测试报告"
+  ]
+})
