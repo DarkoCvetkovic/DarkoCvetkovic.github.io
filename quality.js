@@ -45,9 +45,6 @@
         const s = data.suites
         card.querySelector('.refresh').textContent = message(cryptoStatus)
         stamp(card, data.date)
-        const metrics = card.querySelectorAll('.metric b')
-        metrics[0].textContent = Object.values(s).filter(job => job.status === 'success').length + ' / 6'
-        metrics[2].textContent = count(s.jmeter.requests)
         const load = card.querySelector('.load-row')
         const { requests, errors, medianMs, report } = s.jmeter
         const passedRequests = Number.isInteger(requests) && Number.isInteger(errors) && errors >= 0 && errors <= requests ? requests - errors : null
@@ -56,6 +53,8 @@
         const link = load.querySelector('a')
         if (report) link.href = base + 'jmeter/'
         else link.removeAttribute('href')
+        const loadSummary = card.querySelector('[data-load-summary] b')
+        loadSummary.textContent = passedRequests === null ? dash : passedRequests + ' / ' + requests
         const bars = card.querySelectorAll('.cov')
         for (const [i, key, label] of [
                 [0, 'backend', 'Backend lines'],
@@ -81,15 +80,13 @@
         card.querySelector('.refresh').textContent = message(worldStatus)
         stamp(card, world.date)
         if (world.outcome) card.querySelector('time').append(' · ' + message(world.outcome))
-        const metrics = card.querySelectorAll('.metric b')
         const bars = card.querySelectorAll('.cov')
-        for (const [i, key] of [[0, 'unit'], [2, 'jvm'], [3, 'appium']]) {
+        for (const key of ['unit', 'jvm', 'appium']) {
             const row = card.querySelector(`[data-package-suite="${key}"]`)
             const job = world.suites[key] || {}
             const anchor = row.querySelector('a')
             if (job.report === false) anchor.removeAttribute('href')
             else anchor.href = 'https://darkocvetkovic.github.io/reports/world-time-help/' + key + '/'
-            metrics[i].textContent = count(job.total)
             cells(row, [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
         }
         for (const [i, key] of ['lines', 'statements', 'branches', 'functions'].entries()) {
@@ -105,7 +102,24 @@
         return response.json()
     }
 
+    function renderWebSummary(card) {
+        const results = Array.from(card.querySelectorAll('table tbody:first-of-type tr'))
+            .filter(row => row.cells.length === 6)
+            .map(row => Array.from(row.cells).slice(1, 5).map(cell => Number(cell.textContent)))
+        if (!results.length || results.some(([total, passed, failed, skipped]) =>
+            ![total, passed, failed, skipped].every(value => Number.isInteger(value) && value >= 0)
+            || total === 0 || total !== passed + failed + skipped)) return
+        const [total, passed, suites, skipped] = results.reduce((sum, [tests, pass, fail, skip]) =>
+            [sum[0] + tests, sum[1] + pass, sum[2] + Number(fail === 0 && pass > 0), sum[3] + skip], [0, 0, 0, 0])
+        card.querySelector('[data-web-suites] b').textContent = suites + ' / ' + results.length
+        card.querySelector('[data-web-tests] b').textContent = passed + ' / ' + total
+        const skipNote = card.querySelector('[data-web-skipped]')
+        skipNote.lastElementChild.textContent = skipped
+        skipNote.hidden = !skipped
+    }
+
     function render() {
+        for (const card of document.querySelectorAll('#reports .report-cards article')) renderWebSummary(card)
         renderCrypto();
         renderWorld()
     }
