@@ -3,6 +3,7 @@
     const root = 'https://darkocvetkovic.github.io/crypto-price-trail/reports/'
     let crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
     const snapshot = crypto.data
+    const fixedMarketRelease = document.querySelector('#crypto-qa[data-market-release-report]')
     let world = JSON.parse(document.getElementById('world-snapshot').textContent)
     let cryptoStatus = 'Checking for a newer report'
     let worldStatus = cryptoStatus
@@ -37,6 +38,7 @@
     }
 
     function renderCrypto() {
+        if (fixedMarketRelease) return
         const card = document.getElementById('crypto-qa')
         const {
             data,
@@ -138,7 +140,7 @@
     }
     render()
     document.getElementById('language').addEventListener('change', render)
-    Promise.allSettled([root, root + 'preview/'].map(async base => {
+    if (!fixedMarketRelease) Promise.allSettled([root, root + 'preview/'].map(async base => {
         const data = await read(base + 'quality.json')
         if ((data.schemaVersion ?? 1) !== 1 || !Number.isSafeInteger(data.run) || !Number.isFinite(Date.parse(data.date)) || !['backend', 'frontend', 'cypress', 'playwright', 'selenium', 'jmeter'].every(key => data.suites?.[key]?.status)) throw Error('Invalid report')
         return {
