@@ -314,6 +314,86 @@ figcaption,
 .qa-sources{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:14px 0 5px}
 .runpanel,.covpanel{min-width:0}
 @media(max-width:620px){.qa-highlights{grid-template-columns:1fr}.qa-highlights>div{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}.qa-highlights strong{grid-column:2;grid-row:1/3}.qa-highlights>div+div{border-left:0;border-top:1px solid #bdcbb7}.qa-highlights small{grid-column:1;grid-row:2}.qa-overview>p{font-size:16px}}
+
+/* Static project banner: no market feed, artwork download, or quote data. */
+.projects .project-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: 205px;
+  aspect-ratio: 1.95;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 16px);
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #254f48;
+  background: radial-gradient(ellipse at 105% 55%, #245c53 0, #112d2e 41%, #081b20 77%);
+  color: #f0f7ec;
+  text-decoration: none;
+}
+.project-banner::before, .project-banner::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  width: 55%;
+  aspect-ratio: 1;
+  left: 65%;
+  top: 4%;
+  border: 1px solid #68b6a18c;
+  border-radius: 36%;
+  transform: rotate(34deg);
+  box-shadow: 0 0 0 13px #70c5a52f, 0 0 0 27px #70c5a527, 0 0 0 42px #70c5a51e, 0 0 0 60px #70c5a511;
+}
+.project-banner::after { left: 90%; top: 53%; opacity: .58; }
+.project-banner-label {
+  color: #a9dcbc;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .18em;
+}
+.project-banner-title {
+  font-size: clamp(1.6rem, 3.8vw, 2.75rem);
+  line-height: 1.03;
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+.project-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  padding: .35em .7em;
+  border-radius: 4px;
+  background: #b8efd0;
+  color: #10332b;
+  font-weight: 700;
+  font-size: .83rem;
+}
+.project-banner:hover .project-banner-cta,
+.project-banner:focus-visible .project-banner-cta { background: #e4faee; }
+
+.projects .time-banner {
+  border-color: #395c71;
+  background: radial-gradient(ellipse at 94% 44%, #37596c 0, #203747 43%, #101f2d 84%);
+  color: #fff7e7;
+}
+.time-banner::before, .time-banner::after {
+  border-color: #efd09382;
+  border-radius: 50%;
+  box-shadow: 0 0 0 13px #e8c8822e, 0 0 0 27px #e8c88224, 0 0 0 42px #e8c88218, 0 0 0 60px #e8c8820d;
+}
+.time-banner::before { left: 68%; top: -3%; }
+.time-banner::after { left: 90%; top: 53%; opacity: .48; }
+.time-banner .project-banner-label { color: #f2d69d; }
+.time-banner .project-banner-cta { background: #f2d69d; color: #30271b; }
+.time-banner:hover .project-banner-cta,
+.time-banner:focus-visible .project-banner-cta { background: #fff5e1; }
+.project-banner:focus-visible { outline: 3px solid #18754f; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-banner-cta { transition: background-color .15s ease; }
+}
 </style>
   <div class="folio">
     <header>
@@ -370,23 +450,27 @@ figcaption,
       <h2>Selected work</h2>
       <div class="projects">
         <article>
-          <a href="https://darkocvetkovic.github.io/crypto-price-trail/"><img src="crypto-price-trail-home.jpg" alt="Crypto Price Trail market dashboard" /></a>
+          <a class="project-banner market-banner" href="https://darkocvetkovic.github.io/crypto-price-trail/">
+            <span class="project-banner-label">CRYPTO PRICE TRAIL</span>
+            <span class="project-banner-title">The market.<br />On your terms.</span>
+            <span class="project-banner-cta"><span>Explore the market</span><span aria-hidden="true">↗&#xfe0e;</span></span>
+          </a>
           <h3>Crypto Price Trail</h3>
           <p>
             A crypto tracker for comparing prices, saving favorite coins and tracking a simulated portfolio.</p><p><strong>What I tested.</strong> Automated browser tests check that users can sign in, find a coin and see a simulated trade appear in their transaction history. API tests check the underlying data, and JMeter measures response times under load.
           </p>
-          <a href="#crypto-qa">See test runs and coverage ↓</a>
         </article>
         <article>
-          <a href="https://www.worldtimehelp.com/"
-            ><img src="world-time.jpg" alt="World Time Help interface"
-          /></a>
+          <a class="project-banner time-banner" href="https://www.worldtimehelp.com/">
+            <span class="project-banner-label">WORLD TIME HELP</span>
+            <span class="project-banner-title">Far apart.<br />In sync.</span>
+            <span class="project-banner-cta"><span>Compare time zones</span><span aria-hidden="true">↗&#xfe0e;</span></span>
+          </a>
           <h3>World Time Help</h3>
           <p>
             A time zone planner for comparing local times and finding a meeting hour across cities.
           </p>
           <p><strong>Workflow.</strong> Choose cities, compare their working hours and share the proposed meeting time. The same plan opens for the recipient across time zones.</p>
-          <a href="#world-qa">See test runs and coverage ↓</a>
         </article>
       </div>
     </section>
