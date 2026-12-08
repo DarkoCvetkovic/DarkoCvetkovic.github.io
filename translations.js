@@ -1,4 +1,12 @@
 const translations = {
+  "Far apart.": ["Svako u svom gradu.", "Longe uns dos outros.", "A distancia.", "Weit voneinander entfernt.", "離れていても。", "Loin les uns des autres.", "即使相隔很远。"],
+  "In sync.": ["Svi u isto vreme.", "Em sintonia.", "En sintonía.", "Im Einklang.", "時間が合う。", "En phase.", "也能同步。"],
+  "Compare time zones": ["Uporedi vremenske zone", "Comparar fusos horários", "Comparar zonas horarias", "Zeitzonen vergleichen", "タイムゾーンを比較", "Comparer les fuseaux horaires", "比较时区"],
+
+  "The market.": ["Tržište.", "O mercado.", "El mercado.", "Der Markt.", "マーケットを。", "Le marché.", "关注市场。"],
+  "On your terms.": ["Po tvom izboru.", "Do seu jeito.", "A tu manera.", "Nach deinen Regeln.", "自分のペースで。", "À votre rythme.", "按你的节奏。"],
+  "Explore the market": ["Pogledaj tržište", "Explore o mercado", "Explorar el mercado", "Markt entdecken", "市場を見る", "Explorer le marché", "探索市场"],
+
   "Experience": [
     "Iskustvo",
     "Experiência",
