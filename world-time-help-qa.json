@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-04T08:43:24.833854+00:00",
+  "date": "2026-12-09T20:15:23.025921+00:00",
   "outcome": "Passed",
   "suites": {
     "unit": {
-      "total": 207,
-      "passed": 207,
+      "total": 211,
+      "passed": 211,
       "skipped": 0,
       "failed": 0,
       "cases": [
@@ -441,6 +441,14 @@
           "status": "passed"
         },
         {
+          "name": "uses calendar dates in each city, including both sides of New Year",
+          "status": "passed"
+        },
+        {
+          "name": "changes the invitation display without changing the calendar instant, UID or proposal URL",
+          "status": "passed"
+        },
+        {
           "name": "groups city times by local date without technical labels and preserves named overnight meetings",
           "status": "passed"
         },
@@ -486,6 +494,10 @@
         },
         {
           "name": "switches from clocks to linked cities, removes cities and returns to compact clocks",
+          "status": "passed"
+        },
+        {
+          "name": "starts the entry cloud on visibility and disconnects when the entry closes",
           "status": "passed"
         },
         {
@@ -558,6 +570,10 @@
         },
         {
           "name": "restores only validated local plans, including corrupt storage and invalid Unicode recovery",
+          "status": "passed"
+        },
+        {
+          "name": "validates optional private reference metadata without changing compact or legacy links",
           "status": "passed"
         },
         {
@@ -838,25 +854,81 @@
         }
       ],
       "coverage": {
-        "lines": 97.63,
-        "statements": 96.56,
-        "functions": 96.94,
-        "branches": 93.84
+        "lines": 96.58,
+        "statements": 95.28,
+        "functions": 95.23,
+        "branches": 93.04
       },
       "report": true
     },
     "web": {
-      "total": 102,
-      "passed": 99,
+      "total": 162,
+      "passed": 159,
       "skipped": 3,
       "failed": 0,
       "cases": [
         {
+          "name": "keyboard arrangement survives a reload in compact clocks",
+          "status": "passed"
+        },
+        {
+          "name": "finds and applies a common meeting time within customized working hours",
+          "status": "passed"
+        },
+        {
+          "name": "renders each explicit date order without changing the selected day",
+          "status": "passed"
+        },
+        {
+          "name": "copies the named invitation text and its separate proposal URL",
+          "status": "passed"
+        },
+        {
+          "name": "accepts contact through the isolated mail fixture",
+          "status": "passed"
+        },
+        {
+          "name": "accepts feedback through the isolated mail fixture",
+          "status": "passed"
+        },
+        {
+          "name": "retains a contact draft when delivery is disabled",
+          "status": "passed"
+        },
+        {
           "name": "contact sends in place, retains failed drafts and supports privacy review",
           "status": "passed"
         },
         {
-          "name": "all information topics fit narrow screens in all eight languages",
+          "name": "all information topics fit a narrow screen in en",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in sr-Latn",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in pt",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in es",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in de",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in fr",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in ja",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in zh-Hans",
           "status": "passed"
         },
         {
@@ -984,6 +1056,22 @@
           "status": "passed"
         },
         {
+          "name": "applying a suggestion updates the editor, city results, calendars and recipient",
+          "status": "passed"
+        },
+        {
+          "name": "resuming a draft preserves the chosen reference city and exact time",
+          "status": "passed"
+        },
+        {
+          "name": "planning from linked cities uses the chosen reference even after a row reorder",
+          "status": "passed"
+        },
+        {
+          "name": "duration, work hours and reload keep the chosen second London hour",
+          "status": "passed"
+        },
+        {
           "name": "direct planning restores a private draft after reload and shares without modifying the clocks",
           "status": "passed"
         },
@@ -992,11 +1080,23 @@
           "status": "passed"
         },
         {
+          "name": "inputs flow into local times and end with sharing",
+          "status": "passed"
+        },
+        {
           "name": "plans full meeting intervals, changes per-city schedules and uses compromise suggestions",
           "status": "passed"
         },
         {
           "name": "removed format controls stay absent and reset preserves unrelated data",
+          "status": "passed"
+        },
+        {
+          "name": "date preference and reset occupy separate rows on a 299px settings card",
+          "status": "passed"
+        },
+        {
+          "name": "date preference and reset occupy separate rows on a 520px settings card",
           "status": "passed"
         },
         {
@@ -1052,7 +1152,71 @@
           "status": "passed"
         },
         {
+          "name": "search prioritizes city names and groups country matches",
+          "status": "passed"
+        },
+        {
+          "name": "narrow linked slider updates all compact clock labels",
+          "status": "passed"
+        },
+        {
+          "name": "planner rejects a gap and exports the selected repeated hour to ICS",
+          "status": "passed"
+        },
+        {
+          "name": "date preference follows meeting controls, local results and invitation without changing the instant",
+          "status": "passed"
+        },
+        {
+          "name": "reference-day solar markers match the local estimates and preserve hour selection",
+          "status": "passed"
+        },
+        {
+          "name": "reference panorama follows exact minutes, slider, hour cells, city and Now",
+          "status": "passed"
+        },
+        {
+          "name": "linked date stays formatted while focused and changes by keyboard; clouds rest between short passes",
+          "status": "passed"
+        },
+        {
           "name": "welcome is shown in each new tab and dismissed across reloads in the current tab",
+          "status": "passed"
+        },
+        {
+          "name": "cold navigation paints the welcome before the application bundle arrives",
+          "status": "passed"
+        },
+        {
+          "name": "unavailable application bundle leaves the static homepage readable",
+          "status": "passed"
+        },
+        {
+          "name": "keyboard arrangement survives a reload in compact clocks",
+          "status": "passed"
+        },
+        {
+          "name": "finds and applies a common meeting time within customized working hours",
+          "status": "passed"
+        },
+        {
+          "name": "renders each explicit date order without changing the selected day",
+          "status": "passed"
+        },
+        {
+          "name": "copies the named invitation text and its separate proposal URL",
+          "status": "passed"
+        },
+        {
+          "name": "accepts contact through the isolated mail fixture",
+          "status": "passed"
+        },
+        {
+          "name": "accepts feedback through the isolated mail fixture",
+          "status": "passed"
+        },
+        {
+          "name": "retains a contact draft when delivery is disabled",
           "status": "passed"
         },
         {
@@ -1060,7 +1224,35 @@
           "status": "passed"
         },
         {
-          "name": "all information topics fit narrow screens in all eight languages",
+          "name": "all information topics fit a narrow screen in en",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in sr-Latn",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in pt",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in es",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in de",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in fr",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in ja",
+          "status": "passed"
+        },
+        {
+          "name": "all information topics fit a narrow screen in zh-Hans",
           "status": "passed"
         },
         {
@@ -1188,6 +1380,22 @@
           "status": "passed"
         },
         {
+          "name": "applying a suggestion updates the editor, city results, calendars and recipient",
+          "status": "passed"
+        },
+        {
+          "name": "resuming a draft preserves the chosen reference city and exact time",
+          "status": "passed"
+        },
+        {
+          "name": "planning from linked cities uses the chosen reference even after a row reorder",
+          "status": "passed"
+        },
+        {
+          "name": "duration, work hours and reload keep the chosen second London hour",
+          "status": "passed"
+        },
+        {
           "name": "direct planning restores a private draft after reload and shares without modifying the clocks",
           "status": "passed"
         },
@@ -1196,11 +1404,23 @@
           "status": "passed"
         },
         {
+          "name": "inputs flow into local times and end with sharing",
+          "status": "passed"
+        },
+        {
           "name": "plans full meeting intervals, changes per-city schedules and uses compromise suggestions",
           "status": "passed"
         },
         {
           "name": "removed format controls stay absent and reset preserves unrelated data",
+          "status": "passed"
+        },
+        {
+          "name": "date preference and reset occupy separate rows on a 299px settings card",
+          "status": "passed"
+        },
+        {
+          "name": "date preference and reset occupy separate rows on a 520px settings card",
           "status": "passed"
         },
         {
@@ -1256,7 +1476,43 @@
           "status": "passed"
         },
         {
+          "name": "search prioritizes city names and groups country matches",
+          "status": "passed"
+        },
+        {
+          "name": "narrow linked slider updates all compact clock labels",
+          "status": "passed"
+        },
+        {
+          "name": "planner rejects a gap and exports the selected repeated hour to ICS",
+          "status": "passed"
+        },
+        {
+          "name": "date preference follows meeting controls, local results and invitation without changing the instant",
+          "status": "passed"
+        },
+        {
+          "name": "reference-day solar markers match the local estimates and preserve hour selection",
+          "status": "passed"
+        },
+        {
+          "name": "reference panorama follows exact minutes, slider, hour cells, city and Now",
+          "status": "passed"
+        },
+        {
+          "name": "linked date stays formatted while focused and changes by keyboard; clouds rest between short passes",
+          "status": "passed"
+        },
+        {
           "name": "welcome is shown in each new tab and dismissed across reloads in the current tab",
+          "status": "passed"
+        },
+        {
+          "name": "cold navigation paints the welcome before the application bundle arrives",
+          "status": "passed"
+        },
+        {
+          "name": "unavailable application bundle leaves the static homepage readable",
           "status": "passed"
         }
       ],
@@ -1284,9 +1540,9 @@
       "report": true
     },
     "appium": {
-      "total": 2,
-      "passed": 2,
-      "skipped": 0,
+      "total": 6,
+      "passed": 5,
+      "skipped": 1,
       "failed": 0,
       "cases": [
         {
@@ -1296,6 +1552,22 @@
         {
           "name": "test_android_back_from_help_and_planner",
           "status": "passed"
+        },
+        {
+          "name": "test_linked_timeline_and_continuous_planner",
+          "status": "passed"
+        },
+        {
+          "name": "test_native_clipboard",
+          "status": "passed"
+        },
+        {
+          "name": "test_preedit_search",
+          "status": "passed"
+        },
+        {
+          "name": "test_code7_upgrade",
+          "status": "skipped"
         }
       ],
       "report": true
