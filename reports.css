@@ -58,30 +58,34 @@
         font: bold 29px Georgia, serif
     }
 
-    .head time,
     footer,
     small {
         color: #546557;
         font-size: 12px
     }
 
+    .head > span {
+        color: #546557;
+        font-size: 13px;
+    }
+
     .summary {
         justify-content: flex-start;
         align-items: stretch;
         flex-wrap: wrap;
-        gap: 12px;
-        margin: 18px 0
+        gap: 8px 16px;
+        margin: 8px 0 10px
     }
 
     .metric {
-        min-width: 135px;
         border-left: 3px solid #acc1a2;
-        padding: 0 14px 0 10px
+        padding-inline-start: 8px;
+        line-height: 1.35;
     }
 
     .metric b {
         display: block;
-        font-size: 22px;
+        font-size: 19px;
         line-height: 1.25
     }
 
@@ -93,9 +97,8 @@
         justify-content: flex-start
     }
 
-    .levels {
-        color: #48604d;
-        margin: 6px 0
+    .refresh {
+        font-size: .875rem;
     }
 
     .coverage {
@@ -105,9 +108,9 @@
         align-self: start
     }
 
-    h3 {
+    .report h4 {
         font: bold 20px Georgia, serif;
-        margin-bottom: 13px
+        margin: 0 0 8px
     }
 
     .cov {
@@ -127,12 +130,12 @@
     }
 
     .report {
-        margin-top: 18px;
-        padding-top: 18px;
+        margin-top: 12px;
+        padding-top: 12px;
         border-top: 2px solid #42674d;
         display: grid;
         grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-        gap: 18px
+        gap: 12px
     }
 
     .scroll {
@@ -149,7 +152,7 @@
     td,
     th {
         text-align: right;
-        padding: 9px 5px;
+        padding: 6px 5px;
         border-bottom: 1px solid #d9dfd4
     }
 
@@ -172,6 +175,11 @@
         margin: 10px 0 0
     }
 
+    section .levels {
+        color: #48604d;
+        margin: 0 0 8px;
+    }
+
     footer {
         grid-column: 1/-1
     }
@@ -180,7 +188,7 @@
         cursor: pointer;
         width: fit-content;
         border: 1px solid #829a83;
-        padding: 6px 12px;
+        padding: 5px 10px;
         border-radius: 6px;
         font-size: 14px;
         font-weight: 700
@@ -196,21 +204,23 @@
     }
 
     @media(max-width:740px) {
-        article {
-            padding: 16px
-        }
-
         .report {
             grid-template-columns: minmax(0, 1fr)
         }
 
         .head {
             align-items: flex-start;
-            flex-wrap: wrap
+            flex-wrap: wrap;
+            gap: 4px 12px;
         }
 
-        .metric {
-            min-width: 40%
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+        }
+
+        summary {
+            padding-block: 8px;
         }
 
         h1 {
@@ -221,16 +231,23 @@
 }
 
 #reports .report-cards {
-    max-width: 1060px;
-    margin: auto
+    display: grid;
+    gap: 10px;
 }
 
-#reports .report-cards h2 {
-    margin: 0
+#reports .report-cards .head h3 {
+    margin: 0;
+    font-size: clamp(20px, 2.2vw, 24px);
 }
 
 #reports .report-cards article {
-    display: block
+    min-width: 0;
+    margin: 0;
+    padding: 12px clamp(12px, 2vw, 20px);
+}
+
+#wavevia-qa .report {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 #reports .report section {
@@ -239,7 +256,7 @@
 }
 
 #reports .report .coverage {
-    padding: 16px
+    padding: 12px
 }
 
 #reports .report table {
