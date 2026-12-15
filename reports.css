@@ -246,10 +246,6 @@
     padding: 12px clamp(12px, 2vw, 20px);
 }
 
-#wavevia-qa .report {
-    grid-template-columns: minmax(0, 1fr);
-}
-
 #reports .report section {
     padding: 0;
     margin: 0
