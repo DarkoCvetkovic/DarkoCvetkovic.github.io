@@ -76,14 +76,14 @@ const translations = {
     "Ingénierie qualité · Kragujevac, Serbie",
     "质量工程 · 塞尔维亚克拉古耶瓦茨"
   ],
-  "I lead web test automation and help developers write reliable end-to-end tests. My work brings together browser testing, API checks and AI-assisted failure analysis.": [
-    "Vodim automatizaciju web testova i pomažem programerima da pišu pouzdane E2E testove. Kombinujem testiranje u pregledaču, API provere i analizu padova uz AI.",
-    "Lidero a automação de testes web e ajudo a equipe a escrever testes ponta a ponta confiáveis. Combino testes no navegador, verificações de API e análise de falhas com IA.",
-    "Dirijo la automatización web y ayudo al equipo a escribir pruebas fiables de extremo a extremo. Combino pruebas de navegador, controles de API y análisis de fallos con IA.",
-    "Ich leite die Web-Testautomatisierung und unterstütze Entwickler bei zuverlässigen End-to-End-Tests. Dabei verbinde ich Browser-Tests, API-Prüfungen und KI-gestützte Fehleranalyse.",
-    "Webテスト自動化を統括し、開発者の信頼性の高いE2Eテスト作成を支援しています。ブラウザテスト、API検証、AIによる障害分析を組み合わせています。",
-    "Je pilote l’automatisation des tests web et aide les développeurs à écrire des tests de bout en bout fiables. J’associe tests navigateur, contrôles d’API et analyse des échecs par IA.",
-    "我负责 Web 测试自动化，帮助开发人员编写可靠的端到端测试，结合浏览器测试、API 验证和 AI 辅助故障分析。"
+  "I lead quality assurance across the product. I work with teams to identify risks, decide what needs testing, investigate defects, and assess whether a release is ready.": [
+    "Vodim osiguranje kvaliteta za ceo proizvod. Radim sa timovima na prepoznavanju rizika, odlučivanju šta treba testirati, analizi defekata i proceni spremnosti za objavu.",
+    "Lidero a garantia da qualidade em todo o produto. Trabalho com as equipes para identificar riscos, decidir o que precisa ser testado, investigar defeitos e avaliar se a versão está pronta para ser lançada.",
+    "Lidero el aseguramiento de la calidad de todo el producto. Trabajo con los equipos para identificar riesgos, decidir qué se debe probar, investigar defectos y evaluar si la versión está lista para publicarse.",
+    "Ich leite die Qualitätssicherung für das gesamte Produkt. Gemeinsam mit den Teams identifiziere ich Risiken, lege fest, was getestet werden muss, untersuche Fehler und beurteile, ob eine Version zur Veröffentlichung bereit ist.",
+    "製品全体の品質保証をリードしています。チームと協力してリスクを特定し、テストすべき項目を決め、不具合を調査し、リリースの準備が整っているかを判断します。",
+    "Je pilote l’assurance qualité de l’ensemble du produit. Avec les équipes, j’identifie les risques, je définis ce qu’il faut tester, j’analyse les défauts et j’évalue si une version est prête à être publiée.",
+    "我负责整个产品的质量保障。我与各团队合作，识别风险、确定测试范围、调查缺陷，并评估版本是否可以发布。"
   ],
   "Contact me": [
     "Kontaktirajte me",
@@ -129,15 +129,6 @@ const translations = {
     "農業技術 · Webプラットフォーム",
     "Technologies agricoles · plateforme web",
     "农业科技 · Web 平台"
-  ],
-  "QA Automation Lead": [
-    "Rukovodilac QA automatizacije",
-    "Líder de automação de QA",
-    "Responsable de automatización de QA",
-    "Leitung QA-Automatisierung",
-    "QA自動化リード",
-    "Responsable de l’automatisation QA",
-    "QA 自动化负责人"
   ],
   "I designed and built the": [
     "Osmislio sam i izgradio",
@@ -1147,14 +1138,14 @@ const translations = {
     "Les résultats et la couverture correspondent aux exécutions datées. Consultez l’historique pour l’état actuel.",
     "结果与覆盖率对应所标日期的运行。请查看运行历史以了解当前状态。"
   ],
-  "QA Automation Lead · LoginEKO": [
-    "Rukovodilac QA automatizacije · LoginEKO",
-    "Líder de automação de QA · LoginEKO",
-    "Responsable de automatización de QA · LoginEKO",
-    "Leitung QA-Automatisierung · LoginEKO",
-    "QA自動化リード · LoginEKO",
-    "Responsable de l’automatisation QA · LoginEKO",
-    "QA 自动化负责人 · LoginEKO"
+  "QA Lead · LoginEKO": [
+    "QA Lead · LoginEKO",
+    "Líder de QA · LoginEKO",
+    "Responsable de QA · LoginEKO",
+    "QA-Leitung · LoginEKO",
+    "QAリード · LoginEKO",
+    "Responsable QA · LoginEKO",
+    "QA 负责人 · LoginEKO"
   ],
   "EXPERIENCE": [
     "Iskustvo",
