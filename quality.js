@@ -68,7 +68,7 @@
         stamp(card, world.date)
         if (world.outcome) card.querySelector('time').append(' · ' + message(world.outcome))
         const bars = card.querySelectorAll('.cov')
-        for (const key of ['web', 'unit', 'jvm', 'appium']) {
+        for (const key of ['unit', 'jvm', 'appium']) {
             const row = card.querySelector(`[data-package-suite="${key}"]`)
             const job = world.suites[key] || {}
             const anchor = row.querySelector('a')
