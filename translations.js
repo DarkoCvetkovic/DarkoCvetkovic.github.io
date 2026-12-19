@@ -1174,14 +1174,14 @@ const translations = {
     "Infrastructure et préparation des versions.",
     "基础设施与发布准备。"
   ],
-  "I work on test environments, CI pipelines, and deployment checks. I introduced quality gates for merge requests and smoke tests for deployed builds.": [
-    "Radim na testnim okruženjima, CI procesima i proverama objave. Uveo sam provere kvaliteta za merge requestove i smoke testove za objavljene verzije.",
-    "Trabalho com ambientes de teste, pipelines de CI e verificações de implantação. Introduzi critérios de qualidade para solicitações de merge e testes smoke para versões implantadas.",
-    "Trabajo con entornos de prueba, pipelines de CI y comprobaciones de despliegue. Introduje controles de calidad para las solicitudes de fusión y pruebas de humo para las versiones desplegadas.",
-    "Ich arbeite an Testumgebungen, CI-Pipelines und Deployment-Prüfungen. Für Merge Requests habe ich Qualitätsprüfungen und für bereitgestellte Builds Smoke-Tests eingeführt.",
-    "テスト環境、CIパイプライン、デプロイ時の確認に取り組んでいます。マージリクエストに品質ゲートを、デプロイ済みのビルドにスモークテストを導入しました。",
-    "Je travaille sur les environnements de test, les pipelines de CI et les vérifications de déploiement. J’ai introduit des contrôles qualité pour les demandes de fusion et des tests de validation rapide pour les versions déployées.",
-    "我负责测试环境、CI 流水线和部署检查。我为合并请求引入了质量门禁，并为已部署的构建引入了冒烟测试。"
+  "I work on test environments and verify critical flows with smoke tests after deployment. I introduced an E2E quality gate for every merge request and track its duration, stability, and failure causes.": [
+    "Radim na testnim okruženjima i proveravam kritične tokove smoke testovima nakon objave. Uveo sam E2E proveru kvaliteta za svaki merge request i pratim njeno trajanje, stabilnost i uzroke padova.",
+    "Trabalho com ambientes de teste e verifico os fluxos críticos com testes smoke após a implantação. Introduzi uma verificação de qualidade E2E para cada solicitação de merge e acompanho sua duração, estabilidade e causas de falha.",
+    "Trabajo con entornos de prueba y verifico los flujos críticos con pruebas de humo tras cada despliegue. Introduje un control de calidad E2E para cada solicitud de fusión y hago un seguimiento de su duración, estabilidad y causas de fallo.",
+    "Ich arbeite an Testumgebungen und überprüfe kritische Abläufe nach dem Deployment mit Smoke-Tests. Für jeden Merge Request habe ich eine E2E-Qualitätsprüfung eingeführt und verfolge ihre Dauer, Stabilität und Fehlerursachen.",
+    "テスト環境を整備し、デプロイ後にスモークテストで重要なフローを確認します。すべてのマージリクエストにE2Eの品質ゲートを導入し、実行時間、安定性、失敗原因を追跡しています。",
+    "Je travaille sur les environnements de test et vérifie les parcours critiques par des tests de validation rapide après le déploiement. J’ai mis en place un contrôle qualité E2E pour chaque demande de fusion et j’en suis la durée, la stabilité et les causes d’échec.",
+    "我负责测试环境，并在部署后用冒烟测试验证关键流程。我为每个合并请求引入了端到端质量门禁，并跟踪其耗时、稳定性和失败原因。"
   ],
   "QA standards and tooling.": [
     "QA standardi i alati.",
@@ -1342,15 +1342,15 @@ Object.assign(translations, {
     "我搭建了 LoginEKO 的 Cypress 框架并建立了 Web 端到端测试流程。我负责整个产品中 QA 工程师和开发人员使用的测试架构、测试数据策略、CI 集成、报告和标准。项目需要采用新技术栈时，我负责推动从测试脚本到 CI 集成和报告的迁移。"
   ],
   'Project-specific QA tooling.': ['QA alati prilagođeni projektu.','Ferramentas QA específicas do projeto.','Herramientas QA específicas del proyecto.','Projektspezifische QA-Tools.','プロジェクト固有のQAツール。','Outils QA spécifiques au projet.','项目专用 QA 工具。'],
-  'I build tools tailored to the project’s domain and workflows to simplify and speed up QA work. One example is Unflake, which tracks environments and test runs, reduces email noise and makes it clear when my action is needed.': [
-    'Pravim alate prilagođene domenu i radnim procesima projekta kako bih pojednostavio i ubrzao QA rad. Jedan primer je Unflake, koji prati okruženja i izvršavanja testova, smanjuje šum od mejlova i jasno pokazuje kada je potrebna moja akcija.',
-    'Crio ferramentas adaptadas ao domínio e aos fluxos do projeto para simplificar e acelerar o trabalho QA. Um exemplo é Unflake, que acompanha ambientes e execuções de testes, reduz o ruído dos emails e indica quando preciso agir.',
-    'Creo herramientas adaptadas al dominio y los flujos del proyecto para simplificar y agilizar el trabajo QA. Un ejemplo es Unflake, que sigue entornos y ejecuciones de pruebas, reduce el ruido del correo e indica cuándo debo actuar.',
-    'Ich entwickle Tools für die Domäne und Abläufe des Projekts, um QA-Arbeit zu vereinfachen und zu beschleunigen. Unflake verfolgt beispielsweise Umgebungen und Testläufe, reduziert die E-Mail-Flut und zeigt klar, wann ich handeln muss.',
-    'QA業務を効率化するため、プロジェクトのドメインやワークフローに合わせたツールを開発しています。例えばUnflakeは環境とテスト実行を追跡し、メールのノイズを減らし、自分の対応が必要な場面を明確にします。',
-    'Je développe des outils adaptés au domaine et aux workflows du projet pour simplifier et accélérer le travail QA. Unflake suit notamment les environnements et les exécutions de tests, réduit le bruit des emails et indique quand mon intervention est nécessaire.',
-    '我开发适合项目领域和流程的工具，以简化并加快 QA 工作。例如，Unflake 跟踪环境和测试运行，减少邮件干扰，并明确指出何时需要我采取行动。'
-  ]
+  "I built Unflake to track test environments and runs, reduce email noise, and show when a failure needs my attention.": [
+    "Napravio sam Unflake da prati testna okruženja i izvršavanja testova, smanji višak mejlova i pokaže kada je potrebna moja reakcija na pad testa.",
+    "Criei o Unflake para acompanhar ambientes de teste e execuções, reduzir notificações por e-mail e sinalizar quando uma falha precisa da minha atenção.",
+    "Creé Unflake para seguir los entornos y las ejecuciones de prueba, reducir el ruido del correo y avisarme cuando un fallo requiere mi atención.",
+    "Ich habe Unflake entwickelt, um Testumgebungen und Testläufe zu verfolgen, unnötige E-Mails zu reduzieren und Fehler zu erkennen, die meine Aufmerksamkeit erfordern.",
+    "テスト環境と実行状況を追跡し、メール通知を減らし、対応が必要な失敗を明確にするためにUnflakeを開発しました。",
+    "J’ai créé Unflake pour suivre les environnements et les exécutions de tests, réduire le nombre d’e-mails et signaler les échecs qui demandent mon intervention.",
+    "我开发了 Unflake，用来跟踪测试环境和运行情况、减少邮件干扰，并指出哪些失败需要我处理。"
+  ],
 })
 
 translations['Unflake and project-specific QA tooling.'] = ['Unflake i QA alati prilagođeni projektu.','Unflake e ferramentas QA específicas do projeto.','Unflake y herramientas QA específicas del proyecto.','Unflake und projektspezifische QA-Tools.','Unflakeとプロジェクト固有のQAツール。','Unflake et outils QA spécifiques au projet.','Unflake 与项目专用 QA 工具。']
