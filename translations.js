@@ -1138,6 +1138,69 @@ const translations = {
     "Les résultats et la couverture correspondent aux exécutions datées. Consultez l’historique pour l’état actuel.",
     "结果与覆盖率对应所标日期的运行。请查看运行历史以了解当前状态。"
   ],
+  "I lead QA across the LoginEKO product. I work with product and engineering teams to identify risks, decide what needs testing, investigate defects, and assess whether a release is ready.": [
+    "Vodim QA za ceo LoginEKO proizvod. Sa produktnim i razvojnim timovima prepoznajem rizike, određujem šta treba testirati, istražujem defekte i procenjujem da li je izdanje spremno.",
+    "Lidero o QA em todo o produto LoginEKO. Trabalho com as equipes de produto e engenharia para identificar riscos, decidir o que precisa ser testado, investigar defeitos e avaliar se uma versão está pronta para ser lançada.",
+    "Lidero el área de QA en todo el producto LoginEKO. Trabajo con los equipos de producto e ingeniería para identificar riesgos, decidir qué se debe probar, investigar defectos y evaluar si una versión está lista para publicarse.",
+    "Ich leite die Qualitätssicherung für das gesamte LoginEKO-Produkt. Mit den Produkt- und Entwicklungsteams identifiziere ich Risiken, lege fest, was getestet werden muss, untersuche Fehler und beurteile, ob ein Release bereit ist.",
+    "LoginEKOの製品全体のQAをリードしています。プロダクトチームや開発チームと協力してリスクを特定し、テストすべき項目を決め、不具合を調査し、リリースの準備が整っているかを判断します。",
+    "Je pilote la QA sur l’ensemble du produit LoginEKO. Avec les équipes produit et ingénierie, j’identifie les risques, je définis ce qu’il faut tester, j’analyse les défauts et j’évalue si une version est prête à être publiée.",
+    "我负责整个 LoginEKO 产品的质量保障。我与产品和工程团队合作，识别风险、确定测试范围、调查缺陷，并评估版本是否可以发布。"
+  ],
+  "Test strategy and execution.": [
+    "Strategija i sprovođenje testiranja.",
+    "Estratégia e execução de testes.",
+    "Estrategia y ejecución de pruebas.",
+    "Teststrategie und Testdurchführung.",
+    "テスト戦略と実施。",
+    "Stratégie et exécution des tests.",
+    "测试策略与执行。"
+  ],
+  "I plan and carry out testing across the product, covering functional behavior, integrations, performance, and security. I adjust test coverage as the product and its risks change.": [
+    "Planiram i sprovodim testiranje celog proizvoda, uključujući funkcionalnost, integracije, performanse i bezbednost. Prilagođavam pokrivenost testovima kako se proizvod i rizici menjaju.",
+    "Planejo e realizo testes em todo o produto, cobrindo comportamento funcional, integrações, desempenho e segurança. Ajusto a cobertura conforme o produto e seus riscos mudam.",
+    "Planifico y realizo pruebas en todo el producto, cubriendo el comportamiento funcional, las integraciones, el rendimiento y la seguridad. Ajusto la cobertura a medida que cambian el producto y sus riesgos.",
+    "Ich plane und teste das gesamte Produkt, einschließlich Funktionalität, Integrationen, Leistung und Sicherheit. Die Testabdeckung passe ich an, wenn sich das Produkt und seine Risiken ändern.",
+    "機能、連携、性能、セキュリティを対象に、製品全体のテストを計画し実施します。製品やリスクの変化に合わせてテスト範囲を調整します。",
+    "Je planifie et réalise des tests sur l’ensemble du produit, notamment sur le fonctionnement, les intégrations, les performances et la sécurité. J’adapte la couverture à l’évolution du produit et de ses risques.",
+    "我计划并执行覆盖整个产品的测试，包括功能、集成、性能和安全测试。我会随着产品及其风险的变化调整测试覆盖范围。"
+  ],
+  "Infrastructure and release readiness.": [
+    "Infrastruktura i spremnost za objavu.",
+    "Infraestrutura e prontidão para lançamento.",
+    "Infraestructura y preparación para el lanzamiento.",
+    "Infrastruktur und Release-Bereitschaft.",
+    "インフラとリリース準備。",
+    "Infrastructure et préparation des versions.",
+    "基础设施与发布准备。"
+  ],
+  "I work on test environments, CI pipelines, and deployment checks. I introduced quality gates for merge requests and smoke tests for deployed builds.": [
+    "Radim na testnim okruženjima, CI procesima i proverama objave. Uveo sam provere kvaliteta za merge requestove i smoke testove za objavljene verzije.",
+    "Trabalho com ambientes de teste, pipelines de CI e verificações de implantação. Introduzi critérios de qualidade para solicitações de merge e testes smoke para versões implantadas.",
+    "Trabajo con entornos de prueba, pipelines de CI y comprobaciones de despliegue. Introduje controles de calidad para las solicitudes de fusión y pruebas de humo para las versiones desplegadas.",
+    "Ich arbeite an Testumgebungen, CI-Pipelines und Deployment-Prüfungen. Für Merge Requests habe ich Qualitätsprüfungen und für bereitgestellte Builds Smoke-Tests eingeführt.",
+    "テスト環境、CIパイプライン、デプロイ時の確認に取り組んでいます。マージリクエストに品質ゲートを、デプロイ済みのビルドにスモークテストを導入しました。",
+    "Je travaille sur les environnements de test, les pipelines de CI et les vérifications de déploiement. J’ai introduit des contrôles qualité pour les demandes de fusion et des tests de validation rapide pour les versions déployées.",
+    "我负责测试环境、CI 流水线和部署检查。我为合并请求引入了质量门禁，并为已部署的构建引入了冒烟测试。"
+  ],
+  "QA standards and tooling.": [
+    "QA standardi i alati.",
+    "Padrões e ferramentas de QA.",
+    "Estándares y herramientas de QA.",
+    "QA-Standards und Werkzeuge.",
+    "QA標準とツール。",
+    "Standards et outils QA.",
+    "QA 标准与工具。"
+  ],
+  "I set testing and reporting standards for QA engineers and developers. I built the Cypress framework and tools like Unflake to help teams investigate failures and track test runs.": [
+    "Postavljam standarde testiranja i izveštavanja za QA inženjere i programere. Napravio sam Cypress framework i alate poput Unflake-a da pomognem timovima da istraže padove i prate izvršavanja testova.",
+    "Defino padrões de teste e de relatórios para profissionais de QA e desenvolvimento. Criei o framework Cypress e ferramentas como o Unflake para ajudar as equipes a investigar falhas e acompanhar as execuções dos testes.",
+    "Establezco estándares de pruebas e informes para los equipos de QA y desarrollo. Creé el framework de Cypress y herramientas como Unflake para ayudar a los equipos a investigar fallos y dar seguimiento a las ejecuciones de pruebas.",
+    "Ich definiere Test- und Berichtsstandards für QA und Entwicklung. Ich habe das Cypress-Framework und Werkzeuge wie Unflake entwickelt, damit Teams Fehler untersuchen und Testläufe verfolgen können.",
+    "QAエンジニアと開発者に向けて、テストと報告の標準を定めています。チームがテスト失敗の原因を調べ、実行状況を追跡できるよう、CypressフレームワークやUnflakeなどのツールを構築しました。",
+    "Je définis les standards de test et de reporting pour les équipes QA et de développement. J’ai conçu le framework Cypress et des outils comme Unflake pour les aider à analyser les échecs et à suivre les exécutions de tests.",
+    "我为 QA 工程师和开发人员制定测试与报告标准。我搭建了 Cypress 测试框架，并开发了 Unflake 等工具，帮助团队调查失败原因并跟踪测试运行。"
+  ],
   "QA Lead": [
     "QA Lead",
     "Líder de QA",
