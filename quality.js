@@ -1,17 +1,14 @@
 /* Keep the dated HTML snapshot available while loading the latest reports. */
 (() => {
-    const root = 'https://darkocvetkovic.github.io/crypto-price-trail/reports/'
-    let crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
-    const snapshot = crypto.data
+    const crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
     let world = JSON.parse(document.getElementById('world-snapshot').textContent)
-    let cryptoStatus = 'Checking for a newer report'
-    let worldStatus = cryptoStatus
+    const checking = 'Checking for a newer report'
+    let worldStatus = checking
     const waveviaRepo = 'https://github.com/DarkoCvetkovic/world-radio'
     const waveviaReport = 'https://raw.githubusercontent.com/DarkoCvetkovic/world-radio/qa-reports/quality.json'
-    const cryptoReport = 'https://raw.githubusercontent.com/DarkoCvetkovic/crypto-price-trail/gh-pages/reports/quality.json'
     const browserSuites = ['playwright', 'cypress', 'selenium']
     let wavevia = null
-    let waveviaStatus = cryptoStatus
+    let waveviaStatus = checking
     const fallback = 'Refresh failed · showing bundled report'
     const refreshed = 'Refresh complete'
     const dash = '—'
@@ -48,22 +45,14 @@
 
     function renderCrypto() {
         const card = document.getElementById('crypto-qa')
-        const {
-            data,
-            base
-        } = crypto
-        const s = data.suites
-        card.querySelector('.refresh').textContent = message(cryptoStatus)
-        stamp(card, data.date)
-        renderBrowser(card, s, (key, job) => job.report ? base + key + '/' : null)
+        const s = crypto.suites
+        stamp(card, crypto.date)
+        renderBrowser(card, s)
         const load = card.querySelector('.load-row')
-        const { requests, errors, medianMs, report } = s.jmeter
+        const { requests, errors, medianMs } = s.jmeter
         const passedRequests = Number.isInteger(requests) && Number.isInteger(errors) && errors >= 0 && errors <= requests ? requests - errors : null
         cells(load, [Number.isInteger(requests) ? requests + ' ' + message('requests') : dash, count(passedRequests), count(passedRequests === null ? null : errors), message('N/A'), rate(passedRequests, requests)])
         load.querySelector('.median').textContent = Number.isFinite(medianMs) ? medianMs + ' ms · ' + message('Median response') : ''
-        const link = load.querySelector('a')
-        if (report) link.href = base + 'jmeter/'
-        else link.removeAttribute('href')
         const loadSummary = card.querySelector('[data-load-summary] b')
         loadSummary.textContent = passedRequests === null ? dash : passedRequests + ' / ' + requests
         const bars = card.querySelectorAll('.cov')
@@ -73,10 +62,6 @@
             ]) {
             const job = s[key]
             cover(bars[i], message(label) + ' · ' + count(job.covered) + ' / ' + count(job.total), Number.isInteger(job.covered) && job.total > 0 ? Number((100 * job.covered / job.total).toFixed(1)) : null)
-            const report = bars[i].querySelector('a')
-            report.textContent = message(key === 'backend' ? 'Inspect JaCoCo coverage ↗' : 'Inspect Vitest coverage ↗')
-            if (job.report) report.href = base + key + '/'
-            else report.removeAttribute('href')
         }
     }
 
@@ -140,10 +125,7 @@
             const job = suites[key]
             const row = card.querySelector(`[data-suite="${key}"]`)
             cells(row, [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
-            const anchor = row.querySelector('a')
-            const url = reportLink(key, job)
-            if (url) anchor.href = url
-            else anchor.removeAttribute('href')
+            if (reportLink) row.querySelector('a').href = reportLink(key, job)
         }
         const jobs = browserSuites.map(key => suites[key])
         const passed = jobs.filter(job => job.status === 'success').length
@@ -170,10 +152,6 @@
             && browserSuites.every(key => ['success', 'failure', 'cancelled', 'skipped'].includes(data.suites?.[key]?.status))
     }
 
-    function compareRuns(a, b) {
-        return a.run - b.run || a.attempt - b.attempt
-    }
-
     function render() {
         renderCrypto()
         renderWorld()
@@ -182,14 +160,6 @@
 
     render()
     document.getElementById('language').addEventListener('change', render)
-    read(cryptoReport).then(data => {
-        if (!validBrowserReport(data) || data.branch !== 'main'
-            || !['backend', 'frontend', 'jmeter'].every(key => data.suites?.[key]?.status)) throw Error('Invalid report')
-        const order = compareRuns(data, snapshot)
-        if (order > 0) crypto = {data, base: root}
-        cryptoStatus = order < 0 ? 'Bundled report is newer' : refreshed
-    }).catch(() => { cryptoStatus = fallback }).finally(renderCrypto)
-
     read('world-time-help-qa.json').then(data => {
         if ((data.schemaVersion ?? 1) !== 1 || !['unit','web','jvm','appium'].every(key => data.suites?.[key]) || !Number.isFinite(Date.parse(data.date))) throw Error('Invalid report')
         if (Date.parse(data.date) >= Date.parse(world.date)) {
