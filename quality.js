@@ -4,11 +4,7 @@
     let world = JSON.parse(document.getElementById('world-snapshot').textContent)
     const checking = 'Checking for a newer report'
     let worldStatus = checking
-    const waveviaRepo = 'https://github.com/DarkoCvetkovic/world-radio'
-    const waveviaReport = 'https://raw.githubusercontent.com/DarkoCvetkovic/world-radio/qa-reports/quality.json'
     const browserSuites = ['playwright', 'cypress', 'selenium']
-    let wavevia = null
-    let waveviaStatus = checking
     const fallback = 'Refresh failed · showing bundled report'
     const refreshed = 'Refresh complete'
     const dash = '—'
@@ -120,12 +116,11 @@
         skipNote.hidden = !valid || !skipped
     }
 
-    function renderBrowser(card, suites, reportLink) {
+    function renderBrowser(card, suites) {
         for (const key of browserSuites) {
             const job = suites[key]
             const row = card.querySelector(`[data-suite="${key}"]`)
             cells(row, [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
-            if (reportLink) row.querySelector('a').href = reportLink(key, job)
         }
         const jobs = browserSuites.map(key => suites[key])
         const passed = jobs.filter(job => job.status === 'success').length
@@ -133,29 +128,9 @@
         renderTotals(card, jobs)
     }
 
-    function renderWavevia() {
-        const card = document.getElementById('wavevia-qa')
-        card.querySelector('.refresh').textContent = message(waveviaStatus)
-        if (!wavevia) return
-        stamp(card, wavevia.date)
-        const run = waveviaRepo + '/actions/runs/' + wavevia.run
-        card.querySelector('[data-run-link]').href = run
-        card.querySelector('[data-run-commit]').textContent = wavevia.commit.slice(0, 7)
-        renderBrowser(card, wavevia.suites, () => run)
-    }
-
-    function validBrowserReport(data) {
-        return (data.schemaVersion ?? 1) === 1
-            && Number.isSafeInteger(data.run) && data.run > 0
-            && Number.isSafeInteger(data.attempt) && data.attempt > 0
-            && Number.isFinite(Date.parse(data.date))
-            && browserSuites.every(key => ['success', 'failure', 'cancelled', 'skipped'].includes(data.suites?.[key]?.status))
-    }
-
     function render() {
         renderCrypto()
         renderWorld()
-        renderWavevia()
     }
 
     render()
@@ -167,14 +142,4 @@
             world = data
         } else worldStatus = 'Bundled report is newer'
     }).catch(() => { worldStatus = fallback }).finally(renderWorld)
-
-    read(waveviaReport).then(data => {
-        if (!validBrowserReport(data) || !/^[a-f0-9]{40}$/.test(data.commit)) throw Error('Invalid report')
-        if (Date.parse(data.date) < Date.parse(document.querySelector('#wavevia-qa time').dateTime)) {
-            waveviaStatus = 'Bundled report is newer'
-            return
-        }
-        wavevia = data
-        waveviaStatus = refreshed
-    }).catch(() => { waveviaStatus = fallback }).finally(renderWavevia)
 })()
