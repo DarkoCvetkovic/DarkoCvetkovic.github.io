@@ -6,4 +6,4 @@ Browser and unit suites publish total, passed, failed and skipped as nonnegative
 
 Keep each tool's report availability flag and existing directory alongside the summary. Coverage counts describe covered and total lines, separately from test outcomes. Refresh each dated bundled fallback from the same package as its native links.
 
-For Crypto Price Trail, publish only the dated portfolio summary with aggregate test counts and coverage totals. Keep coverage HTML, browser reports, traces and execution logs in the project repository as private artifacts.
+For Crypto Price Trail, publish a dated portfolio summary and link to the public results page. The public page contains test names, runner labels, final outcomes, durations, and aggregate performance and coverage figures from the same run. Keep the original HTML reports, attachments, stack traces, source snippets and execution logs in the project repository as private artifacts.

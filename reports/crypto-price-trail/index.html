@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Price Trail · Test results</title>
+  <style>
+    :root { color-scheme: light; background: #f4f2e9; color: #203b2e; font: 16px/1.5 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { box-sizing: border-box; max-width: 64rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    h1, h2 { font-family: Georgia, serif; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 1.25rem 0 .25rem; }
+    h2 { margin: 0 0 .5rem; }
+    p { margin: 0 0 .75rem; }
+    a { color: #215e46; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+    section { background: #fffef8; border: 1px solid #bdc7b9; border-radius: .75rem; padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    .table-scroll { overflow: auto; margin-top: .75rem; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: .45rem .55rem; border-bottom: 1px solid #dde4d8; }
+    td:last-child { white-space: nowrap; }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .4rem 1rem; margin: 0; }
+    dd { margin: 0; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/#crypto-qa">← Portfolio reports</a>
+    <h1>Crypto Price Trail test results</h1>
+    <p>QA run on <time datetime="2026-12-16">16 December 2026</time> · <a href="https://www.cryptopricetrail.com/">Open Crypto Price Trail</a></p>
+    <nav aria-label="Test results">
+      <a href="#playwright">Playwright</a>
+      <a href="#cypress">Cypress</a>
+      <a href="#selenium">Selenium</a>
+      <a href="#jmeter">JMeter</a>
+      <a href="#backend">Backend coverage</a>
+      <a href="#frontend">Frontend coverage</a>
+    </nav>
+    <section id="playwright">
+      <h2>Playwright</h2>
+      <p>341 of 341 passed · 0 failed · 0 skipped</p>
+      <details>
+        <summary>View 341 test outcomes</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Playwright test outcomes">
+          <table>
+            <thead><tr><th scope="col">Test</th><th scope="col">Runner</th><th scope="col">Outcome</th><th scope="col">Duration</th></tr></thead>
+            <tbody>
+<tr><th scope="row">authenticate as standard user</th><td>setup</td><td>Passed</td><td>402 ms</td></tr>
+<tr><th scope="row">authenticate as admin</th><td>setup</td><td>Passed</td><td>336 ms</td></tr>
+<tr><th scope="row">runs a successful GET and shows a 200 response</th><td>chromium</td><td>Passed</td><td>525 ms</td></tr>
+<tr><th scope="row">shows a simulated 500 server error</th><td>chromium</td><td>Passed</td><td>1,235 ms</td></tr>
+<tr><th scope="row">shows a simulated 404 not found</th><td>chromium</td><td>Passed</td><td>878 ms</td></tr>
+<tr><th scope="row">forbids creating a coin as a standard user</th><td>chromium</td><td>Passed</td><td>1,076 ms</td></tr>
+<tr><th scope="row">eventually resolves a slow request with 200</th><td>chromium</td><td>Passed</td><td>3,836 ms</td></tr>
+<tr><th scope="row">runs a successful GET and shows a 200 response</th><td>firefox</td><td>Passed</td><td>1,666 ms</td></tr>
+<tr><th scope="row">shows a simulated 500 server error</th><td>firefox</td><td>Passed</td><td>870 ms</td></tr>
+<tr><th scope="row">shows a simulated 404 not found</th><td>firefox</td><td>Passed</td><td>820 ms</td></tr>
+<tr><th scope="row">forbids creating a coin as a standard user</th><td>firefox</td><td>Passed</td><td>872 ms</td></tr>
+<tr><th scope="row">eventually resolves a slow request with 200</th><td>firefox</td><td>Passed</td><td>4,298 ms</td></tr>
+<tr><th scope="row">runs a successful GET and shows a 200 response</th><td>webkit</td><td>Passed</td><td>1,009 ms</td></tr>
+<tr><th scope="row">shows a simulated 500 server error</th><td>webkit</td><td>Passed</td><td>986 ms</td></tr>
+<tr><th scope="row">shows a simulated 404 not found</th><td>webkit</td><td>Passed</td><td>986 ms</td></tr>
+<tr><th scope="row">forbids creating a coin as a standard user</th><td>webkit</td><td>Passed</td><td>994 ms</td></tr>
+<tr><th scope="row">eventually resolves a slow request with 200</th><td>webkit</td><td>Passed</td><td>4,329 ms</td></tr>
+<tr><th scope="row">redirects an unauthenticated visitor from a protected page to the login</th><td>chromium</td><td>Passed</td><td>241 ms</td></tr>
+<tr><th scope="row">returns to the originally requested page after signing in</th><td>chromium</td><td>Passed</td><td>304 ms</td></tr>
+<tr><th scope="row">keeps an authenticated user away from the login page</th><td>chromium</td><td>Passed</td><td>344 ms</td></tr>
+<tr><th scope="row">locks the app again after logging out</th><td>chromium</td><td>Passed</td><td>475 ms</td></tr>
+<tr><th scope="row">redirects an unauthenticated visitor from a protected page to the login</th><td>firefox</td><td>Passed</td><td>493 ms</td></tr>
+<tr><th scope="row">returns to the originally requested page after signing in</th><td>firefox</td><td>Passed</td><td>626 ms</td></tr>
+<tr><th scope="row">keeps an authenticated user away from the login page</th><td>firefox</td><td>Passed</td><td>760 ms</td></tr>
+<tr><th scope="row">locks the app again after logging out</th><td>firefox</td><td>Passed</td><td>1,107 ms</td></tr>
+<tr><th scope="row">redirects an unauthenticated visitor from a protected page to the login</th><td>webkit</td><td>Passed</td><td>545 ms</td></tr>
+<tr><th scope="row">returns to the originally requested page after signing in</th><td>webkit</td><td>Passed</td><td>731 ms</td></tr>
+<tr><th scope="row">keeps an authenticated user away from the login page</th><td>webkit</td><td>Passed</td><td>884 ms</td></tr>
+<tr><th scope="row">locks the app again after logging out</th><td>webkit</td><td>Passed</td><td>1,419 ms</td></tr>
+<tr><th scope="row">rejects a valid user with a wrong password</th><td>chromium</td><td>Passed</td><td>478 ms</td></tr>
+<tr><th scope="row">rejects an unknown username</th><td>chromium</td><td>Passed</td><td>307 ms</td></tr>
+<tr><th scope="row">explains that a locked account cannot sign in</th><td>chromium</td><td>Passed</td><td>482 ms</td></tr>
+<tr><th scope="row">rejects a valid user with a wrong password</th><td>firefox</td><td>Passed</td><td>1,724 ms</td></tr>
+<tr><th scope="row">rejects an unknown username</th><td>firefox</td><td>Passed</td><td>670 ms</td></tr>
+<tr><th scope="row">explains that a locked account cannot sign in</th><td>firefox</td><td>Passed</td><td>710 ms</td></tr>
+<tr><th scope="row">rejects a valid user with a wrong password</th><td>webkit</td><td>Passed</td><td>946 ms</td></tr>
+<tr><th scope="row">rejects an unknown username</th><td>webkit</td><td>Passed</td><td>729 ms</td></tr>
+<tr><th scope="row">explains that a locked account cannot sign in</th><td>webkit</td><td>Passed</td><td>914 ms</td></tr>
+<tr><th scope="row">requires both fields when the form is submitted empty</th><td>chromium</td><td>Passed</td><td>288 ms</td></tr>
+<tr><th scope="row">requires only the missing password when the username is filled</th><td>chromium</td><td>Passed</td><td>287 ms</td></tr>
+<tr><th scope="row">requires both fields when the form is submitted empty</th><td>firefox</td><td>Passed</td><td>576 ms</td></tr>
+<tr><th scope="row">requires only the missing password when the username is filled</th><td>firefox</td><td>Passed</td><td>594 ms</td></tr>
+<tr><th scope="row">requires both fields when the form is submitted empty</th><td>webkit</td><td>Passed</td><td>662 ms</td></tr>
+<tr><th scope="row">requires only the missing password when the username is filled</th><td>webkit</td><td>Passed</td><td>698 ms</td></tr>
+<tr><th scope="row">redirects a standard user away from the new coin form</th><td>chromium</td><td>Passed</td><td>323 ms</td></tr>
+<tr><th scope="row">redirects a standard user away from the new coin form</th><td>firefox</td><td>Passed</td><td>754 ms</td></tr>
+<tr><th scope="row">redirects a standard user away from the new coin form</th><td>webkit</td><td>Passed</td><td>830 ms</td></tr>
+<tr><th scope="row">creates a coin and lists it in the markets table</th><td>chromium</td><td>Passed</td><td>534 ms</td></tr>
+<tr><th scope="row">creates a coin and lists it in the markets table</th><td>firefox</td><td>Passed</td><td>996 ms</td></tr>
+<tr><th scope="row">creates a coin and lists it in the markets table</th><td>webkit</td><td>Passed</td><td>1,194 ms</td></tr>
+<tr><th scope="row">loads an existing coin into the edit form</th><td>chromium</td><td>Passed</td><td>434 ms</td></tr>
+<tr><th scope="row">loads an existing coin into the edit form</th><td>firefox</td><td>Passed</td><td>931 ms</td></tr>
+<tr><th scope="row">loads an existing coin into the edit form</th><td>webkit</td><td>Passed</td><td>912 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>chromium</td><td>Passed</td><td>362 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>firefox</td><td>Passed</td><td>929 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>webkit</td><td>Passed</td><td>970 ms</td></tr>
+<tr><th scope="row">shows seeded metrics for the compared coins in the overview table</th><td>chromium</td><td>Passed</td><td>423 ms</td></tr>
+<tr><th scope="row">explains the price metric through its tooltip</th><td>chromium</td><td>Passed</td><td>401 ms</td></tr>
+<tr><th scope="row">renders one price chart per compared coin on the chart tab</th><td>chromium</td><td>Passed</td><td>460 ms</td></tr>
+<tr><th scope="row">lists deterministic headlines on the news tab</th><td>chromium</td><td>Passed</td><td>435 ms</td></tr>
+<tr><th scope="row">expands and collapses an FAQ answer</th><td>chromium</td><td>Passed</td><td>448 ms</td></tr>
+<tr><th scope="row">shows seeded metrics for the compared coins in the overview table</th><td>firefox</td><td>Passed</td><td>944 ms</td></tr>
+<tr><th scope="row">explains the price metric through its tooltip</th><td>firefox</td><td>Passed</td><td>2,019 ms</td></tr>
+<tr><th scope="row">renders one price chart per compared coin on the chart tab</th><td>firefox</td><td>Passed</td><td>995 ms</td></tr>
+<tr><th scope="row">lists deterministic headlines on the news tab</th><td>firefox</td><td>Passed</td><td>991 ms</td></tr>
+<tr><th scope="row">expands and collapses an FAQ answer</th><td>firefox</td><td>Passed</td><td>1,025 ms</td></tr>
+<tr><th scope="row">shows seeded metrics for the compared coins in the overview table</th><td>webkit</td><td>Passed</td><td>1,370 ms</td></tr>
+<tr><th scope="row">explains the price metric through its tooltip</th><td>webkit</td><td>Passed</td><td>1,339 ms</td></tr>
+<tr><th scope="row">renders one price chart per compared coin on the chart tab</th><td>webkit</td><td>Passed</td><td>1,444 ms</td></tr>
+<tr><th scope="row">lists deterministic headlines on the news tab</th><td>webkit</td><td>Passed</td><td>1,496 ms</td></tr>
+<tr><th scope="row">expands and collapses an FAQ answer</th><td>webkit</td><td>Passed</td><td>1,623 ms</td></tr>
+<tr><th scope="row">lists the seeded watchlist coins in order</th><td>chromium</td><td>Passed</td><td>387 ms</td></tr>
+<tr><th scope="row">reorders the watchlist by dragging a coin onto another</th><td>chromium</td><td>Passed</td><td>352 ms</td></tr>
+<tr><th scope="row">removes a coin from the watchlist and the comparison via the context menu</th><td>chromium</td><td>Passed</td><td>882 ms</td></tr>
+<tr><th scope="row">lists the seeded watchlist coins in order</th><td>firefox</td><td>Passed</td><td>789 ms</td></tr>
+<tr><th scope="row">reorders the watchlist by dragging a coin onto another</th><td>firefox</td><td>Passed</td><td>807 ms</td></tr>
+<tr><th scope="row">removes a coin from the watchlist and the comparison via the context menu</th><td>firefox</td><td>Passed</td><td>1,105 ms</td></tr>
+<tr><th scope="row">lists the seeded watchlist coins in order</th><td>webkit</td><td>Passed</td><td>897 ms</td></tr>
+<tr><th scope="row">reorders the watchlist by dragging a coin onto another</th><td>webkit</td><td>Passed</td><td>934 ms</td></tr>
+<tr><th scope="row">removes a coin from the watchlist and the comparison via the context menu</th><td>webkit</td><td>Passed</td><td>1,420 ms</td></tr>
+<tr><th scope="row">starts with an empty compare zone</th><td>chromium</td><td>Passed</td><td>339 ms</td></tr>
+<tr><th scope="row">adds a coin by double-clicking it in the watchlist</th><td>chromium</td><td>Passed</td><td>374 ms</td></tr>
+<tr><th scope="row">adds a coin by dragging it into the compare zone</th><td>chromium</td><td>Passed</td><td>343 ms</td></tr>
+<tr><th scope="row">adds a coin through the right-click context menu</th><td>chromium</td><td>Passed</td><td>398 ms</td></tr>
+<tr><th scope="row">ignores adding the same coin twice</th><td>chromium</td><td>Passed</td><td>409 ms</td></tr>
+<tr><th scope="row">blocks a fourth coin with the limit modal</th><td>chromium</td><td>Passed</td><td>514 ms</td></tr>
+<tr><th scope="row">removes a coin from the compare zone via its chip</th><td>chromium</td><td>Passed</td><td>449 ms</td></tr>
+<tr><th scope="row">keeps the comparison when clearing is cancelled</th><td>chromium</td><td>Passed</td><td>473 ms</td></tr>
+<tr><th scope="row">empties the compare zone when clearing is confirmed</th><td>chromium</td><td>Passed</td><td>472 ms</td></tr>
+<tr><th scope="row">starts with an empty compare zone</th><td>firefox</td><td>Passed</td><td>849 ms</td></tr>
+<tr><th scope="row">adds a coin by double-clicking it in the watchlist</th><td>firefox</td><td>Passed</td><td>813 ms</td></tr>
+<tr><th scope="row">adds a coin by dragging it into the compare zone</th><td>firefox</td><td>Passed</td><td>781 ms</td></tr>
+<tr><th scope="row">adds a coin through the right-click context menu</th><td>firefox</td><td>Passed</td><td>2,366 ms</td></tr>
+<tr><th scope="row">ignores adding the same coin twice</th><td>firefox</td><td>Passed</td><td>946 ms</td></tr>
+<tr><th scope="row">blocks a fourth coin with the limit modal</th><td>firefox</td><td>Passed</td><td>1,093 ms</td></tr>
+<tr><th scope="row">removes a coin from the compare zone via its chip</th><td>firefox</td><td>Passed</td><td>939 ms</td></tr>
+<tr><th scope="row">keeps the comparison when clearing is cancelled</th><td>firefox</td><td>Passed</td><td>1,005 ms</td></tr>
+<tr><th scope="row">empties the compare zone when clearing is confirmed</th><td>firefox</td><td>Passed</td><td>1,155 ms</td></tr>
+<tr><th scope="row">starts with an empty compare zone</th><td>webkit</td><td>Passed</td><td>882 ms</td></tr>
+<tr><th scope="row">adds a coin by double-clicking it in the watchlist</th><td>webkit</td><td>Passed</td><td>1,222 ms</td></tr>
+<tr><th scope="row">adds a coin by dragging it into the compare zone</th><td>webkit</td><td>Passed</td><td>1,037 ms</td></tr>
+<tr><th scope="row">adds a coin through the right-click context menu</th><td>webkit</td><td>Passed</td><td>1,208 ms</td></tr>
+<tr><th scope="row">ignores adding the same coin twice</th><td>webkit</td><td>Passed</td><td>1,360 ms</td></tr>
+<tr><th scope="row">blocks a fourth coin with the limit modal</th><td>webkit</td><td>Passed</td><td>1,651 ms</td></tr>
+<tr><th scope="row">removes a coin from the compare zone via its chip</th><td>webkit</td><td>Passed</td><td>1,443 ms</td></tr>
+<tr><th scope="row">keeps the comparison when clearing is cancelled</th><td>webkit</td><td>Passed</td><td>1,584 ms</td></tr>
+<tr><th scope="row">empties the compare zone when clearing is confirmed</th><td>webkit</td><td>Passed</td><td>1,579 ms</td></tr>
+<tr><th scope="row">shows the seeded transaction and watchlist counts</th><td>chromium</td><td>Passed</td><td>336 ms</td></tr>
+<tr><th scope="row">renders the price chart and top movers from seeded data</th><td>chromium</td><td>Passed</td><td>347 ms</td></tr>
+<tr><th scope="row">shows the seeded transaction and watchlist counts</th><td>firefox</td><td>Passed</td><td>798 ms</td></tr>
+<tr><th scope="row">renders the price chart and top movers from seeded data</th><td>firefox</td><td>Passed</td><td>781 ms</td></tr>
+<tr><th scope="row">shows the seeded transaction and watchlist counts</th><td>webkit</td><td>Passed</td><td>942 ms</td></tr>
+<tr><th scope="row">renders the price chart and top movers from seeded data</th><td>webkit</td><td>Passed</td><td>928 ms</td></tr>
+<tr><th scope="row">advances the live price ticker for the top coin</th><td>chromium</td><td>Passed</td><td>3,205 ms</td></tr>
+<tr><th scope="row">enables the delayed button after the countdown and confirms the click</th><td>chromium</td><td>Passed</td><td>5,652 ms</td></tr>
+<tr><th scope="row">renders the embedded chart inside the iframe</th><td>chromium</td><td>Passed</td><td>377 ms</td></tr>
+<tr><th scope="row">exposes the Fear and Greed value inside the shadow DOM</th><td>chromium</td><td>Passed</td><td>339 ms</td></tr>
+<tr><th scope="row">starts the lazy list with the first batch only</th><td>chromium</td><td>Passed</td><td>333 ms</td></tr>
+<tr><th scope="row">loads more coins when scrolling to the bottom</th><td>chromium</td><td>Passed</td><td>1,148 ms</td></tr>
+<tr><th scope="row">eventually lazy-loads every seeded coin</th><td>chromium</td><td>Passed</td><td>2,787 ms</td></tr>
+<tr><th scope="row">points the external link to a new browser tab</th><td>chromium</td><td>Passed</td><td>347 ms</td></tr>
+<tr><th scope="row">advances the live price ticker for the top coin</th><td>firefox</td><td>Passed</td><td>3,796 ms</td></tr>
+<tr><th scope="row">enables the delayed button after the countdown and confirms the click</th><td>firefox</td><td>Passed</td><td>6,221 ms</td></tr>
+<tr><th scope="row">renders the embedded chart inside the iframe</th><td>firefox</td><td>Passed</td><td>1,487 ms</td></tr>
+<tr><th scope="row">exposes the Fear and Greed value inside the shadow DOM</th><td>firefox</td><td>Passed</td><td>832 ms</td></tr>
+<tr><th scope="row">starts the lazy list with the first batch only</th><td>firefox</td><td>Passed</td><td>760 ms</td></tr>
+<tr><th scope="row">loads more coins when scrolling to the bottom</th><td>firefox</td><td>Passed</td><td>1,599 ms</td></tr>
+<tr><th scope="row">eventually lazy-loads every seeded coin</th><td>firefox</td><td>Passed</td><td>3,640 ms</td></tr>
+<tr><th scope="row">points the external link to a new browser tab</th><td>firefox</td><td>Passed</td><td>763 ms</td></tr>
+<tr><th scope="row">advances the live price ticker for the top coin</th><td>webkit</td><td>Passed</td><td>2,767 ms</td></tr>
+<tr><th scope="row">enables the delayed button after the countdown and confirms the click</th><td>webkit</td><td>Passed</td><td>5,737 ms</td></tr>
+<tr><th scope="row">renders the embedded chart inside the iframe</th><td>webkit</td><td>Passed</td><td>869 ms</td></tr>
+<tr><th scope="row">exposes the Fear and Greed value inside the shadow DOM</th><td>webkit</td><td>Passed</td><td>837 ms</td></tr>
+<tr><th scope="row">starts the lazy list with the first batch only</th><td>webkit</td><td>Passed</td><td>924 ms</td></tr>
+<tr><th scope="row">loads more coins when scrolling to the bottom</th><td>webkit</td><td>Passed</td><td>1,814 ms</td></tr>
+<tr><th scope="row">eventually lazy-loads every seeded coin</th><td>webkit</td><td>Passed</td><td>3,462 ms</td></tr>
+<tr><th scope="row">points the external link to a new browser tab</th><td>webkit</td><td>Passed</td><td>855 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as CSV</th><td>chromium</td><td>Passed</td><td>357 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as JSON</th><td>chromium</td><td>Passed</td><td>376 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as CSV</th><td>firefox</td><td>Passed</td><td>1,178 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as JSON</th><td>firefox</td><td>Passed</td><td>885 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as CSV</th><td>webkit</td><td>Passed</td><td>899 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as JSON</th><td>webkit</td><td>Passed</td><td>895 ms</td></tr>
+<tr><th scope="row">uploads a valid logo as an admin</th><td>chromium</td><td>Passed</td><td>415 ms</td></tr>
+<tr><th scope="row">rejects a non-image file</th><td>chromium</td><td>Passed</td><td>313 ms</td></tr>
+<tr><th scope="row">hides the upload for a standard user</th><td>chromium</td><td>Passed</td><td>297 ms</td></tr>
+<tr><th scope="row">uploads a valid logo as an admin</th><td>firefox</td><td>Passed</td><td>857 ms</td></tr>
+<tr><th scope="row">rejects a non-image file</th><td>firefox</td><td>Passed</td><td>749 ms</td></tr>
+<tr><th scope="row">hides the upload for a standard user</th><td>firefox</td><td>Passed</td><td>2,276 ms</td></tr>
+<tr><th scope="row">uploads a valid logo as an admin</th><td>webkit</td><td>Passed</td><td>1,221 ms</td></tr>
+<tr><th scope="row">rejects a non-image file</th><td>webkit</td><td>Passed</td><td>805 ms</td></tr>
+<tr><th scope="row">hides the upload for a standard user</th><td>webkit</td><td>Passed</td><td>820 ms</td></tr>
+<tr><th scope="row">Hero marker follows the ridge above the stationary CPT monogram</th><td>chromium</td><td>Passed</td><td>570 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /asset/BTC</th><td>chromium</td><td>Passed</td><td>986 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /news</th><td>chromium</td><td>Passed</td><td>981 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /guide</th><td>chromium</td><td>Passed</td><td>931 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /</th><td>chromium</td><td>Passed</td><td>1,514 ms</td></tr>
+<tr><th scope="row">Market metrics, categories, watchlist briefing and motion preference</th><td>chromium</td><td>Passed</td><td>676 ms</td></tr>
+<tr><th scope="row">Holding costs include fees, persist and exclude unpriced positions</th><td>chromium</td><td>Passed</td><td>678 ms</td></tr>
+<tr><th scope="row">Previous visit compares timestamps and malformed browser state recovers</th><td>chromium</td><td>Passed</td><td>436 ms</td></tr>
+<tr><th scope="row">Chart opt-in, comparison configuration, range selection and provider failure</th><td>chromium</td><td>Passed</td><td>658 ms</td></tr>
+<tr><th scope="row">Asset research, glossary, FAQ and publisher filters</th><td>chromium</td><td>Passed</td><td>808 ms</td></tr>
+<tr><th scope="row">New sections fit a narrow screen and respect reduced motion</th><td>chromium</td><td>Passed</td><td>403 ms</td></tr>
+<tr><th scope="row">Hero marker follows the ridge above the stationary CPT monogram</th><td>firefox</td><td>Passed</td><td>948 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /asset/BTC</th><td>firefox</td><td>Passed</td><td>1,376 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /news</th><td>firefox</td><td>Passed</td><td>1,395 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /guide</th><td>firefox</td><td>Passed</td><td>1,358 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /</th><td>firefox</td><td>Passed</td><td>1,755 ms</td></tr>
+<tr><th scope="row">Market metrics, categories, watchlist briefing and motion preference</th><td>firefox</td><td>Passed</td><td>1,387 ms</td></tr>
+<tr><th scope="row">Holding costs include fees, persist and exclude unpriced positions</th><td>firefox</td><td>Passed</td><td>1,464 ms</td></tr>
+<tr><th scope="row">Previous visit compares timestamps and malformed browser state recovers</th><td>firefox</td><td>Passed</td><td>805 ms</td></tr>
+<tr><th scope="row">Chart opt-in, comparison configuration, range selection and provider failure</th><td>firefox</td><td>Passed</td><td>1,122 ms</td></tr>
+<tr><th scope="row">Asset research, glossary, FAQ and publisher filters</th><td>firefox</td><td>Passed</td><td>2,545 ms</td></tr>
+<tr><th scope="row">New sections fit a narrow screen and respect reduced motion</th><td>firefox</td><td>Passed</td><td>802 ms</td></tr>
+<tr><th scope="row">Hero marker follows the ridge above the stationary CPT monogram</th><td>webkit</td><td>Passed</td><td>1,749 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /asset/BTC</th><td>webkit</td><td>Passed</td><td>1,685 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /news</th><td>webkit</td><td>Passed</td><td>1,523 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /guide</th><td>webkit</td><td>Passed</td><td>1,555 ms</td></tr>
+<tr><th scope="row">Expanded public content is accessible at /</th><td>webkit</td><td>Passed</td><td>2,120 ms</td></tr>
+<tr><th scope="row">Market metrics, categories, watchlist briefing and motion preference</th><td>webkit</td><td>Passed</td><td>1,905 ms</td></tr>
+<tr><th scope="row">Holding costs include fees, persist and exclude unpriced positions</th><td>webkit</td><td>Passed</td><td>2,011 ms</td></tr>
+<tr><th scope="row">Previous visit compares timestamps and malformed browser state recovers</th><td>webkit</td><td>Passed</td><td>1,319 ms</td></tr>
+<tr><th scope="row">Chart opt-in, comparison configuration, range selection and provider failure</th><td>webkit</td><td>Passed</td><td>2,062 ms</td></tr>
+<tr><th scope="row">Asset research, glossary, FAQ and publisher filters</th><td>webkit</td><td>Passed</td><td>1,703 ms</td></tr>
+<tr><th scope="row">New sections fit a narrow screen and respect reduced motion</th><td>webkit</td><td>Passed</td><td>1,104 ms</td></tr>
+<tr><th scope="row">hides admin controls for a standard user</th><td>chromium</td><td>Passed</td><td>323 ms</td></tr>
+<tr><th scope="row">shows admin controls for an admin user</th><td>chromium</td><td>Passed</td><td>338 ms</td></tr>
+<tr><th scope="row">opens and cancels the delete confirmation without removing the coin</th><td>chromium</td><td>Passed</td><td>399 ms</td></tr>
+<tr><th scope="row">hides admin controls for a standard user</th><td>firefox</td><td>Passed</td><td>810 ms</td></tr>
+<tr><th scope="row">shows admin controls for an admin user</th><td>firefox</td><td>Passed</td><td>790 ms</td></tr>
+<tr><th scope="row">opens and cancels the delete confirmation without removing the coin</th><td>firefox</td><td>Passed</td><td>899 ms</td></tr>
+<tr><th scope="row">hides admin controls for a standard user</th><td>webkit</td><td>Passed</td><td>893 ms</td></tr>
+<tr><th scope="row">shows admin controls for an admin user</th><td>webkit</td><td>Passed</td><td>973 ms</td></tr>
+<tr><th scope="row">opens and cancels the delete confirmation without removing the coin</th><td>webkit</td><td>Passed</td><td>1,347 ms</td></tr>
+<tr><th scope="row">deletes an API-seeded coin through the markets table</th><td>chromium</td><td>Passed</td><td>790 ms</td></tr>
+<tr><th scope="row">deletes an API-seeded coin through the markets table</th><td>firefox</td><td>Passed</td><td>1,072 ms</td></tr>
+<tr><th scope="row">deletes an API-seeded coin through the markets table</th><td>webkit</td><td>Passed</td><td>1,627 ms</td></tr>
+<tr><th scope="row">shows only delisted coins when filtered by delisted status</th><td>chromium</td><td>Passed</td><td>356 ms</td></tr>
+<tr><th scope="row">shows only active coins when filtered by active status</th><td>chromium</td><td>Passed</td><td>374 ms</td></tr>
+<tr><th scope="row">shows only delisted coins when filtered by delisted status</th><td>firefox</td><td>Passed</td><td>873 ms</td></tr>
+<tr><th scope="row">shows only active coins when filtered by active status</th><td>firefox</td><td>Passed</td><td>910 ms</td></tr>
+<tr><th scope="row">shows only delisted coins when filtered by delisted status</th><td>webkit</td><td>Passed</td><td>965 ms</td></tr>
+<tr><th scope="row">shows only active coins when filtered by active status</th><td>webkit</td><td>Passed</td><td>987 ms</td></tr>
+<tr><th scope="row">moves to the next page of coins</th><td>chromium</td><td>Passed</td><td>395 ms</td></tr>
+<tr><th scope="row">moves to the next page of coins</th><td>firefox</td><td>Passed</td><td>878 ms</td></tr>
+<tr><th scope="row">moves to the next page of coins</th><td>webkit</td><td>Passed</td><td>1,223 ms</td></tr>
+<tr><th scope="row">filters the table to a coin matched by symbol</th><td>chromium</td><td>Passed</td><td>1,134 ms</td></tr>
+<tr><th scope="row">shows the empty state when no coin matches</th><td>chromium</td><td>Passed</td><td>1,171 ms</td></tr>
+<tr><th scope="row">filters the table to a coin matched by symbol</th><td>firefox</td><td>Passed</td><td>1,098 ms</td></tr>
+<tr><th scope="row">shows the empty state when no coin matches</th><td>firefox</td><td>Passed</td><td>2,519 ms</td></tr>
+<tr><th scope="row">filters the table to a coin matched by symbol</th><td>webkit</td><td>Passed</td><td>1,226 ms</td></tr>
+<tr><th scope="row">shows the empty state when no coin matches</th><td>webkit</td><td>Passed</td><td>1,357 ms</td></tr>
+<tr><th scope="row">lists coins by rank ascending by default with BTC first</th><td>chromium</td><td>Passed</td><td>342 ms</td></tr>
+<tr><th scope="row">toggles the sort direction when the same column is clicked twice</th><td>chromium</td><td>Passed</td><td>444 ms</td></tr>
+<tr><th scope="row">lists coins by rank ascending by default with BTC first</th><td>firefox</td><td>Passed</td><td>823 ms</td></tr>
+<tr><th scope="row">toggles the sort direction when the same column is clicked twice</th><td>firefox</td><td>Passed</td><td>979 ms</td></tr>
+<tr><th scope="row">lists coins by rank ascending by default with BTC first</th><td>webkit</td><td>Passed</td><td>875 ms</td></tr>
+<tr><th scope="row">toggles the sort direction when the same column is clicked twice</th><td>webkit</td><td>Passed</td><td>1,592 ms</td></tr>
+<tr><th scope="row">shows a seeded coin as starred</th><td>chromium</td><td>Passed</td><td>340 ms</td></tr>
+<tr><th scope="row">removes and re-adds a coin to the watchlist</th><td>chromium</td><td>Passed</td><td>460 ms</td></tr>
+<tr><th scope="row">shows a seeded coin as starred</th><td>firefox</td><td>Passed</td><td>779 ms</td></tr>
+<tr><th scope="row">removes and re-adds a coin to the watchlist</th><td>firefox</td><td>Passed</td><td>968 ms</td></tr>
+<tr><th scope="row">shows a seeded coin as starred</th><td>webkit</td><td>Passed</td><td>1,039 ms</td></tr>
+<tr><th scope="row">removes and re-adds a coin to the watchlist</th><td>webkit</td><td>Passed</td><td>1,465 ms</td></tr>
+<tr><th scope="row">Mobile navigation, price table and privacy dialog are accessible and fit the screen</th><td>chromium</td><td>Passed</td><td>2,355 ms</td></tr>
+<tr><th scope="row">Mobile navigation, price table and privacy dialog are accessible and fit the screen</th><td>firefox</td><td>Passed</td><td>2,876 ms</td></tr>
+<tr><th scope="row">Mobile navigation, price table and privacy dialog are accessible and fit the screen</th><td>webkit</td><td>Passed</td><td>3,746 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 360</th><td>chromium</td><td>Passed</td><td>1,176 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 390</th><td>chromium</td><td>Passed</td><td>821 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 1280</th><td>chromium</td><td>Passed</td><td>775 ms</td></tr>
+<tr><th scope="row">Provider timestamp marks stale snapshots</th><td>chromium</td><td>Passed</td><td>378 ms</td></tr>
+<tr><th scope="row">Market brief, asset deep link, guide and promotion</th><td>chromium</td><td>Passed</td><td>806 ms</td></tr>
+<tr><th scope="row">Ranks movers and converts using the displayed snapshot</th><td>chromium</td><td>Passed</td><td>398 ms</td></tr>
+<tr><th scope="row">News is reachable from the mobile header and links to dated publisher articles</th><td>chromium</td><td>Passed</td><td>420 ms</td></tr>
+<tr><th scope="row">Information topics open at the footer, switch in place and return keyboard focus</th><td>chromium</td><td>Passed</td><td>577 ms</td></tr>
+<tr><th scope="row">Information deep link: privacy</th><td>chromium</td><td>Passed</td><td>425 ms</td></tr>
+<tr><th scope="row">Information deep link: disclaimer</th><td>chromium</td><td>Passed</td><td>412 ms</td></tr>
+<tr><th scope="row">Information deep link: contact</th><td>chromium</td><td>Passed</td><td>434 ms</td></tr>
+<tr><th scope="row">Invalid asset, empty search and removal of the last watchlist entry</th><td>chromium</td><td>Passed</td><td>781 ms</td></tr>
+<tr><th scope="row">Saved holding is revalued after reload and zero replaces the previous quantity</th><td>chromium</td><td>Passed</td><td>740 ms</td></tr>
+<tr><th scope="row">Converter rejects negative input and calculates USD and same-asset conversions</th><td>chromium</td><td>Passed</td><td>354 ms</td></tr>
+<tr><th scope="row">Flat and missing changes are excluded from both mover lists</th><td>chromium</td><td>Passed</td><td>423 ms</td></tr>
+<tr><th scope="row">Live quotes retain their timestamp through an outage and recover on the next refresh</th><td>chromium</td><td>Passed</td><td>458 ms</td></tr>
+<tr><th scope="row">Position editor stays compact and restores the quantity for each selected asset</th><td>chromium</td><td>Passed</td><td>556 ms</td></tr>
+<tr><th scope="row">Guest can return to public markets from login and from an unknown address</th><td>chromium</td><td>Passed</td><td>552 ms</td></tr>
+<tr><th scope="row">First visit during an outage, automatic retry, and offline reload</th><td>chromium</td><td>Passed</td><td>652 ms</td></tr>
+<tr><th scope="row">Guest filters news by publisher and searches its headlines</th><td>chromium</td><td>Passed</td><td>305 ms</td></tr>
+<tr><th scope="row">Guest finds a glossary entry and expands the holdings FAQ</th><td>chromium</td><td>Passed</td><td>339 ms</td></tr>
+<tr><th scope="row">Guest combines category, sort and asset search</th><td>chromium</td><td>Passed</td><td>440 ms</td></tr>
+<tr><th scope="row">Older HTTP 200 cannot replace newer quotes, visit baseline or observations</th><td>chromium</td><td>Passed</td><td>478 ms</td></tr>
+<tr><th scope="row">Published first visit is comparable and a category-filtered watchlist can recover</th><td>chromium</td><td>Passed</td><td>814 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 360</th><td>firefox</td><td>Passed</td><td>1,615 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 390</th><td>firefox</td><td>Passed</td><td>1,689 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 1280</th><td>firefox</td><td>Passed</td><td>1,618 ms</td></tr>
+<tr><th scope="row">Provider timestamp marks stale snapshots</th><td>firefox</td><td>Passed</td><td>691 ms</td></tr>
+<tr><th scope="row">Market brief, asset deep link, guide and promotion</th><td>firefox</td><td>Passed</td><td>2,659 ms</td></tr>
+<tr><th scope="row">Ranks movers and converts using the displayed snapshot</th><td>firefox</td><td>Passed</td><td>798 ms</td></tr>
+<tr><th scope="row">News is reachable from the mobile header and links to dated publisher articles</th><td>firefox</td><td>Passed</td><td>848 ms</td></tr>
+<tr><th scope="row">Information topics open at the footer, switch in place and return keyboard focus</th><td>firefox</td><td>Passed</td><td>964 ms</td></tr>
+<tr><th scope="row">Information deep link: privacy</th><td>firefox</td><td>Passed</td><td>1,037 ms</td></tr>
+<tr><th scope="row">Information deep link: disclaimer</th><td>firefox</td><td>Passed</td><td>1,026 ms</td></tr>
+<tr><th scope="row">Information deep link: contact</th><td>firefox</td><td>Passed</td><td>1,003 ms</td></tr>
+<tr><th scope="row">Invalid asset, empty search and removal of the last watchlist entry</th><td>firefox</td><td>Passed</td><td>1,430 ms</td></tr>
+<tr><th scope="row">Saved holding is revalued after reload and zero replaces the previous quantity</th><td>firefox</td><td>Passed</td><td>1,519 ms</td></tr>
+<tr><th scope="row">Converter rejects negative input and calculates USD and same-asset conversions</th><td>firefox</td><td>Passed</td><td>650 ms</td></tr>
+<tr><th scope="row">Flat and missing changes are excluded from both mover lists</th><td>firefox</td><td>Passed</td><td>1,789 ms</td></tr>
+<tr><th scope="row">Live quotes retain their timestamp through an outage and recover on the next refresh</th><td>firefox</td><td>Passed</td><td>792 ms</td></tr>
+<tr><th scope="row">Position editor stays compact and restores the quantity for each selected asset</th><td>firefox</td><td>Passed</td><td>1,010 ms</td></tr>
+<tr><th scope="row">Guest can return to public markets from login and from an unknown address</th><td>firefox</td><td>Passed</td><td>1,135 ms</td></tr>
+<tr><th scope="row">First visit during an outage, automatic retry, and offline reload</th><td>firefox</td><td>Passed</td><td>1,306 ms</td></tr>
+<tr><th scope="row">Guest filters news by publisher and searches its headlines</th><td>firefox</td><td>Passed</td><td>611 ms</td></tr>
+<tr><th scope="row">Guest finds a glossary entry and expands the holdings FAQ</th><td>firefox</td><td>Passed</td><td>663 ms</td></tr>
+<tr><th scope="row">Guest combines category, sort and asset search</th><td>firefox</td><td>Passed</td><td>802 ms</td></tr>
+<tr><th scope="row">Older HTTP 200 cannot replace newer quotes, visit baseline or observations</th><td>firefox</td><td>Passed</td><td>727 ms</td></tr>
+<tr><th scope="row">Published first visit is comparable and a category-filtered watchlist can recover</th><td>firefox</td><td>Passed</td><td>1,552 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 360</th><td>webkit</td><td>Passed</td><td>1,732 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 390</th><td>webkit</td><td>Passed</td><td>2,147 ms</td></tr>
+<tr><th scope="row">Guest market navigation at 1280</th><td>webkit</td><td>Passed</td><td>2,323 ms</td></tr>
+<tr><th scope="row">Provider timestamp marks stale snapshots</th><td>webkit</td><td>Passed</td><td>1,159 ms</td></tr>
+<tr><th scope="row">Market brief, asset deep link, guide and promotion</th><td>webkit</td><td>Passed</td><td>2,070 ms</td></tr>
+<tr><th scope="row">Ranks movers and converts using the displayed snapshot</th><td>webkit</td><td>Passed</td><td>991 ms</td></tr>
+<tr><th scope="row">News is reachable from the mobile header and links to dated publisher articles</th><td>webkit</td><td>Passed</td><td>1,207 ms</td></tr>
+<tr><th scope="row">Information topics open at the footer, switch in place and return keyboard focus</th><td>webkit</td><td>Passed</td><td>1,930 ms</td></tr>
+<tr><th scope="row">Information deep link: privacy</th><td>webkit</td><td>Passed</td><td>951 ms</td></tr>
+<tr><th scope="row">Information deep link: disclaimer</th><td>webkit</td><td>Passed</td><td>954 ms</td></tr>
+<tr><th scope="row">Information deep link: contact</th><td>webkit</td><td>Passed</td><td>929 ms</td></tr>
+<tr><th scope="row">Invalid asset, empty search and removal of the last watchlist entry</th><td>webkit</td><td>Passed</td><td>2,099 ms</td></tr>
+<tr><th scope="row">Saved holding is revalued after reload and zero replaces the previous quantity</th><td>webkit</td><td>Passed</td><td>2,163 ms</td></tr>
+<tr><th scope="row">Converter rejects negative input and calculates USD and same-asset conversions</th><td>webkit</td><td>Passed</td><td>840 ms</td></tr>
+<tr><th scope="row">Flat and missing changes are excluded from both mover lists</th><td>webkit</td><td>Passed</td><td>1,044 ms</td></tr>
+<tr><th scope="row">Live quotes retain their timestamp through an outage and recover on the next refresh</th><td>webkit</td><td>Passed</td><td>1,232 ms</td></tr>
+<tr><th scope="row">Position editor stays compact and restores the quantity for each selected asset</th><td>webkit</td><td>Passed</td><td>2,268 ms</td></tr>
+<tr><th scope="row">Guest can return to public markets from login and from an unknown address</th><td>webkit</td><td>Passed</td><td>1,591 ms</td></tr>
+<tr><th scope="row">First visit during an outage, automatic retry, and offline reload</th><td>webkit</td><td>Passed</td><td>1,709 ms</td></tr>
+<tr><th scope="row">Guest filters news by publisher and searches its headlines</th><td>webkit</td><td>Passed</td><td>774 ms</td></tr>
+<tr><th scope="row">Guest finds a glossary entry and expands the holdings FAQ</th><td>webkit</td><td>Passed</td><td>993 ms</td></tr>
+<tr><th scope="row">Guest combines category, sort and asset search</th><td>webkit</td><td>Passed</td><td>1,252 ms</td></tr>
+<tr><th scope="row">Older HTTP 200 cannot replace newer quotes, visit baseline or observations</th><td>webkit</td><td>Passed</td><td>1,451 ms</td></tr>
+<tr><th scope="row">Published first visit is comparable and a category-filtered watchlist can recover</th><td>webkit</td><td>Passed</td><td>2,218 ms</td></tr>
+<tr><th scope="row">renders an interactive login form</th><td>chromium</td><td>Passed</td><td>244 ms</td></tr>
+<tr><th scope="row">signs in with valid credentials and lands on the dashboard</th><td>chromium</td><td>Passed</td><td>462 ms</td></tr>
+<tr><th scope="row">renders an interactive login form</th><td>firefox</td><td>Passed</td><td>1,524 ms</td></tr>
+<tr><th scope="row">signs in with valid credentials and lands on the dashboard</th><td>firefox</td><td>Passed</td><td>894 ms</td></tr>
+<tr><th scope="row">renders an interactive login form</th><td>webkit</td><td>Passed</td><td>870 ms</td></tr>
+<tr><th scope="row">signs in with valid credentials and lands on the dashboard</th><td>webkit</td><td>Passed</td><td>1,070 ms</td></tr>
+<tr><th scope="row">renders the portfolio dashboard shell</th><td>chromium</td><td>Passed</td><td>330 ms</td></tr>
+<tr><th scope="row">renders the portfolio dashboard shell</th><td>firefox</td><td>Passed</td><td>800 ms</td></tr>
+<tr><th scope="row">renders the portfolio dashboard shell</th><td>webkit</td><td>Passed</td><td>1,012 ms</td></tr>
+<tr><th scope="row">renders the markets table, search and filters</th><td>chromium</td><td>Passed</td><td>338 ms</td></tr>
+<tr><th scope="row">renders the markets table, search and filters</th><td>firefox</td><td>Passed</td><td>782 ms</td></tr>
+<tr><th scope="row">renders the markets table, search and filters</th><td>webkit</td><td>Passed</td><td>986 ms</td></tr>
+<tr><th scope="row">renders the trade form</th><td>chromium</td><td>Passed</td><td>325 ms</td></tr>
+<tr><th scope="row">renders the trade form</th><td>firefox</td><td>Passed</td><td>815 ms</td></tr>
+<tr><th scope="row">renders the trade form</th><td>webkit</td><td>Passed</td><td>1,134 ms</td></tr>
+<tr><th scope="row">renders the request groups and empty response state</th><td>chromium</td><td>Passed</td><td>321 ms</td></tr>
+<tr><th scope="row">renders the request groups and empty response state</th><td>firefox</td><td>Passed</td><td>794 ms</td></tr>
+<tr><th scope="row">renders the request groups and empty response state</th><td>webkit</td><td>Passed</td><td>844 ms</td></tr>
+<tr><th scope="row">renders the upload and download cards</th><td>chromium</td><td>Passed</td><td>333 ms</td></tr>
+<tr><th scope="row">renders the upload and download cards</th><td>firefox</td><td>Passed</td><td>788 ms</td></tr>
+<tr><th scope="row">renders the upload and download cards</th><td>webkit</td><td>Passed</td><td>848 ms</td></tr>
+<tr><th scope="row">renders the compare builder shell</th><td>chromium</td><td>Passed</td><td>312 ms</td></tr>
+<tr><th scope="row">renders the compare builder shell</th><td>firefox</td><td>Passed</td><td>850 ms</td></tr>
+<tr><th scope="row">renders the compare builder shell</th><td>webkit</td><td>Passed</td><td>959 ms</td></tr>
+<tr><th scope="row">renders the dynamic elements shell</th><td>chromium</td><td>Passed</td><td>328 ms</td></tr>
+<tr><th scope="row">renders the dynamic elements shell</th><td>firefox</td><td>Passed</td><td>779 ms</td></tr>
+<tr><th scope="row">renders the dynamic elements shell</th><td>webkit</td><td>Passed</td><td>921 ms</td></tr>
+<tr><th scope="row">renders the new coin form shell</th><td>chromium</td><td>Passed</td><td>325 ms</td></tr>
+<tr><th scope="row">renders the new coin form shell</th><td>firefox</td><td>Passed</td><td>775 ms</td></tr>
+<tr><th scope="row">renders the new coin form shell</th><td>webkit</td><td>Passed</td><td>819 ms</td></tr>
+<tr><th scope="row">Demo navigation and forms fit a narrow phone</th><td>chromium</td><td>Passed</td><td>921 ms</td></tr>
+<tr><th scope="row">Demo navigation and forms fit a narrow phone</th><td>firefox</td><td>Passed</td><td>3,822 ms</td></tr>
+<tr><th scope="row">Demo navigation and forms fit a narrow phone</th><td>webkit</td><td>Passed</td><td>2,213 ms</td></tr>
+<tr><th scope="row">records a buy trade and shows a success message</th><td>chromium</td><td>Passed</td><td>473 ms</td></tr>
+<tr><th scope="row">records a sell trade and shows a success message</th><td>chromium</td><td>Passed</td><td>474 ms</td></tr>
+<tr><th scope="row">records a buy trade and shows a success message</th><td>firefox</td><td>Passed</td><td>1,050 ms</td></tr>
+<tr><th scope="row">records a sell trade and shows a success message</th><td>firefox</td><td>Passed</td><td>1,031 ms</td></tr>
+<tr><th scope="row">records a buy trade and shows a success message</th><td>webkit</td><td>Passed</td><td>1,188 ms</td></tr>
+<tr><th scope="row">records a sell trade and shows a success message</th><td>webkit</td><td>Passed</td><td>1,290 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>chromium</td><td>Passed</td><td>362 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>firefox</td><td>Passed</td><td>854 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>webkit</td><td>Passed</td><td>1,517 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section id="cypress">
+      <h2>Cypress</h2>
+      <p>85 of 85 passed · 0 failed · 0 skipped</p>
+      <details>
+        <summary>View 85 test outcomes</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Cypress test outcomes">
+          <table>
+            <thead><tr><th scope="col">Test</th><th scope="col">Runner</th><th scope="col">Outcome</th><th scope="col">Duration</th></tr></thead>
+            <tbody>
+<tr><th scope="row">rejects a valid user with a wrong password</th><td>Cypress</td><td>Passed</td><td>1,413 ms</td></tr>
+<tr><th scope="row">rejects an unknown username</th><td>Cypress</td><td>Passed</td><td>995 ms</td></tr>
+<tr><th scope="row">explains that a locked account cannot sign in</th><td>Cypress</td><td>Passed</td><td>977 ms</td></tr>
+<tr><th scope="row">requires both fields when the form is submitted empty</th><td>Cypress</td><td>Passed</td><td>522 ms</td></tr>
+<tr><th scope="row">requires only the missing password when the username is filled</th><td>Cypress</td><td>Passed</td><td>666 ms</td></tr>
+<tr><th scope="row">shows seeded metrics for the compared coins in the overview table</th><td>Cypress</td><td>Passed</td><td>1,052 ms</td></tr>
+<tr><th scope="row">explains the price metric through its tooltip</th><td>Cypress</td><td>Passed</td><td>458 ms</td></tr>
+<tr><th scope="row">renders one price chart per compared coin on the chart tab</th><td>Cypress</td><td>Passed</td><td>532 ms</td></tr>
+<tr><th scope="row">lists deterministic headlines on the news tab</th><td>Cypress</td><td>Passed</td><td>597 ms</td></tr>
+<tr><th scope="row">expands and collapses an FAQ answer</th><td>Cypress</td><td>Passed</td><td>618 ms</td></tr>
+<tr><th scope="row">lists the seeded watchlist coins in order</th><td>Cypress</td><td>Passed</td><td>920 ms</td></tr>
+<tr><th scope="row">reorders the watchlist by dragging a coin onto another</th><td>Cypress</td><td>Passed</td><td>351 ms</td></tr>
+<tr><th scope="row">removes a coin from the watchlist and the comparison via the context menu</th><td>Cypress</td><td>Passed</td><td>556 ms</td></tr>
+<tr><th scope="row">starts with an empty compare zone</th><td>Cypress</td><td>Passed</td><td>904 ms</td></tr>
+<tr><th scope="row">adds a coin by double-clicking it in the watchlist</th><td>Cypress</td><td>Passed</td><td>374 ms</td></tr>
+<tr><th scope="row">adds a coin by dragging it into the compare zone</th><td>Cypress</td><td>Passed</td><td>364 ms</td></tr>
+<tr><th scope="row">adds a coin through the right-click context menu</th><td>Cypress</td><td>Passed</td><td>452 ms</td></tr>
+<tr><th scope="row">ignores adding the same coin twice</th><td>Cypress</td><td>Passed</td><td>442 ms</td></tr>
+<tr><th scope="row">blocks a fourth coin with the limit modal</th><td>Cypress</td><td>Passed</td><td>745 ms</td></tr>
+<tr><th scope="row">removes a coin from the compare zone via its chip</th><td>Cypress</td><td>Passed</td><td>524 ms</td></tr>
+<tr><th scope="row">keeps the comparison when clearing is cancelled</th><td>Cypress</td><td>Passed</td><td>583 ms</td></tr>
+<tr><th scope="row">empties the compare zone when clearing is confirmed</th><td>Cypress</td><td>Passed</td><td>590 ms</td></tr>
+<tr><th scope="row">redirects a standard user away from the new coin form</th><td>Cypress</td><td>Passed</td><td>893 ms</td></tr>
+<tr><th scope="row">creates a coin and lists it in the markets table</th><td>Cypress</td><td>Passed</td><td>2,275 ms</td></tr>
+<tr><th scope="row">loads an existing coin into the edit form</th><td>Cypress</td><td>Passed</td><td>1,035 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>Cypress</td><td>Passed</td><td>917 ms</td></tr>
+<tr><th scope="row">runs a successful GET and shows a 200 response</th><td>Cypress</td><td>Passed</td><td>903 ms</td></tr>
+<tr><th scope="row">shows a simulated 500 server error</th><td>Cypress</td><td>Passed</td><td>387 ms</td></tr>
+<tr><th scope="row">shows a simulated 404 not found</th><td>Cypress</td><td>Passed</td><td>378 ms</td></tr>
+<tr><th scope="row">forbids creating a coin as a standard user</th><td>Cypress</td><td>Passed</td><td>371 ms</td></tr>
+<tr><th scope="row">eventually resolves a slow request with 200</th><td>Cypress</td><td>Passed</td><td>3,323 ms</td></tr>
+<tr><th scope="row">shows the seeded transaction and watchlist counts</th><td>Cypress</td><td>Passed</td><td>856 ms</td></tr>
+<tr><th scope="row">renders the price chart and top movers from seeded data</th><td>Cypress</td><td>Passed</td><td>309 ms</td></tr>
+<tr><th scope="row">advances the live price ticker for the top coin</th><td>Cypress</td><td>Passed</td><td>2,847 ms</td></tr>
+<tr><th scope="row">enables the delayed button after the countdown and confirms the click</th><td>Cypress</td><td>Passed</td><td>5,402 ms</td></tr>
+<tr><th scope="row">renders the embedded chart inside the iframe</th><td>Cypress</td><td>Passed</td><td>302 ms</td></tr>
+<tr><th scope="row">exposes the Fear and Greed value inside the shadow DOM</th><td>Cypress</td><td>Passed</td><td>291 ms</td></tr>
+<tr><th scope="row">starts the lazy list with the first batch only</th><td>Cypress</td><td>Passed</td><td>293 ms</td></tr>
+<tr><th scope="row">loads more coins when scrolling to the bottom</th><td>Cypress</td><td>Passed</td><td>907 ms</td></tr>
+<tr><th scope="row">eventually lazy-loads every seeded coin</th><td>Cypress</td><td>Passed</td><td>2,159 ms</td></tr>
+<tr><th scope="row">points the external link to a new browser tab</th><td>Cypress</td><td>Passed</td><td>335 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as CSV</th><td>Cypress</td><td>Passed</td><td>874 ms</td></tr>
+<tr><th scope="row">downloads the portfolio as JSON</th><td>Cypress</td><td>Passed</td><td>345 ms</td></tr>
+<tr><th scope="row">uploads a valid logo as an admin</th><td>Cypress</td><td>Passed</td><td>1,049 ms</td></tr>
+<tr><th scope="row">rejects a non-image file</th><td>Cypress</td><td>Passed</td><td>273 ms</td></tr>
+<tr><th scope="row">hides the upload for a standard user</th><td>Cypress</td><td>Passed</td><td>549 ms</td></tr>
+<tr><th scope="row">hides admin controls for a standard user</th><td>Cypress</td><td>Passed</td><td>808 ms</td></tr>
+<tr><th scope="row">shows admin controls for an admin user</th><td>Cypress</td><td>Passed</td><td>595 ms</td></tr>
+<tr><th scope="row">opens and cancels the delete confirmation without removing the coin</th><td>Cypress</td><td>Passed</td><td>441 ms</td></tr>
+<tr><th scope="row">deletes an API-seeded coin through the markets table</th><td>Cypress</td><td>Passed</td><td>1,613 ms</td></tr>
+<tr><th scope="row">shows only delisted coins when filtered by delisted status</th><td>Cypress</td><td>Passed</td><td>1,021 ms</td></tr>
+<tr><th scope="row">shows only active coins when filtered by active status</th><td>Cypress</td><td>Passed</td><td>412 ms</td></tr>
+<tr><th scope="row">moves to the next page of coins</th><td>Cypress</td><td>Passed</td><td>1,277 ms</td></tr>
+<tr><th scope="row">filters the table to a coin matched by symbol</th><td>Cypress</td><td>Passed</td><td>1,365 ms</td></tr>
+<tr><th scope="row">shows the empty state when no coin matches</th><td>Cypress</td><td>Passed</td><td>913 ms</td></tr>
+<tr><th scope="row">lists coins by rank ascending by default with BTC first</th><td>Cypress</td><td>Passed</td><td>800 ms</td></tr>
+<tr><th scope="row">toggles the sort direction when the same column is clicked twice</th><td>Cypress</td><td>Passed</td><td>440 ms</td></tr>
+<tr><th scope="row">shows a seeded coin as starred</th><td>Cypress</td><td>Passed</td><td>801 ms</td></tr>
+<tr><th scope="row">removes and re-adds a coin to the watchlist</th><td>Cypress</td><td>Passed</td><td>469 ms</td></tr>
+<tr><th scope="row">renders an interactive login form</th><td>Cypress</td><td>Passed</td><td>506 ms</td></tr>
+<tr><th scope="row">signs in with valid credentials and lands on the dashboard</th><td>Cypress</td><td>Passed</td><td>1,008 ms</td></tr>
+<tr><th scope="row">renders the portfolio dashboard shell</th><td>Cypress</td><td>Passed</td><td>972 ms</td></tr>
+<tr><th scope="row">renders the markets table, search and filters</th><td>Cypress</td><td>Passed</td><td>856 ms</td></tr>
+<tr><th scope="row">renders the trade form</th><td>Cypress</td><td>Passed</td><td>804 ms</td></tr>
+<tr><th scope="row">renders the request groups and empty response state</th><td>Cypress</td><td>Passed</td><td>915 ms</td></tr>
+<tr><th scope="row">renders the upload and download cards</th><td>Cypress</td><td>Passed</td><td>800 ms</td></tr>
+<tr><th scope="row">renders the compare builder shell</th><td>Cypress</td><td>Passed</td><td>929 ms</td></tr>
+<tr><th scope="row">renders the dynamic elements shell</th><td>Cypress</td><td>Passed</td><td>969 ms</td></tr>
+<tr><th scope="row">renders the new coin form shell</th><td>Cypress</td><td>Passed</td><td>795 ms</td></tr>
+<tr><th scope="row">finds an asset using price sort, category and search and opens its research</th><td>Cypress</td><td>Passed</td><td>1,337 ms</td></tr>
+<tr><th scope="row">compares fundamentals for two selected assets</th><td>Cypress</td><td>Passed</td><td>705 ms</td></tr>
+<tr><th scope="row">saves a holding and cost basis and keeps its gain after reload</th><td>Cypress</td><td>Passed</td><td>1,711 ms</td></tr>
+<tr><th scope="row">converts a coin to USD and to another coin</th><td>Cypress</td><td>Passed</td><td>1,557 ms</td></tr>
+<tr><th scope="row">reads both mover lists and the market brief</th><td>Cypress</td><td>Passed</td><td>509 ms</td></tr>
+<tr><th scope="row">filters news by publisher and headline</th><td>Cypress</td><td>Passed</td><td>981 ms</td></tr>
+<tr><th scope="row">looks up a glossary term and expands the holdings FAQ</th><td>Cypress</td><td>Passed</td><td>731 ms</td></tr>
+<tr><th scope="row">switches the history period without opting into an external chart</th><td>Cypress</td><td>Passed</td><td>391 ms</td></tr>
+<tr><th scope="row">retains a guest favorite when market data is unavailable</th><td>Cypress</td><td>Passed</td><td>1,305 ms</td></tr>
+<tr><th scope="row">records a buy trade and shows a success message</th><td>Cypress</td><td>Passed</td><td>1,321 ms</td></tr>
+<tr><th scope="row">records a sell trade and shows a success message</th><td>Cypress</td><td>Passed</td><td>872 ms</td></tr>
+<tr><th scope="row">shows required-field errors when submitting an empty form</th><td>Cypress</td><td>Passed</td><td>1,043 ms</td></tr>
+<tr><th scope="row">redirects an unauthenticated visitor from a protected page to the login</th><td>Cypress</td><td>Passed</td><td>599 ms</td></tr>
+<tr><th scope="row">returns to the originally requested page after signing in</th><td>Cypress</td><td>Passed</td><td>1,110 ms</td></tr>
+<tr><th scope="row">keeps an authenticated user away from the login page</th><td>Cypress</td><td>Passed</td><td>714 ms</td></tr>
+<tr><th scope="row">locks the app again after logging out</th><td>Cypress</td><td>Passed</td><td>647 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section id="selenium">
+      <h2>Selenium</h2>
+      <p>64 of 64 passed · 0 failed · 0 skipped</p>
+      <details>
+        <summary>View 64 test outcomes</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Selenium test outcomes">
+          <table>
+            <thead><tr><th scope="col">Test</th><th scope="col">Runner</th><th scope="col">Outcome</th><th scope="col">Duration</th></tr></thead>
+            <tbody>
+<tr><th scope="row">rendersTheCompareBuilderShell()</th><td>WebDriver</td><td>Passed</td><td>3,106 ms</td></tr>
+<tr><th scope="row">executesCoinListAndReadsItsResponse()</th><td>WebDriver</td><td>Passed</td><td>1,456 ms</td></tr>
+<tr><th scope="row">rendersTheRequestGroupsAndEmptyResponseState()</th><td>WebDriver</td><td>Passed</td><td>835 ms</td></tr>
+<tr><th scope="row">usesTheDelayedButtonAndReadsEmbeddedWidgets()</th><td>WebDriver</td><td>Passed</td><td>6,059 ms</td></tr>
+<tr><th scope="row">rendersTheDynamicElementsShell()</th><td>WebDriver</td><td>Passed</td><td>863 ms</td></tr>
+<tr><th scope="row">downloadsPortfolioInSelectedFormat(String) [1] csv</th><td>WebDriver</td><td>Passed</td><td>1,389 ms</td></tr>
+<tr><th scope="row">downloadsPortfolioInSelectedFormat(String) [2] json</th><td>WebDriver</td><td>Passed</td><td>1,415 ms</td></tr>
+<tr><th scope="row">rendersTheUploadAndDownloadCards()</th><td>WebDriver</td><td>Passed</td><td>843 ms</td></tr>
+<tr><th scope="row">signsInWithValidCredentialsAndLandsOnTheDashboard()</th><td>WebDriver</td><td>Passed</td><td>1,418 ms</td></tr>
+<tr><th scope="row">rendersAnInteractiveLoginForm()</th><td>WebDriver</td><td>Passed</td><td>643 ms</td></tr>
+<tr><th scope="row">rendersTheMarketsTableSearchAndFilters()</th><td>WebDriver</td><td>Passed</td><td>942 ms</td></tr>
+<tr><th scope="row">rendersThePortfolioDashboardShell()</th><td>WebDriver</td><td>Passed</td><td>919 ms</td></tr>
+<tr><th scope="row">uploadsAValidLogo(Path)</th><td>WebDriver</td><td>Passed</td><td>1,553 ms</td></tr>
+<tr><th scope="row">filtersNewsByPublisherAndHeadline()</th><td>WebDriver</td><td>Passed</td><td>873 ms</td></tr>
+<tr><th scope="row">filtersMarketAndOpensAssetResearch()</th><td>WebDriver</td><td>Passed</td><td>1,899 ms</td></tr>
+<tr><th scope="row">comparesTwoAssetsWithFixtureQuotes()</th><td>WebDriver</td><td>Passed</td><td>856 ms</td></tr>
+<tr><th scope="row">readsMoversAndMarketBreadth()</th><td>WebDriver</td><td>Passed</td><td>1,206 ms</td></tr>
+<tr><th scope="row">looksUpGlossaryAndExpandsFaq()</th><td>WebDriver</td><td>Passed</td><td>1,323 ms</td></tr>
+<tr><th scope="row">keepsHoldingAndCalculatedProfitOnReload()</th><td>WebDriver</td><td>Passed</td><td>2,136 ms</td></tr>
+<tr><th scope="row">convertsTwoBitcoinToUsd()</th><td>WebDriver</td><td>Passed</td><td>1,751 ms</td></tr>
+<tr><th scope="row">opensAssetDetailWithoutLoggingIn()</th><td>WebDriver</td><td>Passed</td><td>1,372 ms</td></tr>
+<tr><th scope="row">keepsGuestFavoriteOnWatchlistOnReload()</th><td>WebDriver</td><td>Passed</td><td>1,353 ms</td></tr>
+<tr><th scope="row">changesHistoricalChartPeriodWithoutExternalOptIn()</th><td>WebDriver</td><td>Passed</td><td>1,778 ms</td></tr>
+<tr><th scope="row">rendersTheNewCoinFormShell()</th><td>WebDriver</td><td>Passed</td><td>807 ms</td></tr>
+<tr><th scope="row">rendersTheTradeForm()</th><td>WebDriver</td><td>Passed</td><td>873 ms</td></tr>
+<tr><th scope="row">hidesAdminControlsForAStandardUser()</th><td>WebDriver</td><td>Passed</td><td>873 ms</td></tr>
+<tr><th scope="row">opensAndCancelsTheDeleteConfirmationWithoutRemovingTheCoin()</th><td>WebDriver</td><td>Passed</td><td>920 ms</td></tr>
+<tr><th scope="row">showsAdminControlsForAnAdminUser()</th><td>WebDriver</td><td>Passed</td><td>842 ms</td></tr>
+<tr><th scope="row">createsACoinAndListsItInTheMarketsTable()</th><td>WebDriver</td><td>Passed</td><td>1,724 ms</td></tr>
+<tr><th scope="row">rendersThePriceChartAndTopMoversFromSeededData()</th><td>WebDriver</td><td>Passed</td><td>938 ms</td></tr>
+<tr><th scope="row">showsTheSeededTransactionAndWatchlistCounts()</th><td>WebDriver</td><td>Passed</td><td>842 ms</td></tr>
+<tr><th scope="row">showsSeededMetricsForTheComparedCoinsInTheOverviewTable()</th><td>WebDriver</td><td>Passed</td><td>1,180 ms</td></tr>
+<tr><th scope="row">listsDeterministicHeadlinesOnTheNewsTab()</th><td>WebDriver</td><td>Passed</td><td>1,151 ms</td></tr>
+<tr><th scope="row">expandsAndCollapsesAnFaqAnswer()</th><td>WebDriver</td><td>Passed</td><td>1,168 ms</td></tr>
+<tr><th scope="row">rendersOnePriceChartPerComparedCoinOnTheChartTab()</th><td>WebDriver</td><td>Passed</td><td>1,108 ms</td></tr>
+<tr><th scope="row">showsRequiredFieldErrorsWhenSubmittingAnEmptyForm()</th><td>WebDriver</td><td>Passed</td><td>868 ms</td></tr>
+<tr><th scope="row">requiresBothFieldsWhenTheFormIsSubmittedEmpty()</th><td>WebDriver</td><td>Passed</td><td>712 ms</td></tr>
+<tr><th scope="row">requiresOnlyTheMissingPasswordWhenTheUsernameIsFilled()</th><td>WebDriver</td><td>Passed</td><td>734 ms</td></tr>
+<tr><th scope="row">redirectsAStandardUserAwayFromTheNewCoinForm()</th><td>WebDriver</td><td>Passed</td><td>777 ms</td></tr>
+<tr><th scope="row">rejectsAValidUserWithAWrongPassword()</th><td>WebDriver</td><td>Passed</td><td>1,297 ms</td></tr>
+<tr><th scope="row">explainsThatALockedAccountCannotSignIn()</th><td>WebDriver</td><td>Passed</td><td>1,441 ms</td></tr>
+<tr><th scope="row">rejectsAnUnknownUsername()</th><td>WebDriver</td><td>Passed</td><td>1,293 ms</td></tr>
+<tr><th scope="row">showsTheEmptyStateWhenNoCoinMatches()</th><td>WebDriver</td><td>Passed</td><td>1,388 ms</td></tr>
+<tr><th scope="row">filtersTheTableToACoinMatchedBySymbol()</th><td>WebDriver</td><td>Passed</td><td>1,392 ms</td></tr>
+<tr><th scope="row">recordsASellTradeAndShowsASuccessMessage()</th><td>WebDriver</td><td>Passed</td><td>1,548 ms</td></tr>
+<tr><th scope="row">recordsABuyTradeAndShowsASuccessMessage()</th><td>WebDriver</td><td>Passed</td><td>1,579 ms</td></tr>
+<tr><th scope="row">showsRequiredFieldErrorsWhenSubmittingAnEmptyForm()</th><td>WebDriver</td><td>Passed</td><td>884 ms</td></tr>
+<tr><th scope="row">removesAndReAddsACoinToTheWatchlist()</th><td>WebDriver</td><td>Passed</td><td>1,893 ms</td></tr>
+<tr><th scope="row">showsASeededCoinAsStarred()</th><td>WebDriver</td><td>Passed</td><td>816 ms</td></tr>
+<tr><th scope="row">keepsAnAuthenticatedUserAwayFromTheLoginPage()</th><td>WebDriver</td><td>Passed</td><td>769 ms</td></tr>
+<tr><th scope="row">locksTheAppAgainAfterLoggingOut()</th><td>WebDriver</td><td>Passed</td><td>1,405 ms</td></tr>
+<tr><th scope="row">redirectsAnUnauthenticatedVisitorFromAProtectedPageToTheLogin()</th><td>WebDriver</td><td>Passed</td><td>602 ms</td></tr>
+<tr><th scope="row">returnsToTheOriginallyRequestedPageAfterSigningIn()</th><td>WebDriver</td><td>Passed</td><td>849 ms</td></tr>
+<tr><th scope="row">togglesTheSortDirectionWhenTheSameColumnIsClickedTwice()</th><td>WebDriver</td><td>Passed</td><td>2,084 ms</td></tr>
+<tr><th scope="row">listsCoinsByRankAscendingByDefaultWithBtcFirst()</th><td>WebDriver</td><td>Passed</td><td>827 ms</td></tr>
+<tr><th scope="row">showsOnlyDelistedCoinsWhenFilteredByDelistedStatus()</th><td>WebDriver</td><td>Passed</td><td>1,361 ms</td></tr>
+<tr><th scope="row">showsOnlyActiveCoinsWhenFilteredByActiveStatus()</th><td>WebDriver</td><td>Passed</td><td>1,396 ms</td></tr>
+<tr><th scope="row">loadsAnExistingCoinIntoTheEditForm()</th><td>WebDriver</td><td>Passed</td><td>891 ms</td></tr>
+<tr><th scope="row">uiRecordedBuyTradeLandsInTheTransactionsApi()</th><td>WebDriver</td><td>Passed</td><td>1,856 ms</td></tr>
+<tr><th scope="row">apiSeededTransactionRaisesTheDashboardTransactionCount()</th><td>WebDriver</td><td>Passed</td><td>877 ms</td></tr>
+<tr><th scope="row">apiDeletedCoinDisappearsFromTheMarketsTable()</th><td>WebDriver</td><td>Passed</td><td>1,283 ms</td></tr>
+<tr><th scope="row">apiCreatedCoinAppearsInTheMarketsTable()</th><td>WebDriver</td><td>Passed</td><td>927 ms</td></tr>
+<tr><th scope="row">uiDeletedCoinIsGoneFromTheMarketsTableAndTheApi()</th><td>WebDriver</td><td>Passed</td><td>1,614 ms</td></tr>
+<tr><th scope="row">uiStarRemovalIsPersistedByTheWatchlistApi()</th><td>WebDriver</td><td>Passed</td><td>1,073 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section id="jmeter">
+      <h2>JMeter</h2>
+      <dl>
+        <dt>Requests</dt><dd>184</dd>
+        <dt>Errors</dt><dd>0</dd>
+        <dt>Median response time</dt><dd>8 ms</dd>
+        <dt>95th-percentile response time</dt><dd>19.75 ms</dd>
+        <dt>Throughput</dt><dd>12.1 requests/s</dd>
+      </dl>
+    </section>
+    <section id="backend">
+      <h2>Backend coverage</h2>
+      <p>470 of 500 lines covered (94.0%) in the JaCoCo report.</p>
+    </section>
+    <section id="frontend">
+      <h2>Frontend coverage</h2>
+      <p>163 of 164 lines covered (99.4%) in the selected Vitest coverage scope.</p>
+    </section>
+  </main>
+</body>
+</html>
