@@ -42,7 +42,7 @@ function applyLanguage(lang) {
     if (property === 'nodeValue') el.nodeValue = ' ' + message(original) + ' '
     else el.setAttribute(property,message(original))
   }
-  document.title = 'Darko Cvetković | ' + message('QA Lead · LoginEKO')
+  document.title = 'Darko Cvetković | ' + message('QA Lead')
 }
 applyLanguage(initialLanguage())
 selector.onchange = () => {

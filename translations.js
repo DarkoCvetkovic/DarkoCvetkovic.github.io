@@ -1138,14 +1138,14 @@ const translations = {
     "Les résultats et la couverture correspondent aux exécutions datées. Consultez l’historique pour l’état actuel.",
     "结果与覆盖率对应所标日期的运行。请查看运行历史以了解当前状态。"
   ],
-  "QA Lead · LoginEKO": [
-    "QA Lead · LoginEKO",
-    "Líder de QA · LoginEKO",
-    "Responsable de QA · LoginEKO",
-    "QA-Leitung · LoginEKO",
-    "QAリード · LoginEKO",
-    "Responsable QA · LoginEKO",
-    "QA 负责人 · LoginEKO"
+  "QA Lead": [
+    "QA Lead",
+    "Líder de QA",
+    "Responsable de QA",
+    "QA-Leitung",
+    "QAリード",
+    "Responsable QA",
+    "QA 负责人"
   ],
   "EXPERIENCE": [
     "Iskustvo",
