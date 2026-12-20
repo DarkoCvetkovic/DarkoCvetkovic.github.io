@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20T10:29:52.036117+00:00",
+  "commit": "990eb93ccecdde27b43b327251a2715099cae861",
+  "run": 50613214754,
+  "suites": {
+    "appium": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "report": true
+    }
+  }
+}
