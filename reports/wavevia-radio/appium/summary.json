@@ -1,15 +1,96 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-20T14:04:34.942572+00:00",
-  "commit": "795086ccaaea09ce9dbb197d3cd7b278225933e5",
-  "run": 50634440455,
+  "date": "2026-12-20T15:02:40.026767+00:00",
+  "commit": "579c4751faf68503f0ae86b218ddd47b6c7cb97a",
+  "run": 50640508318,
   "suites": {
     "appium": {
-      "total": 8,
-      "passed": 8,
+      "total": 15,
+      "passed": 15,
       "failed": 0,
       "skipped": 0,
       "report": true
     }
+  },
+  "reviewPasses": {
+    "01-discover-layout": {
+      "exit": 0,
+      "cases": [
+        "test_home_banner_and_theme",
+        "test_production_home_genre_shortcut_filters_catalog"
+      ]
+    },
+    "02-catalog-and-web-filters": {
+      "exit": 0,
+      "cases": [
+        "test_production_catalog",
+        "test_production_web_filter_categories"
+      ]
+    },
+    "03-search-recovery": {
+      "exit": 0,
+      "cases": [
+        "test_search_and_filters",
+        "test_production_search_navigation"
+      ]
+    },
+    "04-expanded-transport": {
+      "exit": 0,
+      "cases": [
+        "test_full_player_stop_and_switch_station"
+      ]
+    },
+    "05-minimize-and-return": {
+      "exit": 0,
+      "cases": [
+        "test_scroll_play_reopen_stop[button]",
+        "test_scroll_play_reopen_stop[android-back]"
+      ]
+    },
+    "06-library-business-rules": {
+      "exit": 0,
+      "cases": [
+        "test_pause_favorites_and_recent",
+        "test_favorite_survives_restart_without_starting_audio"
+      ]
+    },
+    "07-theme-and-ad-hit-targets": {
+      "exit": 0,
+      "cases": [
+        "test_player_banner_and_theme_switch_during_playback"
+      ]
+    },
+    "08-embedded-station": {
+      "exit": 0,
+      "cases": [
+        "test_embedded_station_preserves_provider_then_releases_audio"
+      ]
+    },
+    "09-station-sharing": {
+      "exit": 0,
+      "cases": [
+        "test_production_share_exact_station"
+      ]
+    },
+    "10-interrupted-live-stream": {
+      "exit": 0,
+      "cases": [
+        "test_live_eof_recovers_without_tapping_play"
+      ]
+    }
+  },
+  "liveStations": {
+    "A+ Radio": "On air",
+    "Radio S1": "On air",
+    "Radio Beograd 202": "On air",
+    "Antenna 5": "On air",
+    "Antenna 5 (60s minimized)": [
+      "On air",
+      "On air",
+      "On air",
+      "On air",
+      "On air",
+      "On air"
+    ]
   }
 }
