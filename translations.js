@@ -1,4 +1,6 @@
 const translations = {
+  "Failed": ["Neuspešno", "Falhou", "Falló", "Fehlgeschlagen", "失敗", "Échec", "失败"],
+  "Incomplete": ["Nepotpuno", "Incompleto", "Incompleto", "Unvollständig", "未完了", "Incomplet", "未完成"],
   "Lines": ["Linije", "Linhas", "Líneas", "Zeilen", "行", "Lignes", "行"],
   "15 Dec 2026": ["15. dec. 2026.", "15 de dez. de 2026", "15 dic. 2026", "15. Dez. 2026", "2026年12月15日", "15 déc. 2026", "2026年12月15日"],
   "Browser JavaScript · Playwright on desktop and mobile Chromium": ["JavaScript u pregledaču · Playwright na desktop i mobilnom Chromiumu", "JavaScript no navegador · Playwright no Chromium para computador e dispositivos móveis", "JavaScript del navegador · Playwright en Chromium de escritorio y móvil", "Browser-JavaScript · Playwright in Desktop- und Mobil-Chromium", "ブラウザーの JavaScript · Playwright によるデスクトップとモバイルの Chromium テスト", "JavaScript dans le navigateur · Playwright sur Chromium pour ordinateur et mobile", "浏览器 JavaScript · 在桌面和移动版 Chromium 上运行 Playwright"],

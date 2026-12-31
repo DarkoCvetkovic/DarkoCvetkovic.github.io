@@ -1,7 +1,8 @@
 /* Keep the dated HTML snapshot available while loading the latest reports. */
 (() => {
-    const crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
+    let crypto = JSON.parse(document.getElementById('quality-snapshot').textContent)
     let world = JSON.parse(document.getElementById('world-snapshot').textContent)
+    let wave = JSON.parse(document.getElementById('wavevia-snapshot').textContent)
     const checking = 'Checking for a newer report'
     let worldStatus = checking
     const browserSuites = ['playwright', 'cypress', 'selenium']
@@ -43,8 +44,10 @@
         const card = document.getElementById('crypto-qa')
         const s = crypto.suites
         stamp(card, crypto.date)
+        if (crypto.outcome) card.querySelector('time').append(' · ' + message(crypto.outcome))
         renderBrowser(card, s)
         const load = card.querySelector('.load-row')
+        if (s.jmeter.report === false) load.querySelector('a').removeAttribute('href')
         const { requests, errors, medianMs } = s.jmeter
         const passedRequests = Number.isInteger(requests) && Number.isInteger(errors) && errors >= 0 && errors <= requests ? requests - errors : null
         cells(load, [Number.isInteger(requests) ? requests + ' ' + message('requests') : dash, count(passedRequests), count(passedRequests === null ? null : errors), message('N/A'), rate(passedRequests, requests)])
@@ -89,7 +92,9 @@
                 }
             }
         }
-        renderTotals(card, [world.suites.web])
+        if (world.suites.cypress && world.suites.selenium) {
+            renderBrowser(card, world.suites)
+        } else renderTotals(card, [world.suites.web])
         for (const [i, key] of ['lines', 'statements', 'branches', 'functions'].entries()) {
             cover(bars[i], null, world.suites.unit?.coverage?.[key])
         }
@@ -120,19 +125,40 @@
         for (const key of browserSuites) {
             const job = suites[key]
             const row = card.querySelector(`[data-suite="${key}"]`)
+            if (job.report === false) row.querySelector('a').removeAttribute('href')
+            else if (job.href && /^reports\/[a-z0-9-]+\/[a-z]+\/(?:[a-z]+\.html)?$/.test(job.href)) {
+                row.querySelector('a').href = job.href
+            }
             cells(row, [count(job.total), count(job.passed), count(job.failed), count(job.skipped), rate(job.passed, job.total)])
         }
         const jobs = browserSuites.map(key => suites[key])
         const passed = jobs.filter(job => job.status === 'success').length
-        card.querySelector('[data-web-suites] b').textContent = passed + ' / ' + jobs.length
+        const summary = card.querySelector('[data-web-suites] b')
+        if (summary) summary.textContent = passed + ' / ' + jobs.length
         renderTotals(card, jobs)
     }
 
     function render() {
         renderCrypto()
         renderWorld()
+        if (wave) {
+            const card = document.getElementById('wavevia-qa')
+            stamp(card, wave.date)
+            if (wave.outcome) card.querySelector('time').append(' · ' + message(wave.outcome))
+            renderBrowser(card, wave.suites)
+        }
     }
 
+    for (const [project, id] of [['crypto-price-trail','crypto'], ['wavevia-radio','wavevia']]) {
+        read('reports/' + project + '/quality.json').then(data => {
+            const card = document.getElementById(id + '-qa')
+            if (data.schemaVersion !== 1 || !browserSuites.every(k => data.suites?.[k])) return
+            if (!(Date.parse(data.date) >= Date.parse(card.querySelector('time').dateTime))) return
+            if (id === 'crypto') crypto = data
+            else wave = data
+            render()
+        }).catch(() => {}) // Keep the dated snapshot if the network is unavailable.
+    }
     render()
     document.getElementById('language').addEventListener('change', render)
     read('world-time-help-qa.json').then(data => {
